@@ -106,9 +106,9 @@ Each case has a unique `id`, a `title` and a `kind`.
       call returns or throws (for `render.pdfStream`, once the stream is read to its end or fails).
       Set on the cases a timeout ends: the `timeoutMs` of each hung attempt or download plus each
       retry delay's floor, which a correct client spends on its own timers after the call starts.
-  A case with `requires: "cancellation"` runs only in the SDKs of `policy.cancellationSdks`.
-  A case with `stopAfterRetryEvents: N` is stopped at its Nth `retry` event (cancel or abandon the
-  call): compare the events and requests up to that point, not the result.
+      A case with `requires: "cancellation"` runs only in the SDKs of `policy.cancellationSdks`.
+      A case with `stopAfterRetryEvents: N` is stopped at its Nth `retry` event (cancel or abandon the
+      call): compare the events and requests up to that point, not the result.
 - `impl`: for integration libraries. Send `request` to the example app, its SDK pointed at the
   local server answering `responses`, and compare the app's answer with `expect` (`status`,
   `location`, `json`, `contentType`, and the SDK's `requests` when present).
