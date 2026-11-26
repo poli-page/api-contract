@@ -3,7 +3,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.delete"
       },
@@ -19,7 +19,66 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "DELETE",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "VALIDATION_ERROR",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "VALIDATION_ERROR from case error.documents.delete.400.validation-error",
+            "requestId": "req_error.documents.delete.400.validation-error_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.documents.delete.400.validation-error",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.delete.400.validation-error_1"
+          },
+          "json": {
+            "detail": "VALIDATION_ERROR from case error.documents.delete.400.validation-error",
+            "error": "VALIDATION_ERROR",
+            "requestId": "req_error.documents.delete.400.validation-error_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "documents.delete gets 400 VALIDATION_ERROR"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.delete"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "DELETE",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -62,7 +121,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.delete"
       },
@@ -78,7 +137,7 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "DELETE",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -121,7 +180,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.delete"
       },
@@ -137,7 +196,7 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "DELETE",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -180,7 +239,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.get"
       },
@@ -196,7 +255,66 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "VALIDATION_ERROR",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "VALIDATION_ERROR from case error.documents.get.400.validation-error",
+            "requestId": "req_error.documents.get.400.validation-error_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.documents.get.400.validation-error",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.get.400.validation-error_1"
+          },
+          "json": {
+            "detail": "VALIDATION_ERROR from case error.documents.get.400.validation-error",
+            "error": "VALIDATION_ERROR",
+            "requestId": "req_error.documents.get.400.validation-error_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "documents.get gets 400 VALIDATION_ERROR"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.get"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -239,7 +357,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.get"
       },
@@ -255,7 +373,7 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -298,7 +416,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.get"
       },
@@ -314,7 +432,7 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -357,7 +475,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.get"
       },
@@ -373,7 +491,7 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -416,7 +534,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.get"
       },
@@ -432,7 +550,7 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -475,7 +593,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.preview"
       },
@@ -491,7 +609,66 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123/preview"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/preview"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "VALIDATION_ERROR",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "VALIDATION_ERROR from case error.documents.preview.400.validation-error",
+            "requestId": "req_error.documents.preview.400.validation-error_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.documents.preview.400.validation-error",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.preview.400.validation-error_1"
+          },
+          "json": {
+            "detail": "VALIDATION_ERROR from case error.documents.preview.400.validation-error",
+            "error": "VALIDATION_ERROR",
+            "requestId": "req_error.documents.preview.400.validation-error_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "documents.preview gets 400 VALIDATION_ERROR"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.preview"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/preview"
           }
         ],
         "result": {
@@ -534,7 +711,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.preview"
       },
@@ -550,7 +727,7 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123/preview"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/preview"
           }
         ],
         "result": {
@@ -593,7 +770,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.thumbnails"
       },
@@ -610,7 +787,7 @@
             "idempotencyKey": "stable",
             "json": {},
             "method": "POST",
-            "path": "/v1/documents/doc_abc123/thumbnails"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
           }
         ],
         "result": {
@@ -653,7 +830,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.thumbnails"
       },
@@ -670,7 +847,7 @@
             "idempotencyKey": "stable",
             "json": {},
             "method": "POST",
-            "path": "/v1/documents/doc_abc123/thumbnails"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
           }
         ],
         "result": {
@@ -713,7 +890,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.thumbnails"
       },
@@ -730,7 +907,7 @@
             "idempotencyKey": "stable",
             "json": {},
             "method": "POST",
-            "path": "/v1/documents/doc_abc123/thumbnails"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
           }
         ],
         "result": {
@@ -773,7 +950,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.thumbnails"
       },
@@ -790,7 +967,7 @@
             "idempotencyKey": "stable",
             "json": {},
             "method": "POST",
-            "path": "/v1/documents/doc_abc123/thumbnails"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
           }
         ],
         "result": {
@@ -833,7 +1010,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.thumbnails"
       },
@@ -850,7 +1027,7 @@
             "idempotencyKey": "stable",
             "json": {},
             "method": "POST",
-            "path": "/v1/documents/doc_abc123/thumbnails"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
           }
         ],
         "result": {
@@ -893,7 +1070,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.thumbnails"
       },
@@ -910,7 +1087,7 @@
             "idempotencyKey": "stable",
             "json": {},
             "method": "POST",
-            "path": "/v1/documents/doc_abc123/thumbnails"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
           }
         ],
         "result": {
@@ -954,7 +1131,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.thumbnails"
       },
@@ -995,7 +1172,7 @@
             "idempotencyKey": "stable",
             "json": {},
             "method": "POST",
-            "path": "/v1/documents/doc_abc123/thumbnails"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
           },
           {
             "auth": "bearer",
@@ -1003,7 +1180,7 @@
             "json": {},
             "method": "POST",
             "minGapMsBefore": 10,
-            "path": "/v1/documents/doc_abc123/thumbnails"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
           },
           {
             "auth": "bearer",
@@ -1011,7 +1188,7 @@
             "json": {},
             "method": "POST",
             "minGapMsBefore": 20,
-            "path": "/v1/documents/doc_abc123/thumbnails"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
           }
         ],
         "result": {
@@ -3145,7 +3322,7 @@
           "value": {
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -3153,10 +3330,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -3181,7 +3358,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "diagnostics": [],
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -3189,10 +3366,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -3242,7 +3419,7 @@
             "auth": "none",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c"
+            "path": "/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c"
           }
         ],
         "result": {
@@ -3269,7 +3446,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "diagnostics": [],
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -3277,10 +3454,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -3337,7 +3514,7 @@
             "auth": "none",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c"
+            "path": "/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c"
           }
         ],
         "result": {
@@ -3364,7 +3541,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "diagnostics": [],
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -3372,10 +3549,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -3397,7 +3574,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.get"
       },
@@ -3413,7 +3590,7 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -3421,7 +3598,7 @@
           "value": {
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -3429,10 +3606,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -3456,7 +3633,7 @@
           "json": {
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -3464,10 +3641,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -3514,10 +3691,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -3549,10 +3726,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -3567,7 +3744,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.preview"
       },
@@ -3583,7 +3760,7 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123/preview"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/preview"
           }
         ],
         "result": {
@@ -3617,7 +3794,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123",
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
           {
             "format": "png",
             "width": 200
@@ -3643,7 +3820,7 @@
               }
             },
             "method": "POST",
-            "path": "/v1/documents/doc_abc123/thumbnails"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
           }
         ],
         "result": {
@@ -3690,7 +3867,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.thumbnails"
       },
@@ -3707,7 +3884,7 @@
             "idempotencyKey": "stable",
             "json": {},
             "method": "POST",
-            "path": "/v1/documents/doc_abc123/thumbnails"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
           }
         ],
         "result": {
@@ -3754,7 +3931,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.delete"
       },
@@ -3770,7 +3947,7 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "DELETE",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -3858,7 +4035,7 @@
           "value": {
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -3866,10 +4043,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -3906,7 +4083,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "diagnostics": [],
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -3914,10 +4091,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -3995,7 +4172,7 @@
           "value": {
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -4003,10 +4180,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -4043,7 +4220,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "diagnostics": [],
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -4051,10 +4228,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -4128,7 +4305,7 @@
           "value": {
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -4136,10 +4313,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -4176,7 +4353,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "diagnostics": [],
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -4184,10 +4361,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -4262,7 +4439,7 @@
           "value": {
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -4270,10 +4447,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -4310,7 +4487,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "diagnostics": [],
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -4318,10 +4495,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -4396,7 +4573,7 @@
           "value": {
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -4404,10 +4581,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -4444,7 +4621,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "diagnostics": [],
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -4452,10 +4629,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -4533,7 +4710,7 @@
           "value": {
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -4541,10 +4718,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -4581,7 +4758,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "diagnostics": [],
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -4589,10 +4766,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -4670,7 +4847,7 @@
           "value": {
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -4678,10 +4855,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -4718,7 +4895,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "diagnostics": [],
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -4726,10 +4903,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -4890,7 +5067,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.get"
       },
@@ -4906,7 +5083,7 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -5038,7 +5215,7 @@
           "value": {
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -5046,10 +5223,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -5096,7 +5273,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "diagnostics": [],
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -5104,10 +5281,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -5122,7 +5299,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.delete"
       },
@@ -5162,21 +5339,21 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "DELETE",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           },
           {
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "DELETE",
             "minGapMsBefore": 10,
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           },
           {
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "DELETE",
             "minGapMsBefore": 20,
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -5241,7 +5418,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.get"
       },
@@ -5282,19 +5459,19 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           },
           {
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           },
           {
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -5335,7 +5512,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.get"
       },
@@ -5375,21 +5552,21 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           },
           {
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
             "minGapMsBefore": 10,
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           },
           {
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
             "minGapMsBefore": 20,
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -5465,7 +5642,7 @@
             "auth": "none",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c"
+            "path": "/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c"
           }
         ],
         "result": {
@@ -5499,7 +5676,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "diagnostics": [],
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -5507,10 +5684,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -5567,7 +5744,7 @@
             "auth": "none",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c"
+            "path": "/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c"
           }
         ],
         "result": {
@@ -5601,7 +5778,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "diagnostics": [],
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -5609,10 +5786,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -5665,7 +5842,7 @@
             "auth": "none",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c"
+            "path": "/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c"
           }
         ],
         "result": {
@@ -5699,7 +5876,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "diagnostics": [],
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -5707,10 +5884,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -5768,7 +5945,7 @@
             "auth": "none",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c"
+            "path": "/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c"
           }
         ],
         "result": {
@@ -5802,7 +5979,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "diagnostics": [],
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -5810,10 +5987,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -5831,7 +6008,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "cancelAfterMs": 100,
         "method": "documents.get"
@@ -5848,7 +6025,7 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -5964,7 +6141,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.get"
       },
@@ -6004,21 +6181,21 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           },
           {
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
             "minGapMsBefore": 10,
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           },
           {
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
             "minGapMsBefore": 20,
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -6071,7 +6248,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.get"
       },
@@ -6111,21 +6288,21 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           },
           {
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
             "minGapMsBefore": 10,
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           },
           {
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
             "minGapMsBefore": 20,
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -6181,7 +6358,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.get"
       },
@@ -6197,7 +6374,7 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -6237,7 +6414,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.get"
       },
@@ -6253,7 +6430,7 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -6369,7 +6546,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.get"
       },
@@ -6385,7 +6562,7 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -6426,7 +6603,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.get"
       },
@@ -6442,7 +6619,7 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -6700,7 +6877,7 @@
       "apiKey": "",
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.get"
       },
@@ -6793,7 +6970,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.get"
       },
@@ -6809,7 +6986,7 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -6852,7 +7029,7 @@
     {
       "call": {
         "args": [
-          "doc_abc123"
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.get"
       },
@@ -6868,7 +7045,7 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "result": {
@@ -6876,7 +7053,7 @@
           "value": {
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "eu-prod-2",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -6884,10 +7061,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -6911,7 +7088,7 @@
           "json": {
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "eu-prod-2",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -6919,10 +7096,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -6948,7 +7125,7 @@
             "auth": "none",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c"
+            "path": "/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c"
           }
         ],
         "status": 200
@@ -6968,7 +7145,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "diagnostics": [],
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -6976,10 +7153,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -7000,13 +7177,13 @@
     },
     {
       "expect": {
-        "location": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+        "location": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
         "requests": [
           {
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "status": 302
@@ -7015,7 +7192,7 @@
       "kind": "impl",
       "request": {
         "method": "GET",
-        "path": "/documents/doc_abc123"
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
       },
       "responses": [
         {
@@ -7025,7 +7202,7 @@
           "json": {
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
-            "documentId": "doc_abc123",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
             "format": "A4",
@@ -7033,10 +7210,10 @@
             "metadata": {
               "customerId": "cust_123"
             },
-            "organizationId": "org_xyz",
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
             "orientation": "portrait",
             "pageCount": 2,
-            "presignedPdfUrl": "{{mock}}/storage/doc_abc123.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
             "sizeBytes": 38421,
@@ -7102,19 +7279,19 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           },
           {
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           },
           {
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "status": 503
@@ -7123,7 +7300,7 @@
       "kind": "impl",
       "request": {
         "method": "GET",
-        "path": "/documents/doc_abc123"
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
       },
       "responses": [
         {
@@ -7152,7 +7329,7 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "status": 502
@@ -7161,7 +7338,7 @@
       "kind": "impl",
       "request": {
         "method": "GET",
-        "path": "/documents/doc_abc123"
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
       },
       "responses": [
         {
@@ -7189,19 +7366,19 @@
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           },
           {
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           },
           {
             "auth": "bearer",
             "idempotencyKey": "absent",
             "method": "GET",
-            "path": "/v1/documents/doc_abc123"
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
           }
         ],
         "status": 500
@@ -7210,7 +7387,7 @@
       "kind": "impl",
       "request": {
         "method": "GET",
-        "path": "/documents/doc_abc123"
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
       },
       "responses": [
         {
@@ -7270,6 +7447,12 @@
       "status": 503
     },
     {
+      "code": "VALIDATION_ERROR",
+      "method": "DELETE",
+      "route": "/v1/documents/:id",
+      "status": 400
+    },
+    {
       "code": "ENVIRONMENT_PROTECTED",
       "method": "DELETE",
       "route": "/v1/documents/:id",
@@ -7286,6 +7469,12 @@
       "method": "DELETE",
       "route": "/v1/documents/:id",
       "status": 404
+    },
+    {
+      "code": "VALIDATION_ERROR",
+      "method": "GET",
+      "route": "/v1/documents/:id",
+      "status": 400
     },
     {
       "code": "INVALID_API_KEY",
@@ -7316,6 +7505,12 @@
       "method": "GET",
       "route": "/v1/documents/:id",
       "status": 410
+    },
+    {
+      "code": "VALIDATION_ERROR",
+      "method": "GET",
+      "route": "/v1/documents/:id/preview",
+      "status": 400
     },
     {
       "code": "FORBIDDEN",
@@ -7373,6 +7568,12 @@
     },
     {
       "code": "MISSING_ORG_CONTEXT",
+      "method": "GET",
+      "route": "/v1/me",
+      "status": 400
+    },
+    {
+      "code": "VALIDATION_ERROR",
       "method": "GET",
       "route": "/v1/me",
       "status": 400
