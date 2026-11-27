@@ -1143,6 +1143,125 @@
           },
           {
             "attempt": 2,
+            "delayMs": 1000,
+            "type": "retry"
+          },
+          {
+            "attempt": 2,
+            "type": "request"
+          },
+          {
+            "attempt": 3,
+            "delayMs": 1000,
+            "type": "retry"
+          },
+          {
+            "attempt": 3,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {},
+            "method": "POST",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {},
+            "method": "POST",
+            "minGapMsBefore": 1000,
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {},
+            "method": "POST",
+            "minGapMsBefore": 1000,
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "RATE_LIMIT_EXCEEDED",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": true,
+            "isValidationError": false,
+            "message": "RATE_LIMIT_EXCEEDED from case error.documents.thumbnails.429.rate-limit-exceeded",
+            "requestId": "req_error.documents.thumbnails.429.rate-limit-exceeded_3",
+            "retryable": true,
+            "status": 429
+          },
+          "ok": false
+        }
+      },
+      "id": "error.documents.thumbnails.429.rate-limit-exceeded",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_error.documents.thumbnails.429.rate-limit-exceeded_1"
+          },
+          "json": {
+            "detail": "RATE_LIMIT_EXCEEDED from case error.documents.thumbnails.429.rate-limit-exceeded",
+            "error": "RATE_LIMIT_EXCEEDED",
+            "requestId": "req_error.documents.thumbnails.429.rate-limit-exceeded_1"
+          },
+          "status": 429
+        },
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_error.documents.thumbnails.429.rate-limit-exceeded_2"
+          },
+          "json": {
+            "detail": "RATE_LIMIT_EXCEEDED from case error.documents.thumbnails.429.rate-limit-exceeded",
+            "error": "RATE_LIMIT_EXCEEDED",
+            "requestId": "req_error.documents.thumbnails.429.rate-limit-exceeded_2"
+          },
+          "status": 429
+        },
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_error.documents.thumbnails.429.rate-limit-exceeded_3"
+          },
+          "json": {
+            "detail": "RATE_LIMIT_EXCEEDED from case error.documents.thumbnails.429.rate-limit-exceeded",
+            "error": "RATE_LIMIT_EXCEEDED",
+            "requestId": "req_error.documents.thumbnails.429.rate-limit-exceeded_3"
+          },
+          "status": 429
+        }
+      ],
+      "title": "documents.thumbnails gets 429 RATE_LIMIT_EXCEEDED"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.thumbnails"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          },
+          {
+            "attempt": 2,
             "delayMs": {
               "max": 31,
               "min": 10
@@ -7556,6 +7675,12 @@
     },
     {
       "code": "OVERAGE_CAP_EXCEEDED",
+      "method": "POST",
+      "route": "/v1/documents/:id/thumbnails",
+      "status": 429
+    },
+    {
+      "code": "RATE_LIMIT_EXCEEDED",
       "method": "POST",
       "route": "/v1/documents/:id/thumbnails",
       "status": 429
