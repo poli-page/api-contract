@@ -732,6 +732,65 @@
         ],
         "result": {
           "error": {
+            "code": "DOCUMENT_NOT_FOUND",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "DOCUMENT_NOT_FOUND from case error.documents.preview.404.document-not-found",
+            "requestId": "req_error.documents.preview.404.document-not-found_1",
+            "retryable": false,
+            "status": 404
+          },
+          "ok": false
+        }
+      },
+      "id": "error.documents.preview.404.document-not-found",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.preview.404.document-not-found_1"
+          },
+          "json": {
+            "detail": "DOCUMENT_NOT_FOUND from case error.documents.preview.404.document-not-found",
+            "error": "DOCUMENT_NOT_FOUND",
+            "requestId": "req_error.documents.preview.404.document-not-found_1"
+          },
+          "status": 404
+        }
+      ],
+      "title": "documents.preview gets 404 DOCUMENT_NOT_FOUND"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.preview"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/preview"
+          }
+        ],
+        "result": {
+          "error": {
             "code": "DOCUMENT_GONE",
             "isAuthError": false,
             "isNetworkError": false,
@@ -2232,6 +2291,78 @@
         }
       ],
       "title": "render.document gets 403 ORGANIZATION_PAYMENT_GRACE"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.document"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "PROJECT_OUT_OF_SCOPE",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "PROJECT_OUT_OF_SCOPE from case error.render.document.403.project-out-of-scope",
+            "requestId": "req_error.render.document.403.project-out-of-scope_1",
+            "retryable": false,
+            "status": 403
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.document.403.project-out-of-scope",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.document.403.project-out-of-scope_1"
+          },
+          "json": {
+            "detail": "PROJECT_OUT_OF_SCOPE from case error.render.document.403.project-out-of-scope",
+            "error": "PROJECT_OUT_OF_SCOPE",
+            "requestId": "req_error.render.document.403.project-out-of-scope_1"
+          },
+          "status": 403
+        }
+      ],
+      "title": "render.document gets 403 PROJECT_OUT_OF_SCOPE"
     },
     {
       "call": {
@@ -7638,6 +7769,12 @@
       "status": 403
     },
     {
+      "code": "DOCUMENT_NOT_FOUND",
+      "method": "GET",
+      "route": "/v1/documents/:id/preview",
+      "status": 404
+    },
+    {
       "code": "DOCUMENT_GONE",
       "method": "GET",
       "route": "/v1/documents/:id/preview",
@@ -7764,6 +7901,12 @@
       "status": 403
     },
     {
+      "code": "PROJECT_OUT_OF_SCOPE",
+      "method": "POST",
+      "route": "/v1/projects/:project/publish",
+      "status": 403
+    },
+    {
       "code": "ENVIRONMENT_NOT_FOUND",
       "method": "POST",
       "route": "/v1/projects/:project/publish",
@@ -7861,6 +8004,12 @@
     },
     {
       "code": "ORGANIZATION_PAYMENT_GRACE",
+      "method": "POST",
+      "route": "/v1/render",
+      "status": 403
+    },
+    {
+      "code": "PROJECT_OUT_OF_SCOPE",
       "method": "POST",
       "route": "/v1/render",
       "status": 403
@@ -8462,6 +8611,12 @@
                         "null"
                       ]
                     },
+                    "expiresAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "keyType": {
                       "anyOf": [
                         {
@@ -8483,6 +8638,19 @@
                       ],
                       "type": "string"
                     },
+                    "projects": {
+                      "anyOf": [
+                        {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "role": {
                       "anyOf": [
                         {
@@ -8497,13 +8665,39 @@
                           "type": "null"
                         }
                       ]
+                    },
+                    "serviceAccount": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     }
                   },
                   "required": [
                     "mode",
                     "keyType",
                     "environment",
-                    "role"
+                    "role",
+                    "expiresAt",
+                    "projects",
+                    "serviceAccount"
                   ],
                   "type": "object"
                 },
