@@ -201,6 +201,65 @@
         ],
         "result": {
           "error": {
+            "code": "PROJECT_ROLE_REQUIRED",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "PROJECT_ROLE_REQUIRED from case error.documents.delete.403.project-role-required",
+            "requestId": "req_error.documents.delete.403.project-role-required_1",
+            "retryable": false,
+            "status": 403
+          },
+          "ok": false
+        }
+      },
+      "id": "error.documents.delete.403.project-role-required",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.delete.403.project-role-required_1"
+          },
+          "json": {
+            "detail": "PROJECT_ROLE_REQUIRED from case error.documents.delete.403.project-role-required",
+            "error": "PROJECT_ROLE_REQUIRED",
+            "requestId": "req_error.documents.delete.403.project-role-required_1"
+          },
+          "status": 403
+        }
+      ],
+      "title": "documents.delete gets 403 PROJECT_ROLE_REQUIRED"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.delete"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "DELETE",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+          }
+        ],
+        "result": {
+          "error": {
             "code": "DOCUMENT_NOT_FOUND",
             "isAuthError": false,
             "isNetworkError": false,
@@ -7715,6 +7774,12 @@
       "status": 403
     },
     {
+      "code": "PROJECT_ROLE_REQUIRED",
+      "method": "DELETE",
+      "route": "/v1/documents/:id",
+      "status": 403
+    },
+    {
       "code": "DOCUMENT_NOT_FOUND",
       "method": "DELETE",
       "route": "/v1/documents/:id",
@@ -7902,6 +7967,12 @@
     },
     {
       "code": "PROJECT_OUT_OF_SCOPE",
+      "method": "POST",
+      "route": "/v1/projects/:project/publish",
+      "status": 403
+    },
+    {
+      "code": "PROJECT_ROLE_REQUIRED",
       "method": "POST",
       "route": "/v1/projects/:project/publish",
       "status": 403
@@ -8133,6 +8204,18 @@
       "method": "POST",
       "route": "/v1/render/draft",
       "status": 403
+    },
+    {
+      "code": "PROJECT_ROLE_REQUIRED",
+      "method": "POST",
+      "route": "/v1/render/draft",
+      "status": 403
+    },
+    {
+      "code": "PROJECT_NOT_FOUND",
+      "method": "POST",
+      "route": "/v1/render/draft",
+      "status": 404
     },
     {
       "code": "TEMPLATE_NOT_FOUND",
