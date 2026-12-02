@@ -7906,6 +7906,12 @@
       "status": 400
     },
     {
+      "code": "API_KEY_EXPIRED",
+      "method": "GET",
+      "route": "/v1/me",
+      "status": 401
+    },
+    {
       "code": "INVALID_API_KEY",
       "method": "GET",
       "route": "/v1/me",
