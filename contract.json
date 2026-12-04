@@ -3233,6 +3233,152 @@
         ],
         "result": {
           "error": {
+            "code": "INTERNAL_ERROR",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "INTERNAL_ERROR from case error.render.document.500.internal-error",
+            "requestId": "req_error.render.document.500.internal-error_3",
+            "retryable": true,
+            "status": 500
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.document.500.internal-error",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.document.500.internal-error_1"
+          },
+          "json": {
+            "detail": "INTERNAL_ERROR from case error.render.document.500.internal-error",
+            "error": "INTERNAL_ERROR",
+            "requestId": "req_error.render.document.500.internal-error_1"
+          },
+          "status": 500
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.render.document.500.internal-error_2"
+          },
+          "json": {
+            "detail": "INTERNAL_ERROR from case error.render.document.500.internal-error",
+            "error": "INTERNAL_ERROR",
+            "requestId": "req_error.render.document.500.internal-error_2"
+          },
+          "status": 500
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.render.document.500.internal-error_3"
+          },
+          "json": {
+            "detail": "INTERNAL_ERROR from case error.render.document.500.internal-error",
+            "error": "INTERNAL_ERROR",
+            "requestId": "req_error.render.document.500.internal-error_3"
+          },
+          "status": 500
+        }
+      ],
+      "title": "render.document gets 500 INTERNAL_ERROR"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.document"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          },
+          {
+            "attempt": 2,
+            "delayMs": {
+              "max": 31,
+              "min": 10
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 2,
+            "type": "request"
+          },
+          {
+            "attempt": 3,
+            "delayMs": {
+              "max": 61,
+              "min": 20
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 3,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 10,
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 20,
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
             "code": "TEMPLATE_HTML_MISSING",
             "isAuthError": false,
             "isNetworkError": false,
@@ -7744,6 +7890,12 @@
       "status": 404
     },
     {
+      "code": "VALIDATION_ERROR",
+      "method": "POST",
+      "route": "*",
+      "status": 400
+    },
+    {
       "code": "NOT_FOUND",
       "method": "POST",
       "route": "*",
@@ -7847,6 +7999,42 @@
     },
     {
       "code": "VALIDATION_ERROR",
+      "method": "GET",
+      "route": "/v1/documents/:id/proof",
+      "status": 400
+    },
+    {
+      "code": "MISSING_API_KEY",
+      "method": "GET",
+      "route": "/v1/documents/:id/proof",
+      "status": 401
+    },
+    {
+      "code": "FORBIDDEN",
+      "method": "GET",
+      "route": "/v1/documents/:id/proof",
+      "status": 403
+    },
+    {
+      "code": "DOCUMENT_NOT_FOUND",
+      "method": "GET",
+      "route": "/v1/documents/:id/proof",
+      "status": 404
+    },
+    {
+      "code": "PROOF_NOT_AVAILABLE",
+      "method": "GET",
+      "route": "/v1/documents/:id/proof",
+      "status": 404
+    },
+    {
+      "code": "PROOF_SIGNING_UNAVAILABLE",
+      "method": "GET",
+      "route": "/v1/documents/:id/proof",
+      "status": 503
+    },
+    {
+      "code": "VALIDATION_ERROR",
       "method": "POST",
       "route": "/v1/documents/:id/thumbnails",
       "status": 400
@@ -7892,6 +8080,18 @@
       "method": "POST",
       "route": "/v1/documents/:id/thumbnails",
       "status": 500
+    },
+    {
+      "code": "VALIDATION_ERROR",
+      "method": "POST",
+      "route": "/v1/integrity/verify",
+      "status": 400
+    },
+    {
+      "code": "MISSING_API_KEY",
+      "method": "POST",
+      "route": "/v1/integrity/verify",
+      "status": 401
     },
     {
       "code": "MISSING_ORG_CONTEXT",
@@ -8144,6 +8344,12 @@
       "method": "POST",
       "route": "/v1/render",
       "status": 429
+    },
+    {
+      "code": "INTERNAL_ERROR",
+      "method": "POST",
+      "route": "/v1/render",
+      "status": 500
     },
     {
       "code": "TEMPLATE_HTML_MISSING",
@@ -8560,6 +8766,12 @@
                     "null"
                   ]
                 },
+                "sha256": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
                 "sizeBytes": {
                   "maximum": 9007199254740991,
                   "minimum": -9007199254740991,
@@ -8590,6 +8802,7 @@
                 "createdAt",
                 "pageCount",
                 "sizeBytes",
+                "sha256",
                 "format",
                 "orientation",
                 "locale",
@@ -8616,6 +8829,171 @@
               "Content-Security-Policy"
             ],
             "kind": "raw"
+          },
+          "status": 200
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/documents/:id/proof",
+      "responses": [
+        {
+          "body": {
+            "kind": "json",
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "additionalProperties": false,
+              "properties": {
+                "jws": {
+                  "type": "string"
+                },
+                "proof": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "document": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "createdAt": {
+                          "type": "string"
+                        },
+                        "environment": {
+                          "type": "string"
+                        },
+                        "format": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "organizationId": {
+                          "type": "string"
+                        },
+                        "pageCount": {
+                          "maximum": 9007199254740991,
+                          "minimum": -9007199254740991,
+                          "type": "integer"
+                        },
+                        "projectId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "projectSlug": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "sizeBytes": {
+                          "maximum": 9007199254740991,
+                          "minimum": -9007199254740991,
+                          "type": "integer"
+                        },
+                        "state": {
+                          "enum": [
+                            "available",
+                            "deleted",
+                            "expired"
+                          ],
+                          "type": "string"
+                        },
+                        "templateSlug": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "organizationId",
+                        "projectId",
+                        "projectSlug",
+                        "templateSlug",
+                        "environment",
+                        "createdAt",
+                        "pageCount",
+                        "sizeBytes",
+                        "format",
+                        "state"
+                      ],
+                      "type": "object"
+                    },
+                    "engineVersion": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "hashes": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "bundleHash": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "dataSha256": {
+                          "anyOf": [
+                            {
+                              "pattern": "^[0-9a-f]{64}$",
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "pdfSha256": {
+                          "pattern": "^[0-9a-f]{64}$",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "pdfSha256",
+                        "dataSha256",
+                        "bundleHash"
+                      ],
+                      "type": "object"
+                    },
+                    "iat": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    "iss": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "poli-page.document-proof",
+                      "type": "string"
+                    },
+                    "version": {
+                      "const": 1,
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "iss",
+                    "iat",
+                    "type",
+                    "version",
+                    "document",
+                    "hashes",
+                    "engineVersion"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "proof",
+                "jws"
+              ],
+              "type": "object"
+            }
           },
           "status": 200
         }
@@ -8672,6 +9050,74 @@
               },
               "required": [
                 "thumbnails"
+              ],
+              "type": "object"
+            }
+          },
+          "status": 200
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrity/verify",
+      "responses": [
+        {
+          "body": {
+            "kind": "json",
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "additionalProperties": false,
+              "properties": {
+                "matches": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "createdAt": {
+                        "type": "string"
+                      },
+                      "documentId": {
+                        "type": "string"
+                      },
+                      "environment": {
+                        "type": "string"
+                      },
+                      "projectSlug": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "state": {
+                        "enum": [
+                          "available",
+                          "deleted",
+                          "expired"
+                        ],
+                        "type": "string"
+                      },
+                      "templateSlug": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "documentId",
+                      "projectSlug",
+                      "templateSlug",
+                      "environment",
+                      "createdAt",
+                      "state"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "matches"
               ],
               "type": "object"
             }
@@ -9072,6 +9518,12 @@
                     "null"
                   ]
                 },
+                "sha256": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
                 "sizeBytes": {
                   "maximum": 9007199254740991,
                   "minimum": -9007199254740991,
@@ -9102,6 +9554,7 @@
                 "createdAt",
                 "pageCount",
                 "sizeBytes",
+                "sha256",
                 "format",
                 "orientation",
                 "locale",
