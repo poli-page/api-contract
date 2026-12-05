@@ -890,6 +890,420 @@
         "args": [
           "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
+        "method": "documents.proof"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/proof"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "VALIDATION_ERROR",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "VALIDATION_ERROR from case error.documents.proof.400.validation-error",
+            "requestId": "req_error.documents.proof.400.validation-error_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.documents.proof.400.validation-error",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.proof.400.validation-error_1"
+          },
+          "json": {
+            "detail": "VALIDATION_ERROR from case error.documents.proof.400.validation-error",
+            "error": "VALIDATION_ERROR",
+            "requestId": "req_error.documents.proof.400.validation-error_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "documents.proof gets 400 VALIDATION_ERROR"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.proof"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/proof"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "MISSING_API_KEY",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "MISSING_API_KEY from case error.documents.proof.401.missing-api-key",
+            "requestId": "req_error.documents.proof.401.missing-api-key_1",
+            "retryable": false,
+            "status": 401
+          },
+          "ok": false
+        }
+      },
+      "id": "error.documents.proof.401.missing-api-key",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.proof.401.missing-api-key_1"
+          },
+          "json": {
+            "detail": "MISSING_API_KEY from case error.documents.proof.401.missing-api-key",
+            "error": "MISSING_API_KEY",
+            "requestId": "req_error.documents.proof.401.missing-api-key_1"
+          },
+          "status": 401
+        }
+      ],
+      "title": "documents.proof gets 401 MISSING_API_KEY"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.proof"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/proof"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "FORBIDDEN",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "FORBIDDEN from case error.documents.proof.403.forbidden",
+            "requestId": "req_error.documents.proof.403.forbidden_1",
+            "retryable": false,
+            "status": 403
+          },
+          "ok": false
+        }
+      },
+      "id": "error.documents.proof.403.forbidden",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.proof.403.forbidden_1"
+          },
+          "json": {
+            "detail": "FORBIDDEN from case error.documents.proof.403.forbidden",
+            "error": "FORBIDDEN",
+            "requestId": "req_error.documents.proof.403.forbidden_1"
+          },
+          "status": 403
+        }
+      ],
+      "title": "documents.proof gets 403 FORBIDDEN"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.proof"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/proof"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "DOCUMENT_NOT_FOUND",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "DOCUMENT_NOT_FOUND from case error.documents.proof.404.document-not-found",
+            "requestId": "req_error.documents.proof.404.document-not-found_1",
+            "retryable": false,
+            "status": 404
+          },
+          "ok": false
+        }
+      },
+      "id": "error.documents.proof.404.document-not-found",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.proof.404.document-not-found_1"
+          },
+          "json": {
+            "detail": "DOCUMENT_NOT_FOUND from case error.documents.proof.404.document-not-found",
+            "error": "DOCUMENT_NOT_FOUND",
+            "requestId": "req_error.documents.proof.404.document-not-found_1"
+          },
+          "status": 404
+        }
+      ],
+      "title": "documents.proof gets 404 DOCUMENT_NOT_FOUND"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.proof"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/proof"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "PROOF_NOT_AVAILABLE",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "PROOF_NOT_AVAILABLE from case error.documents.proof.404.proof-not-available",
+            "requestId": "req_error.documents.proof.404.proof-not-available_1",
+            "retryable": false,
+            "status": 404
+          },
+          "ok": false
+        }
+      },
+      "id": "error.documents.proof.404.proof-not-available",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.proof.404.proof-not-available_1"
+          },
+          "json": {
+            "detail": "PROOF_NOT_AVAILABLE from case error.documents.proof.404.proof-not-available",
+            "error": "PROOF_NOT_AVAILABLE",
+            "requestId": "req_error.documents.proof.404.proof-not-available_1"
+          },
+          "status": 404
+        }
+      ],
+      "title": "documents.proof gets 404 PROOF_NOT_AVAILABLE"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.proof"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          },
+          {
+            "attempt": 2,
+            "delayMs": {
+              "max": 31,
+              "min": 10
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 2,
+            "type": "request"
+          },
+          {
+            "attempt": 3,
+            "delayMs": {
+              "max": 61,
+              "min": 20
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 3,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/proof"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "minGapMsBefore": 10,
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/proof"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "minGapMsBefore": 20,
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/proof"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "PROOF_SIGNING_UNAVAILABLE",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "PROOF_SIGNING_UNAVAILABLE from case error.documents.proof.503.proof-signing-unavailable",
+            "requestId": "req_error.documents.proof.503.proof-signing-unavailable_3",
+            "retryable": true,
+            "status": 503
+          },
+          "ok": false
+        }
+      },
+      "id": "error.documents.proof.503.proof-signing-unavailable",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.proof.503.proof-signing-unavailable_1"
+          },
+          "json": {
+            "detail": "PROOF_SIGNING_UNAVAILABLE from case error.documents.proof.503.proof-signing-unavailable",
+            "error": "PROOF_SIGNING_UNAVAILABLE",
+            "requestId": "req_error.documents.proof.503.proof-signing-unavailable_1"
+          },
+          "status": 503
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.proof.503.proof-signing-unavailable_2"
+          },
+          "json": {
+            "detail": "PROOF_SIGNING_UNAVAILABLE from case error.documents.proof.503.proof-signing-unavailable",
+            "error": "PROOF_SIGNING_UNAVAILABLE",
+            "requestId": "req_error.documents.proof.503.proof-signing-unavailable_2"
+          },
+          "status": 503
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.proof.503.proof-signing-unavailable_3"
+          },
+          "json": {
+            "detail": "PROOF_SIGNING_UNAVAILABLE from case error.documents.proof.503.proof-signing-unavailable",
+            "error": "PROOF_SIGNING_UNAVAILABLE",
+            "requestId": "req_error.documents.proof.503.proof-signing-unavailable_3"
+          },
+          "status": 503
+        }
+      ],
+      "title": "documents.proof gets 503 PROOF_SIGNING_UNAVAILABLE"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
         "method": "documents.thumbnails"
       },
       "expect": {
@@ -1486,6 +1900,130 @@
         }
       ],
       "title": "documents.thumbnails gets 500 INTERNAL_ERROR"
+    },
+    {
+      "call": {
+        "args": [
+          "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        ],
+        "method": "documents.verify"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+            },
+            "method": "POST",
+            "path": "/v1/integrity/verify"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "VALIDATION_ERROR",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "VALIDATION_ERROR from case error.documents.verify.400.validation-error",
+            "requestId": "req_error.documents.verify.400.validation-error_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.documents.verify.400.validation-error",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.verify.400.validation-error_1"
+          },
+          "json": {
+            "detail": "VALIDATION_ERROR from case error.documents.verify.400.validation-error",
+            "error": "VALIDATION_ERROR",
+            "requestId": "req_error.documents.verify.400.validation-error_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "documents.verify gets 400 VALIDATION_ERROR"
+    },
+    {
+      "call": {
+        "args": [
+          "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        ],
+        "method": "documents.verify"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+            },
+            "method": "POST",
+            "path": "/v1/integrity/verify"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "MISSING_API_KEY",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "MISSING_API_KEY from case error.documents.verify.401.missing-api-key",
+            "requestId": "req_error.documents.verify.401.missing-api-key_1",
+            "retryable": false,
+            "status": 401
+          },
+          "ok": false
+        }
+      },
+      "id": "error.documents.verify.401.missing-api-key",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.verify.401.missing-api-key_1"
+          },
+          "json": {
+            "detail": "MISSING_API_KEY from case error.documents.verify.401.missing-api-key",
+            "error": "MISSING_API_KEY",
+            "requestId": "req_error.documents.verify.401.missing-api-key_1"
+          },
+          "status": 401
+        }
+      ],
+      "title": "documents.verify gets 401 MISSING_API_KEY"
     },
     {
       "call": {
@@ -3791,6 +4329,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -3827,6 +4366,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -3915,6 +4455,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -4010,6 +4551,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -4067,6 +4609,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -4102,6 +4645,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -4152,6 +4696,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -4187,6 +4732,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -4430,6 +4976,342 @@
     {
       "call": {
         "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.proof"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/proof"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": {
+            "jws": "eyJhbGciOiJFUzI1NiJ9.e30.c2ln",
+            "proof": {
+              "document": {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "environment": "sandbox",
+                "format": "A4",
+                "id": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+                "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+                "pageCount": 2,
+                "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+                "projectSlug": "billing",
+                "sizeBytes": 38421,
+                "state": "available",
+                "templateSlug": "invoice"
+              },
+              "engineVersion": "0.18.0",
+              "hashes": {
+                "bundleHash": null,
+                "dataSha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                "pdfSha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657"
+              },
+              "iat": 1796380000,
+              "iss": "https://api.poli.page",
+              "type": "poli-page.document-proof",
+              "version": 1
+            }
+          }
+        }
+      },
+      "id": "documents.proof.ok",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_proof_ok"
+          },
+          "json": {
+            "jws": "eyJhbGciOiJFUzI1NiJ9.e30.c2ln",
+            "proof": {
+              "document": {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "environment": "sandbox",
+                "format": "A4",
+                "id": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+                "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+                "pageCount": 2,
+                "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+                "projectSlug": "billing",
+                "sizeBytes": 38421,
+                "state": "available",
+                "templateSlug": "invoice"
+              },
+              "engineVersion": "0.18.0",
+              "hashes": {
+                "bundleHash": null,
+                "dataSha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                "pdfSha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657"
+              },
+              "iat": 1796380000,
+              "iss": "https://api.poli.page",
+              "type": "poli-page.document-proof",
+              "version": 1
+            }
+          },
+          "status": 200
+        }
+      ],
+      "title": "documents.proof returns the proof and its JWS"
+    },
+    {
+      "call": {
+        "args": [
+          "doc a/b"
+        ],
+        "method": "documents.proof"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/doc%20a%2Fb/proof"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": {
+            "jws": "eyJhbGciOiJFUzI1NiJ9.e30.c2ln",
+            "proof": {
+              "document": {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "environment": "sandbox",
+                "format": "A4",
+                "id": "doc a/b",
+                "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+                "pageCount": 2,
+                "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+                "projectSlug": "billing",
+                "sizeBytes": 38421,
+                "state": "available",
+                "templateSlug": "invoice"
+              },
+              "engineVersion": "0.18.0",
+              "hashes": {
+                "bundleHash": null,
+                "dataSha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                "pdfSha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657"
+              },
+              "iat": 1796380000,
+              "iss": "https://api.poli.page",
+              "type": "poli-page.document-proof",
+              "version": 1
+            }
+          }
+        }
+      },
+      "id": "documents.proof.id-encoding",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_proof_encoded"
+          },
+          "json": {
+            "jws": "eyJhbGciOiJFUzI1NiJ9.e30.c2ln",
+            "proof": {
+              "document": {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "environment": "sandbox",
+                "format": "A4",
+                "id": "doc a/b",
+                "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+                "pageCount": 2,
+                "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+                "projectSlug": "billing",
+                "sizeBytes": 38421,
+                "state": "available",
+                "templateSlug": "invoice"
+              },
+              "engineVersion": "0.18.0",
+              "hashes": {
+                "bundleHash": null,
+                "dataSha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                "pdfSha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657"
+              },
+              "iat": 1796380000,
+              "iss": "https://api.poli.page",
+              "type": "poli-page.document-proof",
+              "version": 1
+            }
+          },
+          "status": 200
+        }
+      ],
+      "title": "documents.proof URL-encodes the id into one path segment"
+    },
+    {
+      "call": {
+        "args": [
+          "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        ],
+        "method": "documents.verify"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+            },
+            "method": "POST",
+            "path": "/v1/integrity/verify"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": {
+            "matches": [
+              {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+                "environment": "sandbox",
+                "projectSlug": "billing",
+                "state": "available",
+                "templateSlug": "invoice"
+              },
+              {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "documentId": "4a8d6f20-9c1b-4e37-b5a2-7e0f3c9d1b68",
+                "environment": "sandbox",
+                "projectSlug": null,
+                "state": "deleted",
+                "templateSlug": null
+              }
+            ]
+          }
+        }
+      },
+      "id": "documents.verify.ok",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_verify_ok"
+          },
+          "json": {
+            "matches": [
+              {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+                "environment": "sandbox",
+                "projectSlug": "billing",
+                "state": "available",
+                "templateSlug": "invoice"
+              },
+              {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "documentId": "4a8d6f20-9c1b-4e37-b5a2-7e0f3c9d1b68",
+                "environment": "sandbox",
+                "projectSlug": null,
+                "state": "deleted",
+                "templateSlug": null
+              }
+            ]
+          },
+          "status": 200
+        }
+      ],
+      "title": "documents.verify sends the hash and returns every match"
+    },
+    {
+      "call": {
+        "args": [
+          "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        ],
+        "method": "documents.verify"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+            },
+            "method": "POST",
+            "path": "/v1/integrity/verify"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": {
+            "matches": []
+          }
+        }
+      },
+      "id": "documents.verify.no-match",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_verify_none"
+          },
+          "json": {
+            "matches": []
+          },
+          "status": 200
+        }
+      ],
+      "title": "documents.verify returns an empty list when no document matches"
+    },
+    {
+      "call": {
+        "args": [
           {
             "data": {
               "invoiceNumber": "INV-001"
@@ -4504,6 +5386,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -4552,6 +5435,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -4641,6 +5525,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -4689,6 +5574,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -4774,6 +5660,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -4822,6 +5709,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -4908,6 +5796,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -4956,6 +5845,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -5042,6 +5932,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -5090,6 +5981,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -5179,6 +6071,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -5227,6 +6120,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -5316,6 +6210,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -5364,6 +6259,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -5684,6 +6580,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -5742,6 +6639,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -6145,6 +7043,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -6247,6 +7146,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -6345,6 +7245,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -6448,6 +7349,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -7522,6 +8424,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -7557,6 +8460,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -7565,6 +8469,178 @@
         }
       ],
       "title": "An environment name the SDK does not know passes through verbatim"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.proof"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/proof"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": {
+            "jws": "eyJhbGciOiJFUzI1NiJ9.e30.c2ln",
+            "proof": {
+              "document": {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "environment": "sandbox",
+                "format": "A4",
+                "id": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+                "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+                "pageCount": 2,
+                "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+                "projectSlug": "billing",
+                "sizeBytes": 38421,
+                "state": "sealed",
+                "templateSlug": "invoice"
+              },
+              "engineVersion": "0.18.0",
+              "hashes": {
+                "bundleHash": null,
+                "dataSha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                "pdfSha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657"
+              },
+              "iat": 1796380000,
+              "iss": "https://api.poli.page",
+              "type": "poli-page.document-proof",
+              "version": 2
+            }
+          }
+        }
+      },
+      "id": "forward.proof",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_forward_proof"
+          },
+          "json": {
+            "jws": "eyJhbGciOiJFUzI1NiJ9.e30.c2ln",
+            "proof": {
+              "document": {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "environment": "sandbox",
+                "format": "A4",
+                "id": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+                "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+                "pageCount": 2,
+                "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+                "projectSlug": "billing",
+                "sizeBytes": 38421,
+                "state": "sealed",
+                "templateSlug": "invoice"
+              },
+              "engineVersion": "0.18.0",
+              "hashes": {
+                "bundleHash": null,
+                "dataSha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                "pdfSha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657"
+              },
+              "iat": 1796380000,
+              "iss": "https://api.poli.page",
+              "seal": {
+                "day": "2026-12-04"
+              },
+              "type": "poli-page.document-proof",
+              "version": 2
+            }
+          },
+          "status": 200
+        }
+      ],
+      "title": "A proof version and state the SDK does not know pass through; an unknown field is dropped"
+    },
+    {
+      "call": {
+        "args": [
+          "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        ],
+        "method": "documents.verify"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+            },
+            "method": "POST",
+            "path": "/v1/integrity/verify"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": {
+            "matches": [
+              {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+                "environment": "sandbox",
+                "projectSlug": "billing",
+                "state": "sealed",
+                "templateSlug": "invoice"
+              }
+            ]
+          }
+        }
+      },
+      "id": "forward.verify-state",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_forward_verify_state"
+          },
+          "json": {
+            "matches": [
+              {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+                "environment": "sandbox",
+                "projectSlug": "billing",
+                "state": "sealed",
+                "templateSlug": "invoice"
+              }
+            ]
+          },
+          "status": 200
+        }
+      ],
+      "title": "A match state the SDK does not know passes through verbatim"
     },
     {
       "expect": {
@@ -7614,6 +8690,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -7671,6 +8748,7 @@
             "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
             "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
             "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
             "sizeBytes": 38421,
             "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
             "templateSlug": "invoice"
@@ -8478,7 +9556,9 @@
       "DELETE /v1/documents/:id": "documents.delete",
       "GET /v1/documents/:id": "documents.get",
       "GET /v1/documents/:id/preview": "documents.preview",
+      "GET /v1/documents/:id/proof": "documents.proof",
       "POST /v1/documents/:id/thumbnails": "documents.thumbnails",
+      "POST /v1/integrity/verify": "documents.verify",
       "POST /v1/render": "render.document"
     },
     "implErrorBody": [
@@ -8529,6 +9609,14 @@
       {
         "id": "N-DURATION-MS",
         "text": "Durations become integer milliseconds."
+      },
+      {
+        "id": "N-PROOF",
+        "text": "A proof result becomes { proof, jws } with the fields of sdk-specification.md §7.7 only; other response fields are dropped."
+      },
+      {
+        "id": "N-VERIFY",
+        "text": "A verify result becomes { matches }, each match with the fields of sdk-specification.md §7.8 only."
       }
     ],
     "retryAfterClampMs": 30000,
@@ -8637,6 +9725,7 @@
       "io_error": {
         "fileHelperOnly": true,
         "message": "Failed to write PDF: {reason}",
+        "readMessage": "Failed to read file: {reason}",
         "status": "none"
       },
       "network_error": {
@@ -8666,6 +9755,10 @@
         "route": "GET /v1/documents/:id"
       },
       {
+        "method": "documents.proof",
+        "route": "GET /v1/documents/:id/proof"
+      },
+      {
         "method": "documents.preview",
         "route": "GET /v1/documents/:id/preview"
       },
@@ -8676,6 +9769,10 @@
       {
         "method": "documents.delete",
         "route": "DELETE /v1/documents/:id"
+      },
+      {
+        "method": "documents.verify",
+        "route": "POST /v1/integrity/verify"
       }
     ]
   },

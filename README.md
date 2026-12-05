@@ -129,7 +129,8 @@ own text); an entry with `networkMessage` uses it instead when the failure has n
 one with `timeoutMessage` when the client's `timeoutMs` elapsed. An entry's `status` says where the
 error's status comes from: `none`, `storage` (the presigned-URL download) or `api` (the API's
 answer). An entry with `dynamicOnly` is raised only by dynamically typed SDKs, one with
-`fileHelperOnly` only by render-to-file helpers; no case reaches the latter.
+`fileHelperOnly` only by file helpers (render-to-file and `verifyFile`); no case reaches the latter.
+`readMessage` is used instead of `message` when a file helper could not read its input.
 
 ## License
 
