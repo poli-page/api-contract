@@ -9202,6 +9202,12 @@
       "status": 401
     },
     {
+      "code": "MFA_ENROLMENT_REQUIRED",
+      "method": "GET",
+      "route": "/v1/me",
+      "status": 403
+    },
+    {
       "code": "NOT_A_MEMBER",
       "method": "GET",
       "route": "/v1/me",
