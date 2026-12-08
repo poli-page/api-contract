@@ -496,6 +496,65 @@
         ],
         "result": {
           "error": {
+            "code": "ORGANIZATION_DELETION_SCHEDULED",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "ORGANIZATION_DELETION_SCHEDULED from case error.documents.get.401.organization-deletion-scheduled",
+            "requestId": "req_error.documents.get.401.organization-deletion-scheduled_1",
+            "retryable": false,
+            "status": 401
+          },
+          "ok": false
+        }
+      },
+      "id": "error.documents.get.401.organization-deletion-scheduled",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.get.401.organization-deletion-scheduled_1"
+          },
+          "json": {
+            "detail": "ORGANIZATION_DELETION_SCHEDULED from case error.documents.get.401.organization-deletion-scheduled",
+            "error": "ORGANIZATION_DELETION_SCHEDULED",
+            "requestId": "req_error.documents.get.401.organization-deletion-scheduled_1"
+          },
+          "status": 401
+        }
+      ],
+      "title": "documents.get gets 401 ORGANIZATION_DELETION_SCHEDULED"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.get"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+          }
+        ],
+        "result": {
+          "error": {
             "code": "FORBIDDEN",
             "isAuthError": true,
             "isNetworkError": false,
@@ -9029,6 +9088,12 @@
     },
     {
       "code": "MISSING_API_KEY",
+      "method": "GET",
+      "route": "/v1/documents/:id",
+      "status": 401
+    },
+    {
+      "code": "ORGANIZATION_DELETION_SCHEDULED",
       "method": "GET",
       "route": "/v1/documents/:id",
       "status": 401
