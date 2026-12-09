@@ -9273,6 +9273,12 @@
       "status": 401
     },
     {
+      "code": "SESSION_EXPIRED",
+      "method": "GET",
+      "route": "/v1/me",
+      "status": 401
+    },
+    {
       "code": "ACCOUNT_DELETION_SCHEDULED",
       "method": "GET",
       "route": "/v1/me",
