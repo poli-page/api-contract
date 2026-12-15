@@ -9305,6 +9305,36 @@
     {
       "code": "ENVIRONMENT_MISMATCH",
       "method": "POST",
+      "route": "/v1/preview",
+      "status": 400
+    },
+    {
+      "code": "MISSING_DATA",
+      "method": "POST",
+      "route": "/v1/preview",
+      "status": 400
+    },
+    {
+      "code": "PROJECT_REQUIRED_FOR_DOCUMENT",
+      "method": "POST",
+      "route": "/v1/preview",
+      "status": 400
+    },
+    {
+      "code": "PROJECT_NOT_IN_ENVIRONMENT",
+      "method": "POST",
+      "route": "/v1/preview",
+      "status": 404
+    },
+    {
+      "code": "RATE_LIMIT_EXCEEDED",
+      "method": "POST",
+      "route": "/v1/preview",
+      "status": 429
+    },
+    {
+      "code": "ENVIRONMENT_MISMATCH",
+      "method": "POST",
       "route": "/v1/projects/:project/publish",
       "status": 400
     },
@@ -10542,6 +10572,23 @@
               ],
               "type": "object"
             }
+          },
+          "status": 200
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/preview",
+      "responses": [
+        {
+          "body": {
+            "contentType": "text/html; charset=utf-8",
+            "headers": [
+              "X-Document-Page-Count",
+              "Content-Security-Policy"
+            ],
+            "kind": "raw"
           },
           "status": 200
         }
