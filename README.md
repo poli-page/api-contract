@@ -52,6 +52,20 @@ updates:
               - 'poli-page/api-contract'
 ```
 
+Or pin it in a file of your repository, as the Poli Page SDKs and integrations do: a root
+`api-contract.pin` holding `<40-hex commit> vX.Y.Z`, and a step that downloads that commit's
+`contract.json` (a bot that may not change `.github/` can then move the pin):
+
+```yaml
+- id: contract
+  shell: bash
+  run: |
+      sha=$(sed -n '1s/^\([0-9a-f]\{40\}\) v[0-9][0-9A-Za-z.-]*$/\1/p' api-contract.pin)
+      [ -n "$sha" ] || { echo "::error file=api-contract.pin::the first line must be '<40-hex commit> vX.Y.Z'"; exit 1; }
+      curl -fsSL --retry 3 -o "$RUNNER_TEMP/poli-page-contract.json" "https://raw.githubusercontent.com/poli-page/api-contract/$sha/contract.json"
+      echo "path=$RUNNER_TEMP/poli-page-contract.json" >> "$GITHUB_OUTPUT"
+```
+
 ## `contract.json`
 
 One JSON object, keys sorted, with five fields.
