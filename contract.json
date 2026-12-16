@@ -9339,6 +9339,12 @@
       "status": 400
     },
     {
+      "code": "PROJECT_TOO_LARGE",
+      "method": "POST",
+      "route": "/v1/projects/:project/publish",
+      "status": 400
+    },
+    {
       "code": "TEMPLATE_UNSAFE",
       "method": "POST",
       "route": "/v1/projects/:project/publish",
@@ -9393,6 +9399,12 @@
       "status": 404
     },
     {
+      "code": "UPLOAD_NOT_FOUND",
+      "method": "POST",
+      "route": "/v1/projects/:project/publish",
+      "status": 404
+    },
+    {
       "code": "ENVIRONMENT_READ_ONLY",
       "method": "POST",
       "route": "/v1/projects/:project/publish",
@@ -9405,10 +9417,28 @@
       "status": 409
     },
     {
+      "code": "UPLOAD_CHECKSUM_MISMATCH",
+      "method": "POST",
+      "route": "/v1/projects/:project/publish",
+      "status": 409
+    },
+    {
+      "code": "UPLOAD_FILE_MISSING",
+      "method": "POST",
+      "route": "/v1/projects/:project/publish",
+      "status": 409
+    },
+    {
       "code": "BUNDLE_TOO_LARGE",
       "method": "POST",
       "route": "/v1/projects/:project/publish",
       "status": 413
+    },
+    {
+      "code": "INTERNAL_ERROR",
+      "method": "POST",
+      "route": "/v1/projects/:project/publish",
+      "status": 500
     },
     {
       "code": "ENVIRONMENT_MISMATCH",
