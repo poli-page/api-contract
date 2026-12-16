@@ -9411,6 +9411,24 @@
       "status": 413
     },
     {
+      "code": "ENVIRONMENT_MISMATCH",
+      "method": "POST",
+      "route": "/v1/projects/:project/uploads",
+      "status": 400
+    },
+    {
+      "code": "VALIDATION_ERROR",
+      "method": "POST",
+      "route": "/v1/projects/:project/uploads",
+      "status": 400
+    },
+    {
+      "code": "FORBIDDEN",
+      "method": "POST",
+      "route": "/v1/projects/:project/uploads",
+      "status": 403
+    },
+    {
       "code": "EMPTY_DOCUMENT",
       "method": "POST",
       "route": "/v1/render",
@@ -10640,6 +10658,72 @@
                 "logId",
                 "fileCount",
                 "totalBytes"
+              ],
+              "type": "object"
+            }
+          },
+          "status": 200
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/projects/:project/uploads",
+      "responses": [
+        {
+          "body": {
+            "kind": "json",
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "headers": {
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "type": "object"
+                      },
+                      "path": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "url",
+                      "headers"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "reused": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "uploadId": {
+                  "type": "string"
+                },
+                "urlsExpireAt": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "uploadId",
+                "urlsExpireAt",
+                "files",
+                "reused"
               ],
               "type": "object"
             }
