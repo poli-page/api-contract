@@ -2086,6 +2086,1064 @@
     },
     {
       "call": {
+        "args": [],
+        "method": "auth.whoami"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/me"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "MISSING_ORG_CONTEXT",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "MISSING_ORG_CONTEXT from case error.auth.whoami.400.missing-org-context",
+            "requestId": "req_error.auth.whoami.400.missing-org-context_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.auth.whoami.400.missing-org-context",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.auth.whoami.400.missing-org-context_1"
+          },
+          "json": {
+            "detail": "MISSING_ORG_CONTEXT from case error.auth.whoami.400.missing-org-context",
+            "error": "MISSING_ORG_CONTEXT",
+            "requestId": "req_error.auth.whoami.400.missing-org-context_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "auth.whoami gets 400 MISSING_ORG_CONTEXT"
+    },
+    {
+      "call": {
+        "args": [],
+        "method": "auth.whoami"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/me"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "VALIDATION_ERROR",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "VALIDATION_ERROR from case error.auth.whoami.400.validation-error",
+            "requestId": "req_error.auth.whoami.400.validation-error_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.auth.whoami.400.validation-error",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.auth.whoami.400.validation-error_1"
+          },
+          "json": {
+            "detail": "VALIDATION_ERROR from case error.auth.whoami.400.validation-error",
+            "error": "VALIDATION_ERROR",
+            "requestId": "req_error.auth.whoami.400.validation-error_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "auth.whoami gets 400 VALIDATION_ERROR"
+    },
+    {
+      "call": {
+        "args": [],
+        "method": "auth.whoami"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/me"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "ACCOUNT_DELETION_SCHEDULED",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "ACCOUNT_DELETION_SCHEDULED from case error.auth.whoami.401.account-deletion-scheduled",
+            "requestId": "req_error.auth.whoami.401.account-deletion-scheduled_1",
+            "retryable": false,
+            "status": 401
+          },
+          "ok": false
+        }
+      },
+      "id": "error.auth.whoami.401.account-deletion-scheduled",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.auth.whoami.401.account-deletion-scheduled_1"
+          },
+          "json": {
+            "detail": "ACCOUNT_DELETION_SCHEDULED from case error.auth.whoami.401.account-deletion-scheduled",
+            "error": "ACCOUNT_DELETION_SCHEDULED",
+            "requestId": "req_error.auth.whoami.401.account-deletion-scheduled_1"
+          },
+          "status": 401
+        }
+      ],
+      "title": "auth.whoami gets 401 ACCOUNT_DELETION_SCHEDULED"
+    },
+    {
+      "call": {
+        "args": [],
+        "method": "auth.whoami"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/me"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "API_KEY_EXPIRED",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "API_KEY_EXPIRED from case error.auth.whoami.401.api-key-expired",
+            "requestId": "req_error.auth.whoami.401.api-key-expired_1",
+            "retryable": false,
+            "status": 401
+          },
+          "ok": false
+        }
+      },
+      "id": "error.auth.whoami.401.api-key-expired",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.auth.whoami.401.api-key-expired_1"
+          },
+          "json": {
+            "detail": "API_KEY_EXPIRED from case error.auth.whoami.401.api-key-expired",
+            "error": "API_KEY_EXPIRED",
+            "requestId": "req_error.auth.whoami.401.api-key-expired_1"
+          },
+          "status": 401
+        }
+      ],
+      "title": "auth.whoami gets 401 API_KEY_EXPIRED"
+    },
+    {
+      "call": {
+        "args": [],
+        "method": "auth.whoami"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/me"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "INVALID_API_KEY",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "INVALID_API_KEY from case error.auth.whoami.401.invalid-api-key",
+            "requestId": "req_error.auth.whoami.401.invalid-api-key_1",
+            "retryable": false,
+            "status": 401
+          },
+          "ok": false
+        }
+      },
+      "id": "error.auth.whoami.401.invalid-api-key",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.auth.whoami.401.invalid-api-key_1"
+          },
+          "json": {
+            "detail": "INVALID_API_KEY from case error.auth.whoami.401.invalid-api-key",
+            "error": "INVALID_API_KEY",
+            "requestId": "req_error.auth.whoami.401.invalid-api-key_1"
+          },
+          "status": 401
+        }
+      ],
+      "title": "auth.whoami gets 401 INVALID_API_KEY"
+    },
+    {
+      "call": {
+        "args": [],
+        "method": "auth.whoami"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/me"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "MISSING_API_KEY",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "MISSING_API_KEY from case error.auth.whoami.401.missing-api-key",
+            "requestId": "req_error.auth.whoami.401.missing-api-key_1",
+            "retryable": false,
+            "status": 401
+          },
+          "ok": false
+        }
+      },
+      "id": "error.auth.whoami.401.missing-api-key",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.auth.whoami.401.missing-api-key_1"
+          },
+          "json": {
+            "detail": "MISSING_API_KEY from case error.auth.whoami.401.missing-api-key",
+            "error": "MISSING_API_KEY",
+            "requestId": "req_error.auth.whoami.401.missing-api-key_1"
+          },
+          "status": 401
+        }
+      ],
+      "title": "auth.whoami gets 401 MISSING_API_KEY"
+    },
+    {
+      "call": {
+        "args": [],
+        "method": "auth.whoami"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/me"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "SESSION_EXPIRED",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "SESSION_EXPIRED from case error.auth.whoami.401.session-expired",
+            "requestId": "req_error.auth.whoami.401.session-expired_1",
+            "retryable": false,
+            "status": 401
+          },
+          "ok": false
+        }
+      },
+      "id": "error.auth.whoami.401.session-expired",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.auth.whoami.401.session-expired_1"
+          },
+          "json": {
+            "detail": "SESSION_EXPIRED from case error.auth.whoami.401.session-expired",
+            "error": "SESSION_EXPIRED",
+            "requestId": "req_error.auth.whoami.401.session-expired_1"
+          },
+          "status": 401
+        }
+      ],
+      "title": "auth.whoami gets 401 SESSION_EXPIRED"
+    },
+    {
+      "call": {
+        "args": [],
+        "method": "auth.whoami"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/me"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "ACCOUNT_DELETION_SCHEDULED",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "ACCOUNT_DELETION_SCHEDULED from case error.auth.whoami.403.account-deletion-scheduled",
+            "requestId": "req_error.auth.whoami.403.account-deletion-scheduled_1",
+            "retryable": false,
+            "status": 403
+          },
+          "ok": false
+        }
+      },
+      "id": "error.auth.whoami.403.account-deletion-scheduled",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.auth.whoami.403.account-deletion-scheduled_1"
+          },
+          "json": {
+            "detail": "ACCOUNT_DELETION_SCHEDULED from case error.auth.whoami.403.account-deletion-scheduled",
+            "error": "ACCOUNT_DELETION_SCHEDULED",
+            "requestId": "req_error.auth.whoami.403.account-deletion-scheduled_1"
+          },
+          "status": 403
+        }
+      ],
+      "title": "auth.whoami gets 403 ACCOUNT_DELETION_SCHEDULED"
+    },
+    {
+      "call": {
+        "args": [],
+        "method": "auth.whoami"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/me"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "MFA_ENROLMENT_REQUIRED",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "MFA_ENROLMENT_REQUIRED from case error.auth.whoami.403.mfa-enrolment-required",
+            "requestId": "req_error.auth.whoami.403.mfa-enrolment-required_1",
+            "retryable": false,
+            "status": 403
+          },
+          "ok": false
+        }
+      },
+      "id": "error.auth.whoami.403.mfa-enrolment-required",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.auth.whoami.403.mfa-enrolment-required_1"
+          },
+          "json": {
+            "detail": "MFA_ENROLMENT_REQUIRED from case error.auth.whoami.403.mfa-enrolment-required",
+            "error": "MFA_ENROLMENT_REQUIRED",
+            "requestId": "req_error.auth.whoami.403.mfa-enrolment-required_1"
+          },
+          "status": 403
+        }
+      ],
+      "title": "auth.whoami gets 403 MFA_ENROLMENT_REQUIRED"
+    },
+    {
+      "call": {
+        "args": [],
+        "method": "auth.whoami"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/me"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "NOT_A_MEMBER",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "NOT_A_MEMBER from case error.auth.whoami.403.not-a-member",
+            "requestId": "req_error.auth.whoami.403.not-a-member_1",
+            "retryable": false,
+            "status": 403
+          },
+          "ok": false
+        }
+      },
+      "id": "error.auth.whoami.403.not-a-member",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.auth.whoami.403.not-a-member_1"
+          },
+          "json": {
+            "detail": "NOT_A_MEMBER from case error.auth.whoami.403.not-a-member",
+            "error": "NOT_A_MEMBER",
+            "requestId": "req_error.auth.whoami.403.not-a-member_1"
+          },
+          "status": 403
+        }
+      ],
+      "title": "auth.whoami gets 403 NOT_A_MEMBER"
+    },
+    {
+      "call": {
+        "args": [],
+        "method": "auth.whoami"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/me"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "CLIENT_VERSION_UNSUPPORTED",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "CLIENT_VERSION_UNSUPPORTED from case error.auth.whoami.426.client-version-unsupported",
+            "requestId": "req_error.auth.whoami.426.client-version-unsupported_1",
+            "retryable": false,
+            "status": 426
+          },
+          "ok": false
+        }
+      },
+      "id": "error.auth.whoami.426.client-version-unsupported",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.auth.whoami.426.client-version-unsupported_1"
+          },
+          "json": {
+            "detail": "CLIENT_VERSION_UNSUPPORTED from case error.auth.whoami.426.client-version-unsupported",
+            "error": "CLIENT_VERSION_UNSUPPORTED",
+            "requestId": "req_error.auth.whoami.426.client-version-unsupported_1"
+          },
+          "status": 426
+        }
+      ],
+      "title": "auth.whoami gets 426 CLIENT_VERSION_UNSUPPORTED"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.preview"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/preview"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "ENVIRONMENT_MISMATCH",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "ENVIRONMENT_MISMATCH from case error.render.preview.400.environment-mismatch",
+            "requestId": "req_error.render.preview.400.environment-mismatch_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.preview.400.environment-mismatch",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.preview.400.environment-mismatch_1"
+          },
+          "json": {
+            "detail": "ENVIRONMENT_MISMATCH from case error.render.preview.400.environment-mismatch",
+            "error": "ENVIRONMENT_MISMATCH",
+            "requestId": "req_error.render.preview.400.environment-mismatch_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "render.preview gets 400 ENVIRONMENT_MISMATCH"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.preview"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/preview"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "MISSING_DATA",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "MISSING_DATA from case error.render.preview.400.missing-data",
+            "requestId": "req_error.render.preview.400.missing-data_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.preview.400.missing-data",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.preview.400.missing-data_1"
+          },
+          "json": {
+            "detail": "MISSING_DATA from case error.render.preview.400.missing-data",
+            "error": "MISSING_DATA",
+            "requestId": "req_error.render.preview.400.missing-data_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "render.preview gets 400 MISSING_DATA"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.preview"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/preview"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "PROJECT_REQUIRED_FOR_DOCUMENT",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "PROJECT_REQUIRED_FOR_DOCUMENT from case error.render.preview.400.project-required-for-document",
+            "requestId": "req_error.render.preview.400.project-required-for-document_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.preview.400.project-required-for-document",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.preview.400.project-required-for-document_1"
+          },
+          "json": {
+            "detail": "PROJECT_REQUIRED_FOR_DOCUMENT from case error.render.preview.400.project-required-for-document",
+            "error": "PROJECT_REQUIRED_FOR_DOCUMENT",
+            "requestId": "req_error.render.preview.400.project-required-for-document_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "render.preview gets 400 PROJECT_REQUIRED_FOR_DOCUMENT"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.preview"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/preview"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "PROJECT_NOT_IN_ENVIRONMENT",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "PROJECT_NOT_IN_ENVIRONMENT from case error.render.preview.404.project-not-in-environment",
+            "requestId": "req_error.render.preview.404.project-not-in-environment_1",
+            "retryable": false,
+            "status": 404
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.preview.404.project-not-in-environment",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.preview.404.project-not-in-environment_1"
+          },
+          "json": {
+            "detail": "PROJECT_NOT_IN_ENVIRONMENT from case error.render.preview.404.project-not-in-environment",
+            "error": "PROJECT_NOT_IN_ENVIRONMENT",
+            "requestId": "req_error.render.preview.404.project-not-in-environment_1"
+          },
+          "status": 404
+        }
+      ],
+      "title": "render.preview gets 404 PROJECT_NOT_IN_ENVIRONMENT"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.preview"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          },
+          {
+            "attempt": 2,
+            "delayMs": 1000,
+            "type": "retry"
+          },
+          {
+            "attempt": 2,
+            "type": "request"
+          },
+          {
+            "attempt": 3,
+            "delayMs": 1000,
+            "type": "retry"
+          },
+          {
+            "attempt": 3,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/preview"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 1000,
+            "path": "/v1/preview"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 1000,
+            "path": "/v1/preview"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "RATE_LIMIT_EXCEEDED",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": true,
+            "isValidationError": false,
+            "message": "RATE_LIMIT_EXCEEDED from case error.render.preview.429.rate-limit-exceeded",
+            "requestId": "req_error.render.preview.429.rate-limit-exceeded_3",
+            "retryable": true,
+            "status": 429
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.preview.429.rate-limit-exceeded",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_error.render.preview.429.rate-limit-exceeded_1"
+          },
+          "json": {
+            "detail": "RATE_LIMIT_EXCEEDED from case error.render.preview.429.rate-limit-exceeded",
+            "error": "RATE_LIMIT_EXCEEDED",
+            "requestId": "req_error.render.preview.429.rate-limit-exceeded_1"
+          },
+          "status": 429
+        },
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_error.render.preview.429.rate-limit-exceeded_2"
+          },
+          "json": {
+            "detail": "RATE_LIMIT_EXCEEDED from case error.render.preview.429.rate-limit-exceeded",
+            "error": "RATE_LIMIT_EXCEEDED",
+            "requestId": "req_error.render.preview.429.rate-limit-exceeded_2"
+          },
+          "status": 429
+        },
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_error.render.preview.429.rate-limit-exceeded_3"
+          },
+          "json": {
+            "detail": "RATE_LIMIT_EXCEEDED from case error.render.preview.429.rate-limit-exceeded",
+            "error": "RATE_LIMIT_EXCEEDED",
+            "requestId": "req_error.render.preview.429.rate-limit-exceeded_3"
+          },
+          "status": 429
+        }
+      ],
+      "title": "render.preview gets 429 RATE_LIMIT_EXCEEDED"
+    },
+    {
+      "call": {
         "args": [
           {
             "data": {
@@ -4630,6 +5688,69 @@
     {
       "call": {
         "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.preview"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/preview"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": {
+            "html": "<!doctype html><html><body><div class=\"poli-page\">Facture n° 1</div><div class=\"poli-page\">Page 2</div></body></html>",
+            "pageCount": 2
+          }
+        }
+      },
+      "id": "render.preview.ok",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "content-type": "text/html; charset=utf-8",
+            "x-document-page-count": "2",
+            "x-request-id": "req_render_preview_ok"
+          },
+          "status": 200,
+          "text": "<!doctype html><html><body><div class=\"poli-page\">Facture n° 1</div><div class=\"poli-page\">Page 2</div></body></html>"
+        }
+      ],
+      "title": "render.preview returns the HTML and X-Document-Page-Count"
+    },
+    {
+      "call": {
+        "args": [
           "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
         "method": "documents.get"
@@ -5367,6 +6488,100 @@
         }
       ],
       "title": "documents.verify returns an empty list when no document matches"
+    },
+    {
+      "call": {
+        "args": [],
+        "method": "auth.whoami"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/me"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": {
+            "auth": {
+              "environment": "sandbox",
+              "expiresAt": "2027-03-01T00:00:00.000Z",
+              "keyType": "standard",
+              "mode": "api-key",
+              "projects": null,
+              "role": null,
+              "serviceAccount": null
+            },
+            "key": {
+              "createdAt": "2026-09-29T10:00:00.000Z",
+              "id": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+              "lastUsedAt": "2026-12-18T09:00:00.000Z",
+              "name": "Billing service",
+              "prefix": "pp_sandbox_",
+              "preview": "pp_sandbox_3f9a...d7e8"
+            },
+            "org": {
+              "id": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+              "lifecycleStatus": "active",
+              "name": "Acme",
+              "slug": "acme",
+              "tier": "pro"
+            }
+          }
+        }
+      },
+      "id": "auth.whoami.ok",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_whoami_ok"
+          },
+          "json": {
+            "auth": {
+              "environment": "sandbox",
+              "expiresAt": "2027-03-01T00:00:00.000Z",
+              "keyType": "standard",
+              "mode": "api-key",
+              "projects": null,
+              "role": null,
+              "serviceAccount": null
+            },
+            "key": {
+              "createdAt": "2026-09-29T10:00:00.000Z",
+              "id": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+              "lastUsedAt": "2026-12-18T09:00:00.000Z",
+              "name": "Billing service",
+              "prefix": "pp_sandbox_",
+              "preview": "pp_sandbox_3f9a...d7e8"
+            },
+            "org": {
+              "id": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+              "lifecycleStatus": "active",
+              "name": "Acme",
+              "slug": "acme",
+              "tier": "pro"
+            },
+            "user": null
+          },
+          "status": 200
+        }
+      ],
+      "title": "auth.whoami returns the identity of its key, without user"
     },
     {
       "call": {
@@ -8764,7 +9979,155 @@
           "status": 200
         }
       ],
-      "title": "GET /render/pdf answers the rendered PDF"
+      "title": "GET /render/pdf answers render.pdf"
+    },
+    {
+      "expect": {
+        "contentType": "application/pdf",
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "none",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c"
+          }
+        ],
+        "status": 200
+      },
+      "id": "impl.render-pdf-stream",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/render/stream"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_render_ok"
+          },
+          "json": {
+            "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+            "createdAt": "2026-09-29T09:45:22.000Z",
+            "diagnostics": [],
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+            "environment": "sandbox",
+            "expiresAt": "2026-09-29T10:00:22.000Z",
+            "format": "A4",
+            "locale": "fr-FR",
+            "metadata": {
+              "customerId": "cust_123"
+            },
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+            "orientation": "portrait",
+            "pageCount": 2,
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+            "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
+            "sizeBytes": 38421,
+            "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
+            "templateSlug": "invoice"
+          },
+          "status": 200
+        },
+        {
+          "base64": "JVBERi0xLjQKMSAwIG9iaiA8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4gZW5kb2JqCjIgMCBvYmogPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFtdIC9Db3VudCAwID4+IGVuZG9iagp0cmFpbGVyIDw8IC9Sb290IDEgMCBSID4+CiUlRU9GCg==",
+          "headers": {
+            "content-type": "application/pdf"
+          },
+          "status": 200
+        }
+      ],
+      "title": "GET /render/stream answers render.pdfStream"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "status": 200
+      },
+      "id": "impl.render-document",
+      "kind": "impl",
+      "request": {
+        "method": "POST",
+        "path": "/documents"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_render_ok"
+          },
+          "json": {
+            "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+            "createdAt": "2026-09-29T09:45:22.000Z",
+            "diagnostics": [],
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+            "environment": "sandbox",
+            "expiresAt": "2026-09-29T10:00:22.000Z",
+            "format": "A4",
+            "locale": "fr-FR",
+            "metadata": {
+              "customerId": "cust_123"
+            },
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+            "orientation": "portrait",
+            "pageCount": 2,
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+            "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
+            "sizeBytes": 38421,
+            "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
+            "templateSlug": "invoice"
+          },
+          "status": 200
+        }
+      ],
+      "title": "POST /documents answers render.document"
+    },
+    {
+      "expect": {
+        "contentType": "text/html",
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "method": "POST",
+            "path": "/v1/preview"
+          }
+        ],
+        "status": 200
+      },
+      "id": "impl.render-preview",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/render/preview"
+      },
+      "responses": [
+        {
+          "headers": {
+            "content-type": "text/html; charset=utf-8",
+            "x-document-page-count": "1"
+          },
+          "status": 200,
+          "text": "<!doctype html><html><body><div class=\"poli-page\">SDK Demo</div></body></html>"
+        }
+      ],
+      "title": "GET /render/preview answers render.preview"
     },
     {
       "expect": {
@@ -8788,7 +10151,7 @@
       "responses": [
         {
           "headers": {
-            "x-request-id": "req_impl_get"
+            "x-request-id": "req_impl_ok"
           },
           "json": {
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
@@ -8815,7 +10178,289 @@
           "status": 200
         }
       ],
-      "title": "GET /documents/{id} redirects to the presigned URL"
+      "title": "GET /documents/{id} answers documents.get"
+    },
+    {
+      "expect": {
+        "contentType": "text/html",
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/preview"
+          }
+        ],
+        "status": 200
+      },
+      "id": "impl.documents-preview",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/preview"
+      },
+      "responses": [
+        {
+          "headers": {
+            "content-type": "text/html; charset=utf-8",
+            "x-document-page-count": "1"
+          },
+          "status": 200,
+          "text": "<!doctype html><html><body><div class=\"poli-page\">SDK Demo</div></body></html>"
+        }
+      ],
+      "title": "GET /documents/{id}/preview answers documents.preview"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "method": "POST",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
+          }
+        ],
+        "status": 200
+      },
+      "id": "impl.documents-thumbnails",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_impl_ok"
+          },
+          "json": {
+            "thumbnails": []
+          },
+          "status": 200
+        }
+      ],
+      "title": "GET /documents/{id}/thumbnails answers documents.thumbnails"
+    },
+    {
+      "expect": {
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "DELETE",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+          }
+        ],
+        "status": 204
+      },
+      "id": "impl.documents-delete",
+      "kind": "impl",
+      "request": {
+        "method": "DELETE",
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_impl_ok"
+          },
+          "status": 204
+        }
+      ],
+      "title": "DELETE /documents/{id} answers documents.delete"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/proof"
+          }
+        ],
+        "status": 200
+      },
+      "id": "impl.documents-proof",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/proof"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_impl_ok"
+          },
+          "json": {
+            "jws": "eyJhbGciOiJFUzI1NiJ9.e30.c2ln",
+            "proof": {
+              "document": {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "environment": "sandbox",
+                "format": "A4",
+                "id": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+                "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+                "pageCount": 2,
+                "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+                "projectSlug": "billing",
+                "sizeBytes": 38421,
+                "state": "available",
+                "templateSlug": "invoice"
+              },
+              "engineVersion": "0.18.0",
+              "hashes": {
+                "bundleHash": null,
+                "dataSha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                "pdfSha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657"
+              },
+              "iat": 1796380000,
+              "iss": "https://api.poli.page",
+              "type": "poli-page.document-proof",
+              "version": 1
+            }
+          },
+          "status": 200
+        }
+      ],
+      "title": "GET /documents/{id}/proof answers documents.proof"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657"
+            },
+            "method": "POST",
+            "path": "/v1/integrity/verify"
+          }
+        ],
+        "status": 200
+      },
+      "id": "impl.documents-verify",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/verify"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_impl_ok"
+          },
+          "json": {
+            "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+            "createdAt": "2026-09-29T09:45:22.000Z",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+            "environment": "sandbox",
+            "expiresAt": "2026-09-29T10:00:22.000Z",
+            "format": "A4",
+            "locale": "fr-FR",
+            "metadata": {
+              "customerId": "cust_123"
+            },
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+            "orientation": "portrait",
+            "pageCount": 2,
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+            "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
+            "sizeBytes": 38421,
+            "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
+            "templateSlug": "invoice"
+          },
+          "status": 200
+        },
+        {
+          "headers": {
+            "x-request-id": "req_impl_ok"
+          },
+          "json": {
+            "matches": [
+              {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+                "environment": "sandbox",
+                "projectSlug": "billing",
+                "state": "available",
+                "templateSlug": "invoice"
+              }
+            ]
+          },
+          "status": 200
+        }
+      ],
+      "title": "GET /documents/{id}/verify answers documents.verify"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/me"
+          }
+        ],
+        "status": 200
+      },
+      "id": "impl.auth-whoami",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/me"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_impl_ok"
+          },
+          "json": {
+            "auth": {
+              "environment": "sandbox",
+              "expiresAt": "2027-03-01T00:00:00.000Z",
+              "keyType": "standard",
+              "mode": "api-key",
+              "projects": null,
+              "role": null,
+              "serviceAccount": null
+            },
+            "key": {
+              "createdAt": "2026-09-29T10:00:00.000Z",
+              "id": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+              "lastUsedAt": "2026-12-18T09:00:00.000Z",
+              "name": "Billing service",
+              "prefix": "pp_sandbox_",
+              "preview": "pp_sandbox_3f9a...d7e8"
+            },
+            "org": {
+              "id": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+              "lifecycleStatus": "active",
+              "name": "Acme",
+              "slug": "acme",
+              "tier": "pro"
+            },
+            "user": null
+          },
+          "status": 200
+        }
+      ],
+      "title": "GET /me answers auth.whoami"
     },
     {
       "expect": {
@@ -9724,8 +11369,10 @@
       "GET /v1/documents/:id": "documents.get",
       "GET /v1/documents/:id/preview": "documents.preview",
       "GET /v1/documents/:id/proof": "documents.proof",
+      "GET /v1/me": "auth.whoami",
       "POST /v1/documents/:id/thumbnails": "documents.thumbnails",
       "POST /v1/integrity/verify": "documents.verify",
+      "POST /v1/preview": "render.preview",
       "POST /v1/render": "render.document"
     },
     "implErrorBody": [
@@ -9768,6 +11415,10 @@
       {
         "id": "N-PREVIEW",
         "text": "A preview becomes { html, pageCount }."
+      },
+      {
+        "id": "N-IDENTITY",
+        "text": "An identity becomes { auth, key, org } with the fields of sdk-specification.md §7.9 only; other response fields are dropped."
       },
       {
         "id": "N-DESCRIPTOR",
@@ -9940,6 +11591,14 @@
       {
         "method": "documents.verify",
         "route": "POST /v1/integrity/verify"
+      },
+      {
+        "method": "render.preview",
+        "route": "POST /v1/preview"
+      },
+      {
+        "method": "auth.whoami",
+        "route": "GET /v1/me"
       }
     ]
   },
