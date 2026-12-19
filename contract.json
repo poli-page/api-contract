@@ -11635,6 +11635,12 @@
                 "createdAt": {
                   "type": "string"
                 },
+                "deleteAfter": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
                 "documentId": {
                   "type": "string"
                 },
@@ -11700,6 +11706,13 @@
                   "minimum": -9007199254740991,
                   "type": "integer"
                 },
+                "storage": {
+                  "enum": [
+                    "ephemeral",
+                    "permanent"
+                  ],
+                  "type": "string"
+                },
                 "templateId": {
                   "type": [
                     "string",
@@ -11730,6 +11743,8 @@
                 "orientation",
                 "locale",
                 "metadata",
+                "deleteAfter",
+                "storage",
                 "presignedPdfUrl",
                 "expiresAt"
               ],
@@ -12441,6 +12456,12 @@
                 "createdAt": {
                   "type": "string"
                 },
+                "deleteAfter": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
                 "diagnostics": {
                   "items": {
                     "additionalProperties": false,
@@ -12536,6 +12557,13 @@
                   "minimum": -9007199254740991,
                   "type": "integer"
                 },
+                "storage": {
+                  "enum": [
+                    "ephemeral",
+                    "permanent"
+                  ],
+                  "type": "string"
+                },
                 "templateId": {
                   "type": [
                     "string",
@@ -12566,6 +12594,8 @@
                 "orientation",
                 "locale",
                 "metadata",
+                "deleteAfter",
+                "storage",
                 "presignedPdfUrl",
                 "expiresAt",
                 "diagnostics"
