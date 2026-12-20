@@ -300,6 +300,184 @@
         "args": [
           "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
         ],
+        "method": "documents.delete"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          },
+          {
+            "attempt": 2,
+            "delayMs": {
+              "max": 31,
+              "min": 10
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 2,
+            "type": "request"
+          },
+          {
+            "attempt": 3,
+            "delayMs": {
+              "max": 61,
+              "min": 20
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 3,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "DELETE",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "DELETE",
+            "minGapMsBefore": 10,
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "DELETE",
+            "minGapMsBefore": 20,
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "INTERNAL_ERROR",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "INTERNAL_ERROR from case error.documents.delete.500.internal-error",
+            "requestId": "req_error.documents.delete.500.internal-error_3",
+            "retryable": true,
+            "status": 500
+          },
+          "ok": false
+        }
+      },
+      "id": "error.documents.delete.500.internal-error",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.delete.500.internal-error_1"
+          },
+          "json": {
+            "detail": "INTERNAL_ERROR from case error.documents.delete.500.internal-error",
+            "error": "INTERNAL_ERROR",
+            "requestId": "req_error.documents.delete.500.internal-error_1"
+          },
+          "status": 500
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.delete.500.internal-error_2"
+          },
+          "json": {
+            "detail": "INTERNAL_ERROR from case error.documents.delete.500.internal-error",
+            "error": "INTERNAL_ERROR",
+            "requestId": "req_error.documents.delete.500.internal-error_2"
+          },
+          "status": 500
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.delete.500.internal-error_3"
+          },
+          "json": {
+            "detail": "INTERNAL_ERROR from case error.documents.delete.500.internal-error",
+            "error": "INTERNAL_ERROR",
+            "requestId": "req_error.documents.delete.500.internal-error_3"
+          },
+          "status": 500
+        }
+      ],
+      "title": "documents.delete gets 500 INTERNAL_ERROR"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.delete"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "DELETE",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "STORAGE_ACCESS_DENIED",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "STORAGE_ACCESS_DENIED from case error.documents.delete.502.storage-access-denied",
+            "requestId": "req_error.documents.delete.502.storage-access-denied_1",
+            "retryable": false,
+            "status": 502
+          },
+          "ok": false
+        }
+      },
+      "id": "error.documents.delete.502.storage-access-denied",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.delete.502.storage-access-denied_1"
+          },
+          "json": {
+            "detail": "STORAGE_ACCESS_DENIED from case error.documents.delete.502.storage-access-denied",
+            "error": "STORAGE_ACCESS_DENIED",
+            "requestId": "req_error.documents.delete.502.storage-access-denied_1"
+          },
+          "status": 502
+        }
+      ],
+      "title": "documents.delete gets 502 STORAGE_ACCESS_DENIED"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
         "method": "documents.get"
       },
       "expect": {
@@ -10718,6 +10896,18 @@
       "method": "DELETE",
       "route": "/v1/documents/:id",
       "status": 404
+    },
+    {
+      "code": "INTERNAL_ERROR",
+      "method": "DELETE",
+      "route": "/v1/documents/:id",
+      "status": 500
+    },
+    {
+      "code": "STORAGE_ACCESS_DENIED",
+      "method": "DELETE",
+      "route": "/v1/documents/:id",
+      "status": 502
     },
     {
       "code": "VALIDATION_ERROR",
