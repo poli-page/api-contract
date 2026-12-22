@@ -17765,6 +17765,496 @@
       "title": "A 5xx on every attempt answers the last error after the retries"
     }
   ],
+  "coverage": {
+    "ACCOUNT_DELETION_SCHEDULED": [
+      "error.documents.delete.401.account-deletion-scheduled",
+      "error.documents.get.401.account-deletion-scheduled",
+      "error.documents.preview.401.account-deletion-scheduled",
+      "error.documents.proof.401.account-deletion-scheduled",
+      "error.documents.thumbnails.401.account-deletion-scheduled",
+      "error.documents.verify.401.account-deletion-scheduled",
+      "error.auth.whoami.401.account-deletion-scheduled",
+      "error.render.preview.401.account-deletion-scheduled",
+      "error.render.document.401.account-deletion-scheduled"
+    ],
+    "API_KEY_EXPIRED": [
+      "error.documents.delete.401.api-key-expired",
+      "error.documents.get.401.api-key-expired",
+      "error.documents.preview.401.api-key-expired",
+      "error.documents.proof.401.api-key-expired",
+      "error.documents.thumbnails.401.api-key-expired",
+      "error.documents.verify.401.api-key-expired",
+      "error.auth.whoami.401.api-key-expired",
+      "error.render.preview.401.api-key-expired",
+      "error.render.document.401.api-key-expired"
+    ],
+    "DOCUMENT_GONE": [
+      "error.documents.get.410.document-gone",
+      "error.documents.preview.410.document-gone",
+      "error.documents.thumbnails.410.document-gone"
+    ],
+    "DOCUMENT_NOT_FOUND": [
+      "error.documents.delete.404.document-not-found",
+      "error.documents.get.404.document-not-found",
+      "error.documents.preview.404.document-not-found",
+      "error.documents.proof.404.document-not-found",
+      "error.documents.thumbnails.404.document-not-found"
+    ],
+    "DOCUMENT_TOO_LARGE": [
+      "error.documents.thumbnails.413.document-too-large",
+      "error.render.preview.413.document-too-large",
+      "error.render.document.413.document-too-large"
+    ],
+    "EMPTY_DOCUMENT": [
+      "error.render.preview.400.empty-document",
+      "error.render.document.400.empty-document"
+    ],
+    "ENVIRONMENT_MISMATCH": [
+      "error.render.preview.400.environment-mismatch",
+      "error.render.document.400.environment-mismatch"
+    ],
+    "ENVIRONMENT_NOT_FOUND": [
+      "error.render.preview.404.environment-not-found",
+      "error.render.document.404.environment-not-found"
+    ],
+    "ENVIRONMENT_PROTECTED": [
+      "error.documents.delete.403.environment-protected"
+    ],
+    "FORBIDDEN": [
+      "error.documents.delete.403.forbidden",
+      "error.documents.get.403.forbidden",
+      "error.documents.preview.403.forbidden",
+      "error.documents.proof.403.forbidden",
+      "error.documents.thumbnails.403.forbidden"
+    ],
+    "INTERNAL_ERROR": [
+      "error.documents.delete.500.internal-error",
+      "error.documents.get.500.internal-error",
+      "error.documents.preview.500.internal-error",
+      "error.documents.proof.500.internal-error",
+      "error.documents.thumbnails.500.internal-error",
+      "error.documents.verify.500.internal-error",
+      "error.auth.whoami.500.internal-error",
+      "error.render.preview.500.internal-error",
+      "error.render.document.500.internal-error",
+      "error.non-json-body",
+      "error.non-json-body.request-id"
+    ],
+    "INVALID_API_KEY": [
+      "error.documents.delete.401.invalid-api-key",
+      "error.documents.get.401.invalid-api-key",
+      "error.documents.preview.401.invalid-api-key",
+      "error.documents.proof.401.invalid-api-key",
+      "error.documents.thumbnails.401.invalid-api-key",
+      "error.documents.verify.401.invalid-api-key",
+      "error.auth.whoami.401.invalid-api-key",
+      "error.render.preview.401.invalid-api-key",
+      "error.render.document.401.invalid-api-key"
+    ],
+    "MISSING_API_KEY": [
+      "error.documents.delete.401.missing-api-key",
+      "error.documents.get.401.missing-api-key",
+      "error.documents.preview.401.missing-api-key",
+      "error.documents.proof.401.missing-api-key",
+      "error.documents.thumbnails.401.missing-api-key",
+      "error.documents.verify.401.missing-api-key",
+      "error.auth.whoami.401.missing-api-key",
+      "error.render.preview.401.missing-api-key",
+      "error.render.document.401.missing-api-key"
+    ],
+    "MISSING_DATA": [
+      "error.render.preview.400.missing-data",
+      "error.render.document.400.missing-data"
+    ],
+    "MISSING_TEMPLATE_SLUG": [
+      "error.render.preview.400.missing-template-slug",
+      "error.render.document.400.missing-template-slug"
+    ],
+    "NOT_FOUND": [
+      "documents.get.not-found-route"
+    ],
+    "ORGANIZATION_CANCELLED": [
+      "error.documents.delete.403.organization-cancelled",
+      "error.documents.thumbnails.403.organization-cancelled",
+      "error.documents.verify.403.organization-cancelled",
+      "error.render.preview.403.organization-cancelled",
+      "error.render.document.403.organization-cancelled"
+    ],
+    "ORGANIZATION_DELETION_SCHEDULED": [
+      "error.documents.delete.401.organization-deletion-scheduled",
+      "error.documents.get.401.organization-deletion-scheduled",
+      "error.documents.preview.401.organization-deletion-scheduled",
+      "error.documents.proof.401.organization-deletion-scheduled",
+      "error.documents.thumbnails.401.organization-deletion-scheduled",
+      "error.documents.verify.401.organization-deletion-scheduled",
+      "error.auth.whoami.401.organization-deletion-scheduled",
+      "error.render.preview.401.organization-deletion-scheduled",
+      "error.render.document.401.organization-deletion-scheduled"
+    ],
+    "ORGANIZATION_MIGRATING": [
+      "error.documents.delete.503.organization-migrating",
+      "error.documents.thumbnails.503.organization-migrating",
+      "error.documents.verify.503.organization-migrating",
+      "error.render.preview.503.organization-migrating",
+      "error.render.document.503.organization-migrating",
+      "retry.exhausted.last-error"
+    ],
+    "ORGANIZATION_PAYMENT_GRACE": [
+      "error.documents.delete.403.organization-payment-grace",
+      "error.documents.thumbnails.403.organization-payment-grace",
+      "error.documents.verify.403.organization-payment-grace",
+      "error.render.preview.403.organization-payment-grace",
+      "error.render.document.403.organization-payment-grace"
+    ],
+    "ORGANIZATION_PURGED": [
+      "error.documents.delete.410.organization-purged",
+      "error.documents.get.410.organization-purged",
+      "error.documents.preview.410.organization-purged",
+      "error.documents.proof.410.organization-purged",
+      "error.documents.thumbnails.410.organization-purged",
+      "error.documents.verify.410.organization-purged",
+      "error.auth.whoami.410.organization-purged",
+      "error.render.preview.410.organization-purged",
+      "error.render.document.410.organization-purged"
+    ],
+    "OVERAGE_CAP_EXCEEDED": [
+      "error.documents.thumbnails.429.overage-cap-exceeded",
+      "error.render.document.429.overage-cap-exceeded",
+      "retry.overage.not-retried"
+    ],
+    "PROJECT_NOT_FOUND": [
+      "error.render.preview.404.project-not-found",
+      "error.render.document.404.project-not-found"
+    ],
+    "PROJECT_NOT_IN_ENVIRONMENT": [
+      "error.render.preview.404.project-not-in-environment",
+      "error.render.document.404.project-not-in-environment"
+    ],
+    "PROJECT_OUT_OF_SCOPE": [
+      "error.render.preview.403.project-out-of-scope",
+      "error.render.document.403.project-out-of-scope"
+    ],
+    "PROJECT_REQUIRED_FOR_DOCUMENT": [
+      "error.render.preview.400.project-required-for-document",
+      "error.render.document.400.project-required-for-document"
+    ],
+    "PROJECT_ROLE_REQUIRED": [
+      "error.documents.delete.403.project-role-required"
+    ],
+    "PROOF_NOT_AVAILABLE": [
+      "error.documents.proof.404.proof-not-available"
+    ],
+    "PROOF_SIGNING_UNAVAILABLE": [
+      "error.documents.proof.503.proof-signing-unavailable"
+    ],
+    "PUBLISH_IN_PROGRESS": [
+      "error.render.preview.503.publish-in-progress",
+      "error.render.document.503.publish-in-progress"
+    ],
+    "QUOTA_EXCEEDED": [
+      "error.render.document.429.quota-exceeded",
+      "retry.quota.not-retried"
+    ],
+    "RATE_LIMIT_EXCEEDED": [
+      "error.documents.thumbnails.429.rate-limit-exceeded",
+      "error.render.preview.429.rate-limit-exceeded",
+      "error.render.document.429.rate-limit-exceeded"
+    ],
+    "RENDER_BODY_TOO_LARGE": [
+      "error.render.preview.413.render-body-too-large",
+      "error.render.document.413.render-body-too-large"
+    ],
+    "RENDER_TIMEOUT": [
+      "error.documents.thumbnails.504.render-timeout",
+      "error.render.preview.504.render-timeout",
+      "error.render.document.504.render-timeout"
+    ],
+    "STORAGE_ACCESS_DENIED": [
+      "error.documents.delete.502.storage-access-denied",
+      "error.documents.get.502.storage-access-denied",
+      "error.documents.preview.502.storage-access-denied",
+      "error.documents.thumbnails.502.storage-access-denied",
+      "error.render.preview.502.storage-access-denied",
+      "error.render.document.502.storage-access-denied",
+      "retry.storage-denied.not-retried"
+    ],
+    "STORAGE_ERROR": [
+      "error.documents.delete.500.storage-error",
+      "error.documents.get.500.storage-error",
+      "error.documents.preview.500.storage-error",
+      "error.documents.thumbnails.500.storage-error",
+      "error.render.preview.500.storage-error",
+      "error.render.document.500.storage-error"
+    ],
+    "TEMPLATE_ERROR": [
+      "error.documents.thumbnails.400.template-error",
+      "error.render.preview.400.template-error",
+      "error.render.document.400.template-error"
+    ],
+    "TEMPLATE_HTML_MISSING": [
+      "error.render.preview.500.template-html-missing",
+      "error.render.document.500.template-html-missing"
+    ],
+    "TEMPLATE_NOT_FOUND": [
+      "error.render.preview.404.template-not-found",
+      "error.render.document.404.template-not-found"
+    ],
+    "TEMPLATE_UNSAFE": [
+      "error.render.preview.400.template-unsafe",
+      "error.render.document.400.template-unsafe"
+    ],
+    "THUMBNAILS_NOT_AVAILABLE": [
+      "error.documents.thumbnails.403.thumbnails-not-available"
+    ],
+    "VALIDATION_ERROR": [
+      "error.documents.delete.400.validation-error",
+      "error.documents.get.400.validation-error",
+      "error.documents.preview.400.validation-error",
+      "error.documents.proof.400.validation-error",
+      "error.documents.thumbnails.400.validation-error",
+      "error.documents.verify.400.validation-error",
+      "error.render.preview.400.validation-error",
+      "error.render.document.400.validation-error",
+      "error.detail-over-title",
+      "error.message-fallback",
+      "error.message-fallback.message",
+      "error.message-fallback.status"
+    ],
+    "auth.whoami": [
+      "error.auth.whoami.401.account-deletion-scheduled",
+      "error.auth.whoami.401.api-key-expired",
+      "error.auth.whoami.401.invalid-api-key",
+      "error.auth.whoami.401.missing-api-key",
+      "error.auth.whoami.401.organization-deletion-scheduled",
+      "error.auth.whoami.410.organization-purged",
+      "error.auth.whoami.500.internal-error",
+      "auth.whoami.ok"
+    ],
+    "documents.delete": [
+      "error.documents.delete.400.validation-error",
+      "error.documents.delete.401.account-deletion-scheduled",
+      "error.documents.delete.401.api-key-expired",
+      "error.documents.delete.401.invalid-api-key",
+      "error.documents.delete.401.missing-api-key",
+      "error.documents.delete.401.organization-deletion-scheduled",
+      "error.documents.delete.403.environment-protected",
+      "error.documents.delete.403.forbidden",
+      "error.documents.delete.403.organization-cancelled",
+      "error.documents.delete.403.organization-payment-grace",
+      "error.documents.delete.403.project-role-required",
+      "error.documents.delete.404.document-not-found",
+      "error.documents.delete.410.organization-purged",
+      "error.documents.delete.500.internal-error",
+      "error.documents.delete.500.storage-error",
+      "error.documents.delete.502.storage-access-denied",
+      "error.documents.delete.503.organization-migrating",
+      "documents.delete.ok",
+      "retry.exhausted.last-error"
+    ],
+    "documents.get": [
+      "error.documents.get.400.validation-error",
+      "error.documents.get.401.account-deletion-scheduled",
+      "error.documents.get.401.api-key-expired",
+      "error.documents.get.401.invalid-api-key",
+      "error.documents.get.401.missing-api-key",
+      "error.documents.get.401.organization-deletion-scheduled",
+      "error.documents.get.403.forbidden",
+      "error.documents.get.404.document-not-found",
+      "error.documents.get.410.document-gone",
+      "error.documents.get.410.organization-purged",
+      "error.documents.get.500.internal-error",
+      "error.documents.get.500.storage-error",
+      "error.documents.get.502.storage-access-denied",
+      "documents.get.ok",
+      "documents.get.id-encoding",
+      "documents.get.without-lifetime",
+      "retry.storage-denied.not-retried",
+      "timeout.hang",
+      "network.drop",
+      "abort.during-request",
+      "error.non-json-body",
+      "error.non-json-body.request-id",
+      "error.invalid-response",
+      "error.code-over-error",
+      "error.code-fallback",
+      "error.code-missing",
+      "options.missing-api-key",
+      "documents.get.not-found-route",
+      "forward.code",
+      "forward.environment"
+    ],
+    "documents.preview": [
+      "error.documents.preview.400.validation-error",
+      "error.documents.preview.401.account-deletion-scheduled",
+      "error.documents.preview.401.api-key-expired",
+      "error.documents.preview.401.invalid-api-key",
+      "error.documents.preview.401.missing-api-key",
+      "error.documents.preview.401.organization-deletion-scheduled",
+      "error.documents.preview.403.forbidden",
+      "error.documents.preview.404.document-not-found",
+      "error.documents.preview.410.document-gone",
+      "error.documents.preview.410.organization-purged",
+      "error.documents.preview.500.internal-error",
+      "error.documents.preview.500.storage-error",
+      "error.documents.preview.502.storage-access-denied",
+      "documents.preview.ok"
+    ],
+    "documents.proof": [
+      "error.documents.proof.400.validation-error",
+      "error.documents.proof.401.account-deletion-scheduled",
+      "error.documents.proof.401.api-key-expired",
+      "error.documents.proof.401.invalid-api-key",
+      "error.documents.proof.401.missing-api-key",
+      "error.documents.proof.401.organization-deletion-scheduled",
+      "error.documents.proof.403.forbidden",
+      "error.documents.proof.404.document-not-found",
+      "error.documents.proof.404.proof-not-available",
+      "error.documents.proof.410.organization-purged",
+      "error.documents.proof.500.internal-error",
+      "error.documents.proof.503.proof-signing-unavailable",
+      "documents.proof.ok",
+      "documents.proof.id-encoding",
+      "forward.proof"
+    ],
+    "documents.thumbnails": [
+      "error.documents.thumbnails.400.template-error",
+      "error.documents.thumbnails.400.validation-error",
+      "error.documents.thumbnails.401.account-deletion-scheduled",
+      "error.documents.thumbnails.401.api-key-expired",
+      "error.documents.thumbnails.401.invalid-api-key",
+      "error.documents.thumbnails.401.missing-api-key",
+      "error.documents.thumbnails.401.organization-deletion-scheduled",
+      "error.documents.thumbnails.403.forbidden",
+      "error.documents.thumbnails.403.organization-cancelled",
+      "error.documents.thumbnails.403.organization-payment-grace",
+      "error.documents.thumbnails.403.thumbnails-not-available",
+      "error.documents.thumbnails.404.document-not-found",
+      "error.documents.thumbnails.410.document-gone",
+      "error.documents.thumbnails.410.organization-purged",
+      "error.documents.thumbnails.413.document-too-large",
+      "error.documents.thumbnails.429.overage-cap-exceeded",
+      "error.documents.thumbnails.429.rate-limit-exceeded",
+      "error.documents.thumbnails.500.internal-error",
+      "error.documents.thumbnails.500.storage-error",
+      "error.documents.thumbnails.502.storage-access-denied",
+      "error.documents.thumbnails.503.organization-migrating",
+      "error.documents.thumbnails.504.render-timeout",
+      "documents.thumbnails.ok",
+      "documents.thumbnails.no-options"
+    ],
+    "documents.verify": [
+      "error.documents.verify.400.validation-error",
+      "error.documents.verify.401.account-deletion-scheduled",
+      "error.documents.verify.401.api-key-expired",
+      "error.documents.verify.401.invalid-api-key",
+      "error.documents.verify.401.missing-api-key",
+      "error.documents.verify.401.organization-deletion-scheduled",
+      "error.documents.verify.403.organization-cancelled",
+      "error.documents.verify.403.organization-payment-grace",
+      "error.documents.verify.410.organization-purged",
+      "error.documents.verify.500.internal-error",
+      "error.documents.verify.503.organization-migrating",
+      "documents.verify.ok",
+      "documents.verify.no-match",
+      "forward.verify-state"
+    ],
+    "render.document": [
+      "error.render.document.400.empty-document",
+      "error.render.document.400.environment-mismatch",
+      "error.render.document.400.missing-data",
+      "error.render.document.400.missing-template-slug",
+      "error.render.document.400.project-required-for-document",
+      "error.render.document.400.template-error",
+      "error.render.document.400.template-unsafe",
+      "error.render.document.400.validation-error",
+      "error.render.document.401.account-deletion-scheduled",
+      "error.render.document.401.api-key-expired",
+      "error.render.document.401.invalid-api-key",
+      "error.render.document.401.missing-api-key",
+      "error.render.document.401.organization-deletion-scheduled",
+      "error.render.document.403.organization-cancelled",
+      "error.render.document.403.organization-payment-grace",
+      "error.render.document.403.project-out-of-scope",
+      "error.render.document.404.environment-not-found",
+      "error.render.document.404.project-not-found",
+      "error.render.document.404.project-not-in-environment",
+      "error.render.document.404.template-not-found",
+      "error.render.document.410.organization-purged",
+      "error.render.document.413.document-too-large",
+      "error.render.document.413.render-body-too-large",
+      "error.render.document.429.overage-cap-exceeded",
+      "error.render.document.429.quota-exceeded",
+      "error.render.document.429.rate-limit-exceeded",
+      "error.render.document.500.internal-error",
+      "error.render.document.500.storage-error",
+      "error.render.document.500.template-html-missing",
+      "error.render.document.502.storage-access-denied",
+      "error.render.document.503.organization-migrating",
+      "error.render.document.503.publish-in-progress",
+      "error.render.document.504.render-timeout",
+      "render.document.ok",
+      "retry.after.seconds",
+      "retry.after.date",
+      "retry.after.zero",
+      "retry.after.clamp",
+      "retry.after.date-past",
+      "retry.after.garbage",
+      "retry.after-ms.ignored",
+      "retry.quota.not-retried",
+      "retry.overage.not-retried",
+      "retry.idempotency.stable",
+      "abort.during-backoff",
+      "error.detail-over-title",
+      "error.message-fallback",
+      "error.message-fallback.message",
+      "error.message-fallback.status"
+    ],
+    "render.pdf": [
+      "render.pdf.ok",
+      "download.forbidden",
+      "download.network",
+      "download.unavailable",
+      "download.timeout"
+    ],
+    "render.pdfStream": [
+      "render.pdf-stream.ok"
+    ],
+    "render.preview": [
+      "error.render.preview.400.empty-document",
+      "error.render.preview.400.environment-mismatch",
+      "error.render.preview.400.missing-data",
+      "error.render.preview.400.missing-template-slug",
+      "error.render.preview.400.project-required-for-document",
+      "error.render.preview.400.template-error",
+      "error.render.preview.400.template-unsafe",
+      "error.render.preview.400.validation-error",
+      "error.render.preview.401.account-deletion-scheduled",
+      "error.render.preview.401.api-key-expired",
+      "error.render.preview.401.invalid-api-key",
+      "error.render.preview.401.missing-api-key",
+      "error.render.preview.401.organization-deletion-scheduled",
+      "error.render.preview.403.organization-cancelled",
+      "error.render.preview.403.organization-payment-grace",
+      "error.render.preview.403.project-out-of-scope",
+      "error.render.preview.404.environment-not-found",
+      "error.render.preview.404.project-not-found",
+      "error.render.preview.404.project-not-in-environment",
+      "error.render.preview.404.template-not-found",
+      "error.render.preview.410.organization-purged",
+      "error.render.preview.413.document-too-large",
+      "error.render.preview.413.render-body-too-large",
+      "error.render.preview.429.rate-limit-exceeded",
+      "error.render.preview.500.internal-error",
+      "error.render.preview.500.storage-error",
+      "error.render.preview.500.template-html-missing",
+      "error.render.preview.502.storage-access-denied",
+      "error.render.preview.503.organization-migrating",
+      "error.render.preview.503.publish-in-progress",
+      "error.render.preview.504.render-timeout",
+      "render.preview.ok"
+    ]
+  },
+  "deprecated": {},
   "errors": [
     {
       "code": "NOT_FOUND",
@@ -18529,384 +19019,6 @@
       "status": 504
     },
     {
-      "code": "ENVIRONMENT_MISMATCH",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 400
-    },
-    {
-      "code": "FILE_TOO_LARGE",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 400
-    },
-    {
-      "code": "MISSING_DATA",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 400
-    },
-    {
-      "code": "PROJECT_TOO_LARGE",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 400
-    },
-    {
-      "code": "TEMPLATE_UNSAFE",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 400
-    },
-    {
-      "code": "TOO_MANY_PROJECT_FILES",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 400
-    },
-    {
-      "code": "UNSUPPORTED_FILE_TYPE",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 400
-    },
-    {
-      "code": "VALIDATION_ERROR",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 400
-    },
-    {
-      "code": "ACCOUNT_DELETION_SCHEDULED",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 401
-    },
-    {
-      "code": "API_KEY_EXPIRED",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 401
-    },
-    {
-      "code": "INVALID_API_KEY",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 401
-    },
-    {
-      "code": "MISSING_API_KEY",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 401
-    },
-    {
-      "code": "ORGANIZATION_DELETION_SCHEDULED",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 401
-    },
-    {
-      "code": "ENVIRONMENT_PROTECTED",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 403
-    },
-    {
-      "code": "FORBIDDEN",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 403
-    },
-    {
-      "code": "ORGANIZATION_CANCELLED",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 403
-    },
-    {
-      "code": "ORGANIZATION_PAYMENT_GRACE",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 403
-    },
-    {
-      "code": "PROJECT_OUT_OF_SCOPE",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 403
-    },
-    {
-      "code": "PROJECT_ROLE_REQUIRED",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 403
-    },
-    {
-      "code": "ENVIRONMENT_NOT_FOUND",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 404
-    },
-    {
-      "code": "PROJECT_NOT_FOUND",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 404
-    },
-    {
-      "code": "UPLOAD_NOT_FOUND",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 404
-    },
-    {
-      "code": "ENVIRONMENT_READ_ONLY",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 409
-    },
-    {
-      "code": "PUBLISH_IN_PROGRESS",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 409
-    },
-    {
-      "code": "TRANSFER_IN_PROGRESS",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 409
-    },
-    {
-      "code": "UPLOAD_CHECKSUM_MISMATCH",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 409
-    },
-    {
-      "code": "UPLOAD_FILE_MISSING",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 409
-    },
-    {
-      "code": "UPLOAD_NOT_OPEN",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 409
-    },
-    {
-      "code": "ORGANIZATION_PURGED",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 410
-    },
-    {
-      "code": "BUNDLE_TOO_LARGE",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 413
-    },
-    {
-      "code": "INTERNAL_ERROR",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 500
-    },
-    {
-      "code": "STORAGE_ERROR",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 500
-    },
-    {
-      "code": "STORAGE_ACCESS_DENIED",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 502
-    },
-    {
-      "code": "ORGANIZATION_MIGRATING",
-      "method": "POST",
-      "route": "/v1/projects/:project/publish",
-      "status": 503
-    },
-    {
-      "code": "ENVIRONMENT_MISMATCH",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 400
-    },
-    {
-      "code": "FILE_TOO_LARGE",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 400
-    },
-    {
-      "code": "MISSING_DATA",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 400
-    },
-    {
-      "code": "PROJECT_TOO_LARGE",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 400
-    },
-    {
-      "code": "TOO_MANY_PROJECT_FILES",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 400
-    },
-    {
-      "code": "UNSUPPORTED_FILE_TYPE",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 400
-    },
-    {
-      "code": "VALIDATION_ERROR",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 400
-    },
-    {
-      "code": "ACCOUNT_DELETION_SCHEDULED",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 401
-    },
-    {
-      "code": "API_KEY_EXPIRED",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 401
-    },
-    {
-      "code": "INVALID_API_KEY",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 401
-    },
-    {
-      "code": "MISSING_API_KEY",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 401
-    },
-    {
-      "code": "ORGANIZATION_DELETION_SCHEDULED",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 401
-    },
-    {
-      "code": "ENVIRONMENT_PROTECTED",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 403
-    },
-    {
-      "code": "FORBIDDEN",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 403
-    },
-    {
-      "code": "ORGANIZATION_CANCELLED",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 403
-    },
-    {
-      "code": "ORGANIZATION_PAYMENT_GRACE",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 403
-    },
-    {
-      "code": "PROJECT_OUT_OF_SCOPE",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 403
-    },
-    {
-      "code": "PROJECT_ROLE_REQUIRED",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 403
-    },
-    {
-      "code": "ENVIRONMENT_NOT_FOUND",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 404
-    },
-    {
-      "code": "PROJECT_NOT_FOUND",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 404
-    },
-    {
-      "code": "ENVIRONMENT_READ_ONLY",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 409
-    },
-    {
-      "code": "TRANSFER_IN_PROGRESS",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 409
-    },
-    {
-      "code": "UPLOAD_IN_PROGRESS",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 409
-    },
-    {
-      "code": "ORGANIZATION_PURGED",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 410
-    },
-    {
-      "code": "BUNDLE_TOO_LARGE",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 413
-    },
-    {
-      "code": "INTERNAL_ERROR",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 500
-    },
-    {
-      "code": "STORAGE_ERROR",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 500
-    },
-    {
-      "code": "STORAGE_ACCESS_DENIED",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 502
-    },
-    {
-      "code": "ORGANIZATION_MIGRATING",
-      "method": "POST",
-      "route": "/v1/projects/:project/uploads",
-      "status": 503
-    },
-    {
       "code": "EMPTY_DOCUMENT",
       "method": "POST",
       "route": "/v1/render",
@@ -19103,177 +19215,115 @@
       "method": "POST",
       "route": "/v1/render",
       "status": 504
-    },
-    {
-      "code": "EMPTY_DOCUMENT",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 400
-    },
-    {
-      "code": "MISSING_DATA",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 400
-    },
-    {
-      "code": "MISSING_TEMPLATE_SLUG",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 400
-    },
-    {
-      "code": "PROJECT_REQUIRED_FOR_DOCUMENT",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 400
-    },
-    {
-      "code": "TEMPLATE_ERROR",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 400
-    },
-    {
-      "code": "TEMPLATE_UNSAFE",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 400
-    },
-    {
-      "code": "VALIDATION_ERROR",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 400
-    },
-    {
-      "code": "ACCOUNT_DELETION_SCHEDULED",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 401
-    },
-    {
-      "code": "API_KEY_EXPIRED",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 401
-    },
-    {
-      "code": "INVALID_API_KEY",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 401
-    },
-    {
-      "code": "MISSING_API_KEY",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 401
-    },
-    {
-      "code": "ORGANIZATION_DELETION_SCHEDULED",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 401
-    },
-    {
-      "code": "DRAFT_REQUIRES_SESSION",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 403
-    },
-    {
-      "code": "PROJECT_ROLE_REQUIRED",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 403
-    },
-    {
-      "code": "PROJECT_NOT_FOUND",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 404
-    },
-    {
-      "code": "TEMPLATE_NOT_FOUND",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 404
-    },
-    {
-      "code": "ORGANIZATION_PURGED",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 410
-    },
-    {
-      "code": "DOCUMENT_TOO_LARGE",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 413
-    },
-    {
-      "code": "RENDER_BODY_TOO_LARGE",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 413
-    },
-    {
-      "code": "RATE_LIMIT_EXCEEDED",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 429
-    },
-    {
-      "code": "INTERNAL_ERROR",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 500
-    },
-    {
-      "code": "STORAGE_ERROR",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 500
-    },
-    {
-      "code": "TEMPLATE_HTML_MISSING",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 500
-    },
-    {
-      "code": "STORAGE_ACCESS_DENIED",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 502
-    },
-    {
-      "code": "RENDER_TIMEOUT",
-      "method": "POST",
-      "route": "/v1/render/draft",
-      "status": 504
     }
   ],
-  "formatVersion": 2,
+  "formatVersion": 3,
+  "implDemo": {
+    "auth.whoami": {
+      "method": "GET",
+      "path": "/me"
+    },
+    "documents.delete": {
+      "method": "DELETE",
+      "path": "/documents/{id}"
+    },
+    "documents.get": {
+      "method": "GET",
+      "path": "/documents/{id}"
+    },
+    "documents.preview": {
+      "method": "GET",
+      "path": "/documents/{id}/preview"
+    },
+    "documents.proof": {
+      "method": "GET",
+      "path": "/documents/{id}/proof"
+    },
+    "documents.thumbnails": {
+      "method": "GET",
+      "path": "/documents/{id}/thumbnails"
+    },
+    "documents.verify": {
+      "method": "GET",
+      "path": "/documents/{id}/verify"
+    },
+    "render.document": {
+      "method": "POST",
+      "path": "/documents"
+    },
+    "render.pdf": {
+      "method": "GET",
+      "path": "/render/pdf"
+    },
+    "render.pdfStream": {
+      "method": "GET",
+      "path": "/render/stream"
+    },
+    "render.preview": {
+      "method": "GET",
+      "path": "/render/preview"
+    }
+  },
+  "localHelpers": [
+    "documents.verifyBytes",
+    "documents.verifyFile"
+  ],
+  "localParams": [
+    "timeout",
+    "signal",
+    "idempotencyKey"
+  ],
   "policy": {
+    "apiCodes": {
+      "ACCOUNT_DELETION_SCHEDULED": 401,
+      "API_KEY_EXPIRED": 401,
+      "DOCUMENT_GONE": 410,
+      "DOCUMENT_NOT_FOUND": 404,
+      "DOCUMENT_TOO_LARGE": 413,
+      "EMPTY_DOCUMENT": 400,
+      "ENVIRONMENT_MISMATCH": 400,
+      "ENVIRONMENT_NOT_FOUND": 404,
+      "ENVIRONMENT_PROTECTED": 403,
+      "FORBIDDEN": 403,
+      "INTERNAL_ERROR": 500,
+      "INVALID_API_KEY": 401,
+      "MISSING_API_KEY": 401,
+      "MISSING_DATA": 400,
+      "MISSING_TEMPLATE_SLUG": 400,
+      "NOT_FOUND": 404,
+      "ORGANIZATION_CANCELLED": 403,
+      "ORGANIZATION_DELETION_SCHEDULED": 401,
+      "ORGANIZATION_MIGRATING": 503,
+      "ORGANIZATION_PAYMENT_GRACE": 403,
+      "ORGANIZATION_PURGED": 410,
+      "OVERAGE_CAP_EXCEEDED": 429,
+      "PROJECT_NOT_FOUND": 404,
+      "PROJECT_NOT_IN_ENVIRONMENT": 404,
+      "PROJECT_OUT_OF_SCOPE": 403,
+      "PROJECT_REQUIRED_FOR_DOCUMENT": 400,
+      "PROJECT_ROLE_REQUIRED": 403,
+      "PROOF_NOT_AVAILABLE": 404,
+      "PROOF_SIGNING_UNAVAILABLE": 503,
+      "PUBLISH_IN_PROGRESS": 503,
+      "QUOTA_EXCEEDED": 429,
+      "RATE_LIMIT_EXCEEDED": 429,
+      "RENDER_BODY_TOO_LARGE": 413,
+      "RENDER_TIMEOUT": 504,
+      "STORAGE_ACCESS_DENIED": 502,
+      "STORAGE_ERROR": 500,
+      "TEMPLATE_ERROR": 400,
+      "TEMPLATE_HTML_MISSING": 500,
+      "TEMPLATE_NOT_FOUND": 404,
+      "TEMPLATE_UNSAFE": 400,
+      "THUMBNAILS_NOT_AVAILABLE": 403,
+      "VALIDATION_ERROR": 400
+    },
     "cancellationSdks": [
       "node",
       "go",
       "java",
       "csharp"
     ],
-    "errorCaseMethod": {
-      "DELETE /v1/documents/:id": "documents.delete",
-      "GET /v1/documents/:id": "documents.get",
-      "GET /v1/documents/:id/preview": "documents.preview",
-      "GET /v1/documents/:id/proof": "documents.proof",
-      "GET /v1/me": "auth.whoami",
-      "POST /v1/documents/:id/thumbnails": "documents.thumbnails",
-      "POST /v1/integrity/verify": "documents.verify",
-      "POST /v1/preview": "render.preview",
-      "POST /v1/render": "render.document"
-    },
     "implErrorBody": [
       "code",
       "message",
@@ -19291,130 +19341,19 @@
       "STORAGE_ACCESS_DENIED"
     ],
     "normalizations": [
-      {
-        "id": "N-STATUS-NULL",
-        "text": "An absent status becomes null."
-      },
-      {
-        "id": "N-REQID-NULL",
-        "text": "An absent requestId becomes null."
-      },
-      {
-        "id": "N-BYTES",
-        "text": "Bytes become { sha256, length }, sha256 as lowercase hex."
-      },
-      {
-        "id": "N-DELETE-NULL",
-        "text": "The result of documents.delete becomes null."
-      },
-      {
-        "id": "N-THUMBS-ARRAY",
-        "text": "Thumbnails become the unwrapped array."
-      },
-      {
-        "id": "N-PREVIEW",
-        "text": "A preview becomes { html, pageCount }."
-      },
-      {
-        "id": "N-IDENTITY",
-        "text": "An identity becomes { auth, key, org } with the fields of sdk-specification.md §7.9 only; other response fields are dropped."
-      },
-      {
-        "id": "N-DESCRIPTOR",
-        "text": "A descriptor becomes the fields of sdk-specification.md §7.1 only, without helper methods; other response fields are dropped. A null storage, which the API never sends, is left out, and a null deleteAfter with it."
-      },
-      {
-        "id": "N-DURATION-MS",
-        "text": "Durations become integer milliseconds."
-      },
-      {
-        "id": "N-PROOF",
-        "text": "A proof result becomes { proof, jws } with the fields of sdk-specification.md §7.7 only; other response fields are dropped."
-      },
-      {
-        "id": "N-VERIFY",
-        "text": "A verify result becomes { matches }, each match with the fields of sdk-specification.md §7.8 only."
-      }
+      "N-STATUS-NULL",
+      "N-REQID-NULL",
+      "N-BYTES",
+      "N-DELETE-NULL",
+      "N-THUMBS-ARRAY",
+      "N-PREVIEW",
+      "N-IDENTITY",
+      "N-DESCRIPTOR",
+      "N-DURATION-MS",
+      "N-PROOF",
+      "N-VERIFY"
     ],
     "retryAfterClampMs": 30000,
-    "retryRules": [
-      {
-        "id": "R-5XX",
-        "text": "An HTTP 5xx answer is retried."
-      },
-      {
-        "id": "R-429",
-        "text": "An HTTP 429 answer is retried, except the codes of R-NONRETRY."
-      },
-      {
-        "id": "R-NET",
-        "text": "network_error and timeout are retried."
-      },
-      {
-        "id": "R-4XX",
-        "text": "Any other 4xx answer is not retried."
-      },
-      {
-        "id": "R-NONRETRY",
-        "text": "QUOTA_EXCEEDED, OVERAGE_CAP_EXCEEDED and STORAGE_ACCESS_DENIED are never retried."
-      },
-      {
-        "id": "R-ABORT",
-        "text": "aborted is never retried, and a cancellation during a sleep ends it at once."
-      },
-      {
-        "id": "R-DOWNLOAD",
-        "text": "The presigned-URL download is not retried."
-      },
-      {
-        "id": "R-DOWNLOAD-NONRETRY",
-        "text": "DOWNLOAD_FAILED is never retryable, whatever the storage status."
-      },
-      {
-        "id": "R-DOWNLOAD-TIMEOUT",
-        "text": "The presigned-URL download is bounded by timeout: the whole download for render.pdf and downloadPdf, the wait for the first byte and each gap between chunks for render.pdfStream. Exceeding it raises DOWNLOAD_FAILED without a status, not retried."
-      },
-      {
-        "id": "R-INVALID-RESPONSE",
-        "text": "invalid_response (a 2xx answer whose body is not JSON where the method expects JSON) is never retried."
-      },
-      {
-        "id": "R-IO",
-        "text": "io_error is never retried."
-      },
-      {
-        "id": "R-AFTER",
-        "text": "A Retry-After header in integer seconds sets the delay before the next attempt, without jitter."
-      },
-      {
-        "id": "R-AFTER-DATE",
-        "text": "A Retry-After header in HTTP-date form sets the delay to the time left until that date."
-      },
-      {
-        "id": "R-AFTER-CLAMP",
-        "text": "The Retry-After delay is clamped to 0-30 s."
-      },
-      {
-        "id": "R-AFTER-MS-IGNORED",
-        "text": "A Retry-After-Ms header is ignored."
-      },
-      {
-        "id": "R-BACKOFF",
-        "text": "With no Retry-After, the delay before retry n (1-based) is retryDelay x 2^(n-1) x j, with j uniform in [0.5, 1.5)."
-      },
-      {
-        "id": "R-WAIT-FULL",
-        "text": "No wait ends early: a sleep lasts at least its delay, and a timeout (an attempt or the download) fires no sooner than timeoutMs after it started. A timer that wakes early waits again for the rest."
-      },
-      {
-        "id": "R-MAX",
-        "text": "A call makes at most 1 + maxRetries attempts; the last error is thrown."
-      },
-      {
-        "id": "R-IDEMPOTENCY",
-        "text": "Every attempt of one call sends the same Idempotency-Key, a UUID v4."
-      }
-    ],
     "sdkErrors": {
       "DOWNLOAD_FAILED": {
         "message": "Failed to download PDF: HTTP {status}",
@@ -19453,53 +19392,10 @@
         "message": "Request timed out after {timeoutMs}ms",
         "status": "none"
       }
-    },
-    "sdkMethods": [
-      {
-        "method": "render.pdf",
-        "route": "POST /v1/render"
-      },
-      {
-        "method": "render.pdfStream",
-        "route": "POST /v1/render"
-      },
-      {
-        "method": "render.document",
-        "route": "POST /v1/render"
-      },
-      {
-        "method": "documents.get",
-        "route": "GET /v1/documents/:id"
-      },
-      {
-        "method": "documents.proof",
-        "route": "GET /v1/documents/:id/proof"
-      },
-      {
-        "method": "documents.preview",
-        "route": "GET /v1/documents/:id/preview"
-      },
-      {
-        "method": "documents.thumbnails",
-        "route": "POST /v1/documents/:id/thumbnails"
-      },
-      {
-        "method": "documents.delete",
-        "route": "DELETE /v1/documents/:id"
-      },
-      {
-        "method": "documents.verify",
-        "route": "POST /v1/integrity/verify"
-      },
-      {
-        "method": "render.preview",
-        "route": "POST /v1/preview"
-      },
-      {
-        "method": "auth.whoami",
-        "route": "GET /v1/me"
-      }
-    ]
+    }
+  },
+  "reservedCodes": {
+    "PROJECT_ACCESS_REQUIRES_PRO": 403
   },
   "routes": [
     {
@@ -20217,126 +20113,6 @@
     },
     {
       "method": "POST",
-      "path": "/v1/projects/:project/publish",
-      "responses": [
-        {
-          "body": {
-            "kind": "json",
-            "schema": {
-              "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "additionalProperties": false,
-              "properties": {
-                "bundleHash": {
-                  "pattern": "^sha256(-v2)?:[0-9a-f]{64}$",
-                  "type": "string"
-                },
-                "environment": {
-                  "type": "string"
-                },
-                "fileCount": {
-                  "maximum": 9007199254740991,
-                  "minimum": -9007199254740991,
-                  "type": "integer"
-                },
-                "logId": {
-                  "type": "string"
-                },
-                "project": {
-                  "type": "string"
-                },
-                "publishedAt": {
-                  "type": "string"
-                },
-                "totalBytes": {
-                  "maximum": 9007199254740991,
-                  "minimum": -9007199254740991,
-                  "type": "integer"
-                }
-              },
-              "required": [
-                "environment",
-                "project",
-                "publishedAt",
-                "bundleHash",
-                "logId",
-                "fileCount",
-                "totalBytes"
-              ],
-              "type": "object"
-            }
-          },
-          "status": 200
-        }
-      ]
-    },
-    {
-      "method": "POST",
-      "path": "/v1/projects/:project/uploads",
-      "responses": [
-        {
-          "body": {
-            "kind": "json",
-            "schema": {
-              "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "additionalProperties": false,
-              "properties": {
-                "files": {
-                  "items": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "headers": {
-                        "additionalProperties": {
-                          "type": "string"
-                        },
-                        "propertyNames": {
-                          "type": "string"
-                        },
-                        "type": "object"
-                      },
-                      "path": {
-                        "type": "string"
-                      },
-                      "url": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "path",
-                      "url",
-                      "headers"
-                    ],
-                    "type": "object"
-                  },
-                  "type": "array"
-                },
-                "reused": {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                "uploadId": {
-                  "type": "string"
-                },
-                "urlsExpireAt": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "uploadId",
-                "urlsExpireAt",
-                "files",
-                "reused"
-              ],
-              "type": "object"
-            }
-          },
-          "status": 200
-        }
-      ]
-    },
-    {
-      "method": "POST",
       "path": "/v1/render",
       "responses": [
         {
@@ -20505,19 +20281,52 @@
           "status": 200
         }
       ]
+    }
+  ],
+  "sdkMethods": [
+    {
+      "method": "render.pdf",
+      "route": "POST /v1/render"
     },
     {
-      "method": "POST",
-      "path": "/v1/render/draft",
-      "responses": [
-        {
-          "body": {
-            "contentType": "application/pdf",
-            "kind": "raw"
-          },
-          "status": 200
-        }
-      ]
+      "method": "render.pdfStream",
+      "route": "POST /v1/render"
+    },
+    {
+      "method": "render.document",
+      "route": "POST /v1/render"
+    },
+    {
+      "method": "documents.get",
+      "route": "GET /v1/documents/:id"
+    },
+    {
+      "method": "documents.proof",
+      "route": "GET /v1/documents/:id/proof"
+    },
+    {
+      "method": "documents.preview",
+      "route": "GET /v1/documents/:id/preview"
+    },
+    {
+      "method": "documents.thumbnails",
+      "route": "POST /v1/documents/:id/thumbnails"
+    },
+    {
+      "method": "documents.delete",
+      "route": "DELETE /v1/documents/:id"
+    },
+    {
+      "method": "documents.verify",
+      "route": "POST /v1/integrity/verify"
+    },
+    {
+      "method": "render.preview",
+      "route": "POST /v1/preview"
+    },
+    {
+      "method": "auth.whoami",
+      "route": "GET /v1/me"
     }
   ]
 }

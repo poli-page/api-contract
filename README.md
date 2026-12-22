@@ -1,9 +1,9 @@
 # Poli Page API contract
 
-`contract.json` describes the Poli Page `/v1` API as it declares itself: every route and its
-successful answer, every error each route declares, the rules an SDK follows (retries, error
-codes and messages) and the test cases each SDK and integration library runs against a local
-mock server.
+`contract.json` describes the Poli Page `/v1` API as it declares itself: every route the SDKs call
+and its successful answer, every error each of them declares, the rules an SDK follows (error
+codes and messages, retries) and the test cases each SDK and integration library runs against a
+local mock server.
 
 This repository is published from the `develop` branch of the Poli Page monorepo, by CI, each
 time an API change changes the contract. Do not edit it here: changes are overwritten by the
@@ -68,38 +68,68 @@ Or pin it in a file of your repository, as the Poli Page SDKs and integrations d
 
 ## `contract.json`
 
-One JSON object, keys sorted, with five fields.
+One JSON object, keys sorted, with twelve fields.
 
 ### `formatVersion`
 
-`2`, the version of this layout. Version 2 added `expect.minCallMs`; a harness that does not know
-a version fails instead of skipping what it added.
+`3`, the version of this layout; a harness that does not know a version fails instead of skipping
+what it added. Version 2 added `expect.minCallMs`. Version 3 publishes only the routes the SDKs
+call, moves `sdkMethods` out of `policy`, drops `policy.retryRules`, `policy.errorCaseMethod` and
+the text of the normalizations, and adds `policy.apiCodes`, `implDemo`, `localHelpers`,
+`localParams`, `coverage`, `deprecated` and `reservedCodes`.
 
 ### `routes`
 
-Every `/v1` route, sorted by path then method: `method`, `path` (Hono syntax, `:id` for a
+Every `/v1` route an SDK method calls, sorted by path then method: `method`, `path` (Hono syntax, `:id` for a
 parameter) and `responses`, the successful answers (`status` and `body`; `body.kind` is `json`
 with a JSON Schema (draft 2020-12) in `body.schema`, `raw` with its `contentType`, or `empty`).
 
 ### `errors`
 
-The errors each `/v1` route declares, those of the API key check included: `method`, `route` (the
+The errors each of those routes declares, those of the API key check included: `method`, `route` (the
 route path), `status` and `code`, and `404 NOT_FOUND` with `*` as method and route, the answer to
 a path or method no route has. The error body is
 `{ error, detail?, issues?, requestId }`.
 
 ### `policy`
 
-The rules an SDK follows: `sdkMethods` (SDK method to route), `sdkErrors` (SDK-side codes and
-their messages), `retryRules`, `nonRetryableCodes` (the API codes of `R-NONRETRY`; an SDK-side
-code that is never retryable, such as `DOWNLOAD_FAILED`, has its own rule), `retryAfterClampMs`,
-`normalizations` (what an SDK test may normalize before comparing), `errorCaseMethod` (the SDK
-method a generated error case calls, per route), `cancellationSdks`, and for integration libraries
-`implErrorBody` and `implStatusForSdkCode`.
+The rules an SDK follows: `sdkErrors` (SDK-side codes and their messages), `apiCodes` (each API
+code of `errors` to its status), `nonRetryableCodes` (the API codes never retried; an SDK-side code
+that is never retryable, such as `DOWNLOAD_FAILED`, is not listed), `retryAfterClampMs`,
+`normalizations` (the ids of what an SDK test may normalize before comparing), `cancellationSdks`,
+and for integration libraries `implErrorBody` and `implStatusForSdkCode`.
+
+A test may apply these to a native result, and nothing else:
+
+| Id               | What the test does                                                                                                                             |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `N-STATUS-NULL`  | An absent status becomes `null`.                                                                                                               |
+| `N-REQID-NULL`   | An absent `requestId` becomes `null`.                                                                                                          |
+| `N-BYTES`        | Bytes become `{ sha256, length }`, `sha256` as lowercase hex.                                                                                  |
+| `N-DELETE-NULL`  | The result of `documents.delete` becomes `null`.                                                                                               |
+| `N-THUMBS-ARRAY` | Thumbnails become the unwrapped array.                                                                                                         |
+| `N-PREVIEW`      | A preview becomes `{ html, pageCount }`.                                                                                                       |
+| `N-IDENTITY`     | An identity becomes `{ auth, key, org }` with the documented fields only.                                                                      |
+| `N-DESCRIPTOR`   | A descriptor keeps its documented fields only. A `null` `storage`, which the API never sends, is left out, and a `null` `deleteAfter` with it. |
+| `N-DURATION-MS`  | Durations become integer milliseconds.                                                                                                         |
+| `N-PROOF`        | A proof result becomes `{ proof, jws }` with the documented fields only.                                                                       |
+| `N-VERIFY`       | A verify result becomes `{ matches }`, each match with the documented fields only.                                                             |
+
+### What an SDK and an integration implement
+
+- `sdkMethods`: each SDK method (`render.pdf`) and the route it calls.
+- `implDemo`: for each method, the `method` and `path` of the integration library's demo route;
+  `{id}` in a path stands for the document id.
+- `localHelpers` and `localParams`: the helpers and params an SDK implements without the API.
+- `reservedCodes`: codes, with their status, that an SDK must know although no route answers them
+  today.
+- `deprecated`: the methods, params and codes a later version removes; empty when there is none.
+- `coverage`: for each method and each code of `policy.apiCodes`, the ids of the `sdk` cases that
+  call the method or end in the code.
 
 ### `cases`
 
-The test cases, generated ones (one per declared error of an SDK route, id `error.…`) first, then
+The test cases, generated ones (one per declared error of each route, id `error.…`) first, then
 the fixed ones.
 
 ## Case format
