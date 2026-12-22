@@ -17587,6 +17587,48 @@
     {
       "call": {
         "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.document"
+      },
+      "expect": {
+        "events": [],
+        "requests": [],
+        "result": {
+          "error": {
+            "code": "PROJECT_REQUIRED_FOR_DOCUMENT",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "project is required",
+            "requestId": null,
+            "retryable": false,
+            "status": null
+          },
+          "ok": false
+        }
+      },
+      "id": "options.missing-project",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "requires": "localProjectCheck",
+      "responses": [],
+      "title": "An empty project raises PROJECT_REQUIRED_FOR_DOCUMENT before any request"
+    },
+    {
+      "call": {
+        "args": [
           ""
         ],
         "method": "documents.get"
@@ -18895,7 +18937,8 @@
     ],
     "PROJECT_REQUIRED_FOR_DOCUMENT": [
       "error.render.preview.400.project-required-for-document",
-      "error.render.document.400.project-required-for-document"
+      "error.render.document.400.project-required-for-document",
+      "options.missing-project"
     ],
     "PROJECT_ROLE_REQUIRED": [
       "error.documents.delete.403.project-role-required"
@@ -19311,7 +19354,8 @@
       "error.detail-over-title",
       "error.message-fallback",
       "error.message-fallback.message",
-      "error.message-fallback.status"
+      "error.message-fallback.status",
+      "options.missing-project"
     ],
     "render.document.data": [
       "error.render.document.400.empty-document",

@@ -108,7 +108,10 @@ Each case has a unique `id`, a `title` and a `kind`.
       call returns or throws (for `render.pdfStream`, once the stream is read to its end or fails).
       Set on the cases a timeout ends: the `timeoutMs` of each hung attempt or download plus each
       retry delay's floor, which a correct client spends on its own timers after the call starts.
-      A case with `requires: "cancellation"` runs only in the SDKs of `policy.cancellationSdks`.
+      A case with `requires: "cancellation"` runs only in the SDKs of `policy.cancellationSdks`,
+      one with `requires: "localProjectCheck"` only in the SDKs that reject an empty `project`
+      before any request (node, go, php, python, ruby). A harness fails on a `requires` value it
+      does not know.
       A case with `stopAfterRetryEvents: N` is stopped at its Nth `retry` event (cancel or abandon the
       call): compare the events and requests up to that point, not the result.
 - `impl`: for integration libraries. Send `request` to the example app, its SDK pointed at the
@@ -130,8 +133,9 @@ with `auth: "bearer"` carry `Authorization: Bearer <that key>`.
 own text); an entry with `networkMessage` uses it instead when the failure has no HTTP status, and
 one with `timeoutMessage` when the client's `timeoutMs` elapsed. An entry's `status` says where the
 error's status comes from: `none`, `storage` (the presigned-URL download) or `api` (the API's
-answer). An entry with `dynamicOnly` is raised only by dynamically typed SDKs, one with
-`fileHelperOnly` only by file helpers (render-to-file and `verifyFile`); no case reaches the latter.
+answer). An entry with `dynamicOnly` is raised only by the SDKs that check `project` themselves,
+one with `fileHelperOnly` only by file helpers (render-to-file and `verifyFile`); no case reaches
+the latter.
 `readMessage` is used instead of `message` when a file helper could not read its input.
 
 ## License
