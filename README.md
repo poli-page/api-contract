@@ -1,7 +1,7 @@
 # Poli Page API contract
 
-`contract.json` describes the Poli Page `/v1` API as its test suite sees it: every route and its
-successful answer, every error the tests observed, the rules an SDK follows (retries, error
+`contract.json` describes the Poli Page `/v1` API as it declares itself: every route and its
+successful answer, every error each route declares, the rules an SDK follows (retries, error
 codes and messages) and the test cases each SDK and integration library runs against a local
 mock server.
 
@@ -83,8 +83,9 @@ with a JSON Schema (draft 2020-12) in `body.schema`, `raw` with its `contentType
 
 ### `errors`
 
-Every error the API test suite saw on `/v1`: `method`, `route` (the route path, or `*` for a
-path or method no route has), `status` and `code`. The error body is
+The errors each `/v1` route declares, those of the API key check included: `method`, `route` (the
+route path), `status` and `code`, and `404 NOT_FOUND` with `*` as method and route, the answer to
+a path or method no route has. The error body is
 `{ error, detail?, issues?, requestId }`.
 
 ### `policy`
@@ -98,7 +99,7 @@ method a generated error case calls, per route), `cancellationSdks`, and for int
 
 ### `cases`
 
-The test cases, generated ones (one per recorded error of an SDK route, id `error.…`) first, then
+The test cases, generated ones (one per declared error of an SDK route, id `error.…`) first, then
 the fixed ones.
 
 ## Case format
