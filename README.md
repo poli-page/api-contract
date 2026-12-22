@@ -20,52 +20,6 @@ Tags follow the Poli Page API version, the version prod runs:
 
 An SDK or integration `X.Y.z` passes contract `X.Y` and is released once prod runs API `X.Y`.
 
-## Usage
-
-The repository is a GitHub Action that copies `contract.json` to `$RUNNER_TEMP` and outputs its
-path. Pin it by full commit SHA:
-
-```yaml
-- uses: poli-page/api-contract@<sha> # vX.Y.Z
-  id: contract
-- run: <your test command>
-  env:
-      POLI_CONTRACT: ${{ steps.contract.outputs.path }}
-```
-
-Your tests read the file at `$POLI_CONTRACT`.
-
-To get a pull request for each new release, enable Dependabot for GitHub Actions in
-`.github/dependabot.yml` (while you pin a `vX.Y.Z` tag, it skips the `-dev.N` prereleases):
-
-```yaml
-version: 2
-updates:
-    - package-ecosystem: github-actions
-      directory: /
-      schedule:
-          interval: daily
-      # Dependabot waits 3 days after a release by default; exempt the contract.
-      cooldown:
-          default-days: 3
-          exclude:
-              - 'poli-page/api-contract'
-```
-
-Or pin it in a file of your repository, as the Poli Page SDKs and integrations do: a root
-`api-contract.pin` holding `<40-hex commit> vX.Y.Z`, and a step that downloads that commit's
-`contract.json` (a bot that may not change `.github/` can then move the pin):
-
-```yaml
-- id: contract
-  shell: bash
-  run: |
-      sha=$(sed -n '1s/^\([0-9a-f]\{40\}\) v[0-9][0-9A-Za-z.-]*$/\1/p' api-contract.pin)
-      [ -n "$sha" ] || { echo "::error file=api-contract.pin::the first line must be '<40-hex commit> vX.Y.Z'"; exit 1; }
-      curl -fsSL --retry 3 -o "$RUNNER_TEMP/poli-page-contract.json" "https://raw.githubusercontent.com/poli-page/api-contract/$sha/contract.json"
-      echo "path=$RUNNER_TEMP/poli-page-contract.json" >> "$GITHUB_OUTPUT"
-```
-
 ## `contract.json`
 
 One JSON object, keys sorted, with twelve fields.
@@ -76,7 +30,8 @@ One JSON object, keys sorted, with twelve fields.
 what it added. Version 2 added `expect.minCallMs`. Version 3 publishes only the routes the SDKs
 call, moves `sdkMethods` out of `policy`, drops `policy.retryRules`, `policy.errorCaseMethod` and
 the text of the normalizations, and adds `policy.apiCodes`, `implDemo`, `localHelpers`,
-`localParams`, `coverage`, `deprecated` and `reservedCodes`.
+`localParams`, `coverage`, `deprecated`, `reservedCodes` and the `params` of each `sdkMethods`
+entry.
 
 ### `routes`
 
@@ -117,15 +72,17 @@ A test may apply these to a native result, and nothing else:
 
 ### What an SDK and an integration implement
 
-- `sdkMethods`: each SDK method (`render.pdf`) and the route it calls.
+- `sdkMethods`: each SDK method (`render.pdf`), the route it calls and its `params`, each with its
+  `name`, JSON Schema `type` and `required`: the path params, then the top-level names of the body.
 - `implDemo`: for each method, the `method` and `path` of the integration library's demo route;
   `{id}` in a path stands for the document id.
 - `localHelpers` and `localParams`: the helpers and params an SDK implements without the API.
 - `reservedCodes`: codes, with their status, that an SDK must know although no route answers them
   today.
 - `deprecated`: the methods, params and codes a later version removes; empty when there is none.
-- `coverage`: for each method and each code of `policy.apiCodes`, the ids of the `sdk` cases that
-  call the method or end in the code.
+- `coverage`: for each method, each of its params (`method.param`) and each code of
+  `policy.apiCodes`, the ids of the `sdk` cases that call the method, send the param or end in the
+  code.
 
 ### `cases`
 

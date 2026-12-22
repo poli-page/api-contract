@@ -13635,6 +13635,965 @@
             "data": {
               "invoiceNumber": "INV-001"
             },
+            "format": "A4",
+            "locale": "fr-FR",
+            "metadata": {
+              "customerId": "cust_123"
+            },
+            "orientation": "portrait",
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.document"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "format": "A4",
+              "locale": "fr-FR",
+              "metadata": {
+                "customerId": "cust_123"
+              },
+              "orientation": "portrait",
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": {
+            "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+            "createdAt": "2026-09-29T09:45:22.000Z",
+            "deleteAfter": "2026-10-06T09:45:22.000Z",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+            "environment": "sandbox",
+            "expiresAt": "2026-09-29T10:00:22.000Z",
+            "format": "A4",
+            "locale": "fr-FR",
+            "metadata": {
+              "customerId": "cust_123"
+            },
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+            "orientation": "portrait",
+            "pageCount": 2,
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+            "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
+            "sizeBytes": 38421,
+            "storage": "ephemeral",
+            "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
+            "templateSlug": "invoice"
+          }
+        }
+      },
+      "id": "render.document.all-params",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_render_ok"
+          },
+          "json": {
+            "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+            "createdAt": "2026-09-29T09:45:22.000Z",
+            "deleteAfter": "2026-10-06T09:45:22.000Z",
+            "diagnostics": [],
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+            "environment": "sandbox",
+            "expiresAt": "2026-09-29T10:00:22.000Z",
+            "format": "A4",
+            "locale": "fr-FR",
+            "metadata": {
+              "customerId": "cust_123"
+            },
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+            "orientation": "portrait",
+            "pageCount": 2,
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+            "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
+            "sizeBytes": 38421,
+            "storage": "ephemeral",
+            "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
+            "templateSlug": "invoice"
+          },
+          "status": 200
+        }
+      ],
+      "title": "render.document sends every param it takes"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "format": "A4",
+            "locale": "fr-FR",
+            "metadata": {
+              "customerId": "cust_123"
+            },
+            "orientation": "portrait",
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "format": "A4",
+              "locale": "fr-FR",
+              "metadata": {
+                "customerId": "cust_123"
+              },
+              "orientation": "portrait",
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "none",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": {
+            "length": 142,
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657"
+          }
+        }
+      },
+      "id": "render.pdf.all-params",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_render_ok"
+          },
+          "json": {
+            "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+            "createdAt": "2026-09-29T09:45:22.000Z",
+            "deleteAfter": "2026-10-06T09:45:22.000Z",
+            "diagnostics": [],
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+            "environment": "sandbox",
+            "expiresAt": "2026-09-29T10:00:22.000Z",
+            "format": "A4",
+            "locale": "fr-FR",
+            "metadata": {
+              "customerId": "cust_123"
+            },
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+            "orientation": "portrait",
+            "pageCount": 2,
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+            "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
+            "sizeBytes": 38421,
+            "storage": "ephemeral",
+            "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
+            "templateSlug": "invoice"
+          },
+          "status": 200
+        },
+        {
+          "base64": "JVBERi0xLjQKMSAwIG9iaiA8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4gZW5kb2JqCjIgMCBvYmogPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFtdIC9Db3VudCAwID4+IGVuZG9iagp0cmFpbGVyIDw8IC9Sb290IDEgMCBSID4+CiUlRU9GCg==",
+          "headers": {
+            "content-type": "application/pdf"
+          },
+          "status": 200
+        }
+      ],
+      "title": "render.pdf sends every param it takes"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "format": "A4",
+            "locale": "fr-FR",
+            "metadata": {
+              "customerId": "cust_123"
+            },
+            "orientation": "portrait",
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "format": "A4",
+              "locale": "fr-FR",
+              "metadata": {
+                "customerId": "cust_123"
+              },
+              "orientation": "portrait",
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "none",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": {
+            "length": 142,
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657"
+          }
+        }
+      },
+      "id": "render.pdf-stream.all-params",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_render_ok"
+          },
+          "json": {
+            "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+            "createdAt": "2026-09-29T09:45:22.000Z",
+            "deleteAfter": "2026-10-06T09:45:22.000Z",
+            "diagnostics": [],
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+            "environment": "sandbox",
+            "expiresAt": "2026-09-29T10:00:22.000Z",
+            "format": "A4",
+            "locale": "fr-FR",
+            "metadata": {
+              "customerId": "cust_123"
+            },
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+            "orientation": "portrait",
+            "pageCount": 2,
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+            "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
+            "sizeBytes": 38421,
+            "storage": "ephemeral",
+            "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
+            "templateSlug": "invoice"
+          },
+          "status": 200
+        },
+        {
+          "base64": "JVBERi0xLjQKMSAwIG9iaiA8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4gZW5kb2JqCjIgMCBvYmogPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFtdIC9Db3VudCAwID4+IGVuZG9iagp0cmFpbGVyIDw8IC9Sb290IDEgMCBSID4+CiUlRU9GCg==",
+          "headers": {
+            "content-type": "application/pdf"
+          },
+          "status": 200
+        }
+      ],
+      "title": "render.pdfStream sends every param it takes"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "format": "A4",
+            "locale": "fr-FR",
+            "metadata": {
+              "customerId": "cust_123"
+            },
+            "orientation": "portrait",
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.preview"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "format": "A4",
+              "locale": "fr-FR",
+              "metadata": {
+                "customerId": "cust_123"
+              },
+              "orientation": "portrait",
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/preview"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": {
+            "html": "<!doctype html><html><body><div class=\"poli-page\">Facture n° 1</div><div class=\"poli-page\">Page 2</div></body></html>",
+            "pageCount": 2
+          }
+        }
+      },
+      "id": "render.preview.all-params",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox",
+            "content-type": "text/html; charset=utf-8",
+            "x-document-page-count": "2",
+            "x-request-id": "req_render_preview_ok"
+          },
+          "status": 200,
+          "text": "<!doctype html><html><body><div class=\"poli-page\">Facture n° 1</div><div class=\"poli-page\">Page 2</div></body></html>"
+        }
+      ],
+      "title": "render.preview sends every param it takes"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.get"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": {
+            "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+            "createdAt": "2026-09-29T09:45:22.000Z",
+            "deleteAfter": "2026-10-06T09:45:22.000Z",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+            "environment": "sandbox",
+            "expiresAt": "2026-09-29T10:00:22.000Z",
+            "format": "A4",
+            "locale": "fr-FR",
+            "metadata": {
+              "customerId": "cust_123"
+            },
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+            "orientation": "portrait",
+            "pageCount": 2,
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+            "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
+            "sizeBytes": 38421,
+            "storage": "ephemeral",
+            "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
+            "templateSlug": "invoice"
+          }
+        }
+      },
+      "id": "documents.get.all-params",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_get_ok"
+          },
+          "json": {
+            "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+            "createdAt": "2026-09-29T09:45:22.000Z",
+            "deleteAfter": "2026-10-06T09:45:22.000Z",
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+            "environment": "sandbox",
+            "expiresAt": "2026-09-29T10:00:22.000Z",
+            "format": "A4",
+            "locale": "fr-FR",
+            "metadata": {
+              "customerId": "cust_123"
+            },
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+            "orientation": "portrait",
+            "pageCount": 2,
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+            "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
+            "sizeBytes": 38421,
+            "storage": "ephemeral",
+            "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
+            "templateSlug": "invoice"
+          },
+          "status": 200
+        }
+      ],
+      "title": "documents.get sends every param it takes"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.preview"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/preview"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": {
+            "html": "<!doctype html><html><body><div class=\"poli-page\">Facture n° 1</div><div class=\"poli-page\">Page 2</div></body></html>",
+            "pageCount": 2
+          }
+        }
+      },
+      "id": "documents.preview.all-params",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox",
+            "content-type": "text/html; charset=utf-8",
+            "x-document-page-count": "2",
+            "x-request-id": "req_preview_ok"
+          },
+          "status": 200,
+          "text": "<!doctype html><html><body><div class=\"poli-page\">Facture n° 1</div><div class=\"poli-page\">Page 2</div></body></html>"
+        }
+      ],
+      "title": "documents.preview sends every param it takes"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+          {
+            "format": "png",
+            "pages": [
+              1
+            ],
+            "quality": 80,
+            "width": 200
+          }
+        ],
+        "method": "documents.thumbnails"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "thumbnails": {
+                "format": "png",
+                "pages": [
+                  1
+                ],
+                "quality": 80,
+                "width": 200
+              }
+            },
+            "method": "POST",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": [
+            {
+              "contentType": "image/png",
+              "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+              "height": 283,
+              "page": 1,
+              "width": 200
+            }
+          ]
+        }
+      },
+      "id": "documents.thumbnails.all-params",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_thumbnails_ok"
+          },
+          "json": {
+            "thumbnails": [
+              {
+                "contentType": "image/png",
+                "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+                "height": 283,
+                "page": 1,
+                "width": 200
+              }
+            ]
+          },
+          "status": 200
+        }
+      ],
+      "title": "documents.thumbnails sends every param it takes"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.delete"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "DELETE",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": null
+        }
+      },
+      "id": "documents.delete.all-params",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_delete_ok"
+          },
+          "status": 204
+        }
+      ],
+      "title": "documents.delete sends every param it takes"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.proof"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/proof"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": {
+            "jws": "eyJhbGciOiJFUzI1NiJ9.e30.c2ln",
+            "proof": {
+              "document": {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "environment": "sandbox",
+                "format": "A4",
+                "id": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+                "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+                "pageCount": 2,
+                "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+                "projectSlug": "billing",
+                "sizeBytes": 38421,
+                "state": "available",
+                "templateSlug": "invoice"
+              },
+              "engineVersion": "0.18.0",
+              "hashes": {
+                "bundleHash": null,
+                "dataSha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                "pdfSha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657"
+              },
+              "iat": 1796380000,
+              "iss": "https://api.poli.page",
+              "type": "poli-page.document-proof",
+              "version": 1
+            }
+          }
+        }
+      },
+      "id": "documents.proof.all-params",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_proof_ok"
+          },
+          "json": {
+            "jws": "eyJhbGciOiJFUzI1NiJ9.e30.c2ln",
+            "proof": {
+              "document": {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "environment": "sandbox",
+                "format": "A4",
+                "id": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+                "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+                "pageCount": 2,
+                "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+                "projectSlug": "billing",
+                "sizeBytes": 38421,
+                "state": "available",
+                "templateSlug": "invoice"
+              },
+              "engineVersion": "0.18.0",
+              "hashes": {
+                "bundleHash": null,
+                "dataSha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                "pdfSha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657"
+              },
+              "iat": 1796380000,
+              "iss": "https://api.poli.page",
+              "type": "poli-page.document-proof",
+              "version": 1
+            }
+          },
+          "status": 200
+        }
+      ],
+      "title": "documents.proof sends every param it takes"
+    },
+    {
+      "call": {
+        "args": [
+          "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        ],
+        "method": "documents.verify"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+            },
+            "method": "POST",
+            "path": "/v1/integrity/verify"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": {
+            "matches": [
+              {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+                "environment": "sandbox",
+                "projectSlug": "billing",
+                "state": "available",
+                "templateSlug": "invoice"
+              },
+              {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "documentId": "4a8d6f20-9c1b-4e37-b5a2-7e0f3c9d1b68",
+                "environment": "sandbox",
+                "projectSlug": null,
+                "state": "deleted",
+                "templateSlug": null
+              }
+            ]
+          }
+        }
+      },
+      "id": "documents.verify.all-params",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_verify_ok"
+          },
+          "json": {
+            "matches": [
+              {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+                "environment": "sandbox",
+                "projectSlug": "billing",
+                "state": "available",
+                "templateSlug": "invoice"
+              },
+              {
+                "createdAt": "2026-09-29T09:45:22.000Z",
+                "documentId": "4a8d6f20-9c1b-4e37-b5a2-7e0f3c9d1b68",
+                "environment": "sandbox",
+                "projectSlug": null,
+                "state": "deleted",
+                "templateSlug": null
+              }
+            ]
+          },
+          "status": 200
+        }
+      ],
+      "title": "documents.verify sends every param it takes"
+    },
+    {
+      "call": {
+        "args": [],
+        "method": "auth.whoami"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/me"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": {
+            "auth": {
+              "environment": "sandbox",
+              "expiresAt": "2027-03-01T00:00:00.000Z",
+              "keyType": "standard",
+              "mode": "api-key",
+              "projects": null,
+              "role": null,
+              "serviceAccount": null
+            },
+            "key": {
+              "createdAt": "2026-09-29T10:00:00.000Z",
+              "id": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+              "lastUsedAt": "2026-12-18T09:00:00.000Z",
+              "name": "Billing service",
+              "prefix": "pp_sandbox_",
+              "preview": "pp_sandbox_3f9a...d7e8"
+            },
+            "org": {
+              "id": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+              "lifecycleStatus": "active",
+              "name": "Acme",
+              "slug": "acme",
+              "tier": "pro"
+            }
+          }
+        }
+      },
+      "id": "auth.whoami.all-params",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_whoami_ok"
+          },
+          "json": {
+            "auth": {
+              "environment": "sandbox",
+              "expiresAt": "2027-03-01T00:00:00.000Z",
+              "keyType": "standard",
+              "mode": "api-key",
+              "projects": null,
+              "role": null,
+              "serviceAccount": null
+            },
+            "key": {
+              "createdAt": "2026-09-29T10:00:00.000Z",
+              "id": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+              "lastUsedAt": "2026-12-18T09:00:00.000Z",
+              "name": "Billing service",
+              "prefix": "pp_sandbox_",
+              "preview": "pp_sandbox_3f9a...d7e8"
+            },
+            "org": {
+              "id": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+              "lifecycleStatus": "active",
+              "name": "Acme",
+              "slug": "acme",
+              "tier": "pro"
+            },
+            "user": null
+          },
+          "status": 200
+        }
+      ],
+      "title": "auth.whoami sends every param it takes"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
             "project": "billing",
             "template": "invoice"
           }
@@ -18028,7 +18987,8 @@
       "error.auth.whoami.401.organization-deletion-scheduled",
       "error.auth.whoami.410.organization-purged",
       "error.auth.whoami.500.internal-error",
-      "auth.whoami.ok"
+      "auth.whoami.ok",
+      "auth.whoami.all-params"
     ],
     "documents.delete": [
       "error.documents.delete.400.validation-error",
@@ -18049,6 +19009,29 @@
       "error.documents.delete.502.storage-access-denied",
       "error.documents.delete.503.organization-migrating",
       "documents.delete.ok",
+      "documents.delete.all-params",
+      "retry.exhausted.last-error"
+    ],
+    "documents.delete.id": [
+      "error.documents.delete.400.validation-error",
+      "error.documents.delete.401.account-deletion-scheduled",
+      "error.documents.delete.401.api-key-expired",
+      "error.documents.delete.401.invalid-api-key",
+      "error.documents.delete.401.missing-api-key",
+      "error.documents.delete.401.organization-deletion-scheduled",
+      "error.documents.delete.403.environment-protected",
+      "error.documents.delete.403.forbidden",
+      "error.documents.delete.403.organization-cancelled",
+      "error.documents.delete.403.organization-payment-grace",
+      "error.documents.delete.403.project-role-required",
+      "error.documents.delete.404.document-not-found",
+      "error.documents.delete.410.organization-purged",
+      "error.documents.delete.500.internal-error",
+      "error.documents.delete.500.storage-error",
+      "error.documents.delete.502.storage-access-denied",
+      "error.documents.delete.503.organization-migrating",
+      "documents.delete.ok",
+      "documents.delete.all-params",
       "retry.exhausted.last-error"
     ],
     "documents.get": [
@@ -18068,6 +19051,7 @@
       "documents.get.ok",
       "documents.get.id-encoding",
       "documents.get.without-lifetime",
+      "documents.get.all-params",
       "retry.storage-denied.not-retried",
       "timeout.hang",
       "network.drop",
@@ -18079,6 +19063,38 @@
       "error.code-fallback",
       "error.code-missing",
       "options.missing-api-key",
+      "documents.get.not-found-route",
+      "forward.code",
+      "forward.environment"
+    ],
+    "documents.get.id": [
+      "error.documents.get.400.validation-error",
+      "error.documents.get.401.account-deletion-scheduled",
+      "error.documents.get.401.api-key-expired",
+      "error.documents.get.401.invalid-api-key",
+      "error.documents.get.401.missing-api-key",
+      "error.documents.get.401.organization-deletion-scheduled",
+      "error.documents.get.403.forbidden",
+      "error.documents.get.404.document-not-found",
+      "error.documents.get.410.document-gone",
+      "error.documents.get.410.organization-purged",
+      "error.documents.get.500.internal-error",
+      "error.documents.get.500.storage-error",
+      "error.documents.get.502.storage-access-denied",
+      "documents.get.ok",
+      "documents.get.id-encoding",
+      "documents.get.without-lifetime",
+      "documents.get.all-params",
+      "retry.storage-denied.not-retried",
+      "timeout.hang",
+      "network.drop",
+      "abort.during-request",
+      "error.non-json-body",
+      "error.non-json-body.request-id",
+      "error.invalid-response",
+      "error.code-over-error",
+      "error.code-fallback",
+      "error.code-missing",
       "documents.get.not-found-route",
       "forward.code",
       "forward.environment"
@@ -18097,7 +19113,25 @@
       "error.documents.preview.500.internal-error",
       "error.documents.preview.500.storage-error",
       "error.documents.preview.502.storage-access-denied",
-      "documents.preview.ok"
+      "documents.preview.ok",
+      "documents.preview.all-params"
+    ],
+    "documents.preview.id": [
+      "error.documents.preview.400.validation-error",
+      "error.documents.preview.401.account-deletion-scheduled",
+      "error.documents.preview.401.api-key-expired",
+      "error.documents.preview.401.invalid-api-key",
+      "error.documents.preview.401.missing-api-key",
+      "error.documents.preview.401.organization-deletion-scheduled",
+      "error.documents.preview.403.forbidden",
+      "error.documents.preview.404.document-not-found",
+      "error.documents.preview.410.document-gone",
+      "error.documents.preview.410.organization-purged",
+      "error.documents.preview.500.internal-error",
+      "error.documents.preview.500.storage-error",
+      "error.documents.preview.502.storage-access-denied",
+      "documents.preview.ok",
+      "documents.preview.all-params"
     ],
     "documents.proof": [
       "error.documents.proof.400.validation-error",
@@ -18114,6 +19148,25 @@
       "error.documents.proof.503.proof-signing-unavailable",
       "documents.proof.ok",
       "documents.proof.id-encoding",
+      "documents.proof.all-params",
+      "forward.proof"
+    ],
+    "documents.proof.id": [
+      "error.documents.proof.400.validation-error",
+      "error.documents.proof.401.account-deletion-scheduled",
+      "error.documents.proof.401.api-key-expired",
+      "error.documents.proof.401.invalid-api-key",
+      "error.documents.proof.401.missing-api-key",
+      "error.documents.proof.401.organization-deletion-scheduled",
+      "error.documents.proof.403.forbidden",
+      "error.documents.proof.404.document-not-found",
+      "error.documents.proof.404.proof-not-available",
+      "error.documents.proof.410.organization-purged",
+      "error.documents.proof.500.internal-error",
+      "error.documents.proof.503.proof-signing-unavailable",
+      "documents.proof.ok",
+      "documents.proof.id-encoding",
+      "documents.proof.all-params",
       "forward.proof"
     ],
     "documents.thumbnails": [
@@ -18140,7 +19193,39 @@
       "error.documents.thumbnails.503.organization-migrating",
       "error.documents.thumbnails.504.render-timeout",
       "documents.thumbnails.ok",
-      "documents.thumbnails.no-options"
+      "documents.thumbnails.no-options",
+      "documents.thumbnails.all-params"
+    ],
+    "documents.thumbnails.id": [
+      "error.documents.thumbnails.400.template-error",
+      "error.documents.thumbnails.400.validation-error",
+      "error.documents.thumbnails.401.account-deletion-scheduled",
+      "error.documents.thumbnails.401.api-key-expired",
+      "error.documents.thumbnails.401.invalid-api-key",
+      "error.documents.thumbnails.401.missing-api-key",
+      "error.documents.thumbnails.401.organization-deletion-scheduled",
+      "error.documents.thumbnails.403.forbidden",
+      "error.documents.thumbnails.403.organization-cancelled",
+      "error.documents.thumbnails.403.organization-payment-grace",
+      "error.documents.thumbnails.403.thumbnails-not-available",
+      "error.documents.thumbnails.404.document-not-found",
+      "error.documents.thumbnails.410.document-gone",
+      "error.documents.thumbnails.410.organization-purged",
+      "error.documents.thumbnails.413.document-too-large",
+      "error.documents.thumbnails.429.overage-cap-exceeded",
+      "error.documents.thumbnails.429.rate-limit-exceeded",
+      "error.documents.thumbnails.500.internal-error",
+      "error.documents.thumbnails.500.storage-error",
+      "error.documents.thumbnails.502.storage-access-denied",
+      "error.documents.thumbnails.503.organization-migrating",
+      "error.documents.thumbnails.504.render-timeout",
+      "documents.thumbnails.ok",
+      "documents.thumbnails.no-options",
+      "documents.thumbnails.all-params"
+    ],
+    "documents.thumbnails.thumbnails": [
+      "documents.thumbnails.ok",
+      "documents.thumbnails.all-params"
     ],
     "documents.verify": [
       "error.documents.verify.400.validation-error",
@@ -18156,6 +19241,24 @@
       "error.documents.verify.503.organization-migrating",
       "documents.verify.ok",
       "documents.verify.no-match",
+      "documents.verify.all-params",
+      "forward.verify-state"
+    ],
+    "documents.verify.sha256": [
+      "error.documents.verify.400.validation-error",
+      "error.documents.verify.401.account-deletion-scheduled",
+      "error.documents.verify.401.api-key-expired",
+      "error.documents.verify.401.invalid-api-key",
+      "error.documents.verify.401.missing-api-key",
+      "error.documents.verify.401.organization-deletion-scheduled",
+      "error.documents.verify.403.organization-cancelled",
+      "error.documents.verify.403.organization-payment-grace",
+      "error.documents.verify.410.organization-purged",
+      "error.documents.verify.500.internal-error",
+      "error.documents.verify.503.organization-migrating",
+      "documents.verify.ok",
+      "documents.verify.no-match",
+      "documents.verify.all-params",
       "forward.verify-state"
     ],
     "render.document": [
@@ -18193,6 +19296,179 @@
       "error.render.document.503.publish-in-progress",
       "error.render.document.504.render-timeout",
       "render.document.ok",
+      "render.document.all-params",
+      "retry.after.seconds",
+      "retry.after.date",
+      "retry.after.zero",
+      "retry.after.clamp",
+      "retry.after.date-past",
+      "retry.after.garbage",
+      "retry.after-ms.ignored",
+      "retry.quota.not-retried",
+      "retry.overage.not-retried",
+      "retry.idempotency.stable",
+      "abort.during-backoff",
+      "error.detail-over-title",
+      "error.message-fallback",
+      "error.message-fallback.message",
+      "error.message-fallback.status"
+    ],
+    "render.document.data": [
+      "error.render.document.400.empty-document",
+      "error.render.document.400.environment-mismatch",
+      "error.render.document.400.missing-data",
+      "error.render.document.400.missing-template-slug",
+      "error.render.document.400.project-required-for-document",
+      "error.render.document.400.template-error",
+      "error.render.document.400.template-unsafe",
+      "error.render.document.400.validation-error",
+      "error.render.document.401.account-deletion-scheduled",
+      "error.render.document.401.api-key-expired",
+      "error.render.document.401.invalid-api-key",
+      "error.render.document.401.missing-api-key",
+      "error.render.document.401.organization-deletion-scheduled",
+      "error.render.document.403.organization-cancelled",
+      "error.render.document.403.organization-payment-grace",
+      "error.render.document.403.project-out-of-scope",
+      "error.render.document.404.environment-not-found",
+      "error.render.document.404.project-not-found",
+      "error.render.document.404.project-not-in-environment",
+      "error.render.document.404.template-not-found",
+      "error.render.document.410.organization-purged",
+      "error.render.document.413.document-too-large",
+      "error.render.document.413.render-body-too-large",
+      "error.render.document.429.overage-cap-exceeded",
+      "error.render.document.429.quota-exceeded",
+      "error.render.document.429.rate-limit-exceeded",
+      "error.render.document.500.internal-error",
+      "error.render.document.500.storage-error",
+      "error.render.document.500.template-html-missing",
+      "error.render.document.502.storage-access-denied",
+      "error.render.document.503.organization-migrating",
+      "error.render.document.503.publish-in-progress",
+      "error.render.document.504.render-timeout",
+      "render.document.ok",
+      "render.document.all-params",
+      "retry.after.seconds",
+      "retry.after.date",
+      "retry.after.zero",
+      "retry.after.clamp",
+      "retry.after.date-past",
+      "retry.after.garbage",
+      "retry.after-ms.ignored",
+      "retry.quota.not-retried",
+      "retry.overage.not-retried",
+      "retry.idempotency.stable",
+      "abort.during-backoff",
+      "error.detail-over-title",
+      "error.message-fallback",
+      "error.message-fallback.message",
+      "error.message-fallback.status"
+    ],
+    "render.document.format": [
+      "render.document.ok",
+      "render.document.all-params"
+    ],
+    "render.document.locale": [
+      "render.document.ok",
+      "render.document.all-params"
+    ],
+    "render.document.metadata": [
+      "render.document.ok",
+      "render.document.all-params"
+    ],
+    "render.document.orientation": [
+      "render.document.ok",
+      "render.document.all-params"
+    ],
+    "render.document.project": [
+      "error.render.document.400.empty-document",
+      "error.render.document.400.environment-mismatch",
+      "error.render.document.400.missing-data",
+      "error.render.document.400.missing-template-slug",
+      "error.render.document.400.project-required-for-document",
+      "error.render.document.400.template-error",
+      "error.render.document.400.template-unsafe",
+      "error.render.document.400.validation-error",
+      "error.render.document.401.account-deletion-scheduled",
+      "error.render.document.401.api-key-expired",
+      "error.render.document.401.invalid-api-key",
+      "error.render.document.401.missing-api-key",
+      "error.render.document.401.organization-deletion-scheduled",
+      "error.render.document.403.organization-cancelled",
+      "error.render.document.403.organization-payment-grace",
+      "error.render.document.403.project-out-of-scope",
+      "error.render.document.404.environment-not-found",
+      "error.render.document.404.project-not-found",
+      "error.render.document.404.project-not-in-environment",
+      "error.render.document.404.template-not-found",
+      "error.render.document.410.organization-purged",
+      "error.render.document.413.document-too-large",
+      "error.render.document.413.render-body-too-large",
+      "error.render.document.429.overage-cap-exceeded",
+      "error.render.document.429.quota-exceeded",
+      "error.render.document.429.rate-limit-exceeded",
+      "error.render.document.500.internal-error",
+      "error.render.document.500.storage-error",
+      "error.render.document.500.template-html-missing",
+      "error.render.document.502.storage-access-denied",
+      "error.render.document.503.organization-migrating",
+      "error.render.document.503.publish-in-progress",
+      "error.render.document.504.render-timeout",
+      "render.document.ok",
+      "render.document.all-params",
+      "retry.after.seconds",
+      "retry.after.date",
+      "retry.after.zero",
+      "retry.after.clamp",
+      "retry.after.date-past",
+      "retry.after.garbage",
+      "retry.after-ms.ignored",
+      "retry.quota.not-retried",
+      "retry.overage.not-retried",
+      "retry.idempotency.stable",
+      "abort.during-backoff",
+      "error.detail-over-title",
+      "error.message-fallback",
+      "error.message-fallback.message",
+      "error.message-fallback.status"
+    ],
+    "render.document.template": [
+      "error.render.document.400.empty-document",
+      "error.render.document.400.environment-mismatch",
+      "error.render.document.400.missing-data",
+      "error.render.document.400.missing-template-slug",
+      "error.render.document.400.project-required-for-document",
+      "error.render.document.400.template-error",
+      "error.render.document.400.template-unsafe",
+      "error.render.document.400.validation-error",
+      "error.render.document.401.account-deletion-scheduled",
+      "error.render.document.401.api-key-expired",
+      "error.render.document.401.invalid-api-key",
+      "error.render.document.401.missing-api-key",
+      "error.render.document.401.organization-deletion-scheduled",
+      "error.render.document.403.organization-cancelled",
+      "error.render.document.403.organization-payment-grace",
+      "error.render.document.403.project-out-of-scope",
+      "error.render.document.404.environment-not-found",
+      "error.render.document.404.project-not-found",
+      "error.render.document.404.project-not-in-environment",
+      "error.render.document.404.template-not-found",
+      "error.render.document.410.organization-purged",
+      "error.render.document.413.document-too-large",
+      "error.render.document.413.render-body-too-large",
+      "error.render.document.429.overage-cap-exceeded",
+      "error.render.document.429.quota-exceeded",
+      "error.render.document.429.rate-limit-exceeded",
+      "error.render.document.500.internal-error",
+      "error.render.document.500.storage-error",
+      "error.render.document.500.template-html-missing",
+      "error.render.document.502.storage-access-denied",
+      "error.render.document.503.organization-migrating",
+      "error.render.document.503.publish-in-progress",
+      "error.render.document.504.render-timeout",
+      "render.document.ok",
+      "render.document.all-params",
       "retry.after.seconds",
       "retry.after.date",
       "retry.after.zero",
@@ -18211,13 +19487,75 @@
     ],
     "render.pdf": [
       "render.pdf.ok",
+      "render.pdf.all-params",
+      "download.forbidden",
+      "download.network",
+      "download.unavailable",
+      "download.timeout"
+    ],
+    "render.pdf.data": [
+      "render.pdf.ok",
+      "render.pdf.all-params",
+      "download.forbidden",
+      "download.network",
+      "download.unavailable",
+      "download.timeout"
+    ],
+    "render.pdf.format": [
+      "render.pdf.all-params"
+    ],
+    "render.pdf.locale": [
+      "render.pdf.all-params"
+    ],
+    "render.pdf.metadata": [
+      "render.pdf.all-params"
+    ],
+    "render.pdf.orientation": [
+      "render.pdf.all-params"
+    ],
+    "render.pdf.project": [
+      "render.pdf.ok",
+      "render.pdf.all-params",
+      "download.forbidden",
+      "download.network",
+      "download.unavailable",
+      "download.timeout"
+    ],
+    "render.pdf.template": [
+      "render.pdf.ok",
+      "render.pdf.all-params",
       "download.forbidden",
       "download.network",
       "download.unavailable",
       "download.timeout"
     ],
     "render.pdfStream": [
-      "render.pdf-stream.ok"
+      "render.pdf-stream.ok",
+      "render.pdf-stream.all-params"
+    ],
+    "render.pdfStream.data": [
+      "render.pdf-stream.ok",
+      "render.pdf-stream.all-params"
+    ],
+    "render.pdfStream.format": [
+      "render.pdf-stream.all-params"
+    ],
+    "render.pdfStream.locale": [
+      "render.pdf-stream.all-params"
+    ],
+    "render.pdfStream.metadata": [
+      "render.pdf-stream.all-params"
+    ],
+    "render.pdfStream.orientation": [
+      "render.pdf-stream.all-params"
+    ],
+    "render.pdfStream.project": [
+      "render.pdf-stream.ok",
+      "render.pdf-stream.all-params"
+    ],
+    "render.pdfStream.template": [
+      "render.pdf-stream.ok",
+      "render.pdf-stream.all-params"
     ],
     "render.preview": [
       "error.render.preview.400.empty-document",
@@ -18251,7 +19589,125 @@
       "error.render.preview.503.organization-migrating",
       "error.render.preview.503.publish-in-progress",
       "error.render.preview.504.render-timeout",
-      "render.preview.ok"
+      "render.preview.ok",
+      "render.preview.all-params"
+    ],
+    "render.preview.data": [
+      "error.render.preview.400.empty-document",
+      "error.render.preview.400.environment-mismatch",
+      "error.render.preview.400.missing-data",
+      "error.render.preview.400.missing-template-slug",
+      "error.render.preview.400.project-required-for-document",
+      "error.render.preview.400.template-error",
+      "error.render.preview.400.template-unsafe",
+      "error.render.preview.400.validation-error",
+      "error.render.preview.401.account-deletion-scheduled",
+      "error.render.preview.401.api-key-expired",
+      "error.render.preview.401.invalid-api-key",
+      "error.render.preview.401.missing-api-key",
+      "error.render.preview.401.organization-deletion-scheduled",
+      "error.render.preview.403.organization-cancelled",
+      "error.render.preview.403.organization-payment-grace",
+      "error.render.preview.403.project-out-of-scope",
+      "error.render.preview.404.environment-not-found",
+      "error.render.preview.404.project-not-found",
+      "error.render.preview.404.project-not-in-environment",
+      "error.render.preview.404.template-not-found",
+      "error.render.preview.410.organization-purged",
+      "error.render.preview.413.document-too-large",
+      "error.render.preview.413.render-body-too-large",
+      "error.render.preview.429.rate-limit-exceeded",
+      "error.render.preview.500.internal-error",
+      "error.render.preview.500.storage-error",
+      "error.render.preview.500.template-html-missing",
+      "error.render.preview.502.storage-access-denied",
+      "error.render.preview.503.organization-migrating",
+      "error.render.preview.503.publish-in-progress",
+      "error.render.preview.504.render-timeout",
+      "render.preview.ok",
+      "render.preview.all-params"
+    ],
+    "render.preview.format": [
+      "render.preview.all-params"
+    ],
+    "render.preview.locale": [
+      "render.preview.all-params"
+    ],
+    "render.preview.metadata": [
+      "render.preview.all-params"
+    ],
+    "render.preview.orientation": [
+      "render.preview.all-params"
+    ],
+    "render.preview.project": [
+      "error.render.preview.400.empty-document",
+      "error.render.preview.400.environment-mismatch",
+      "error.render.preview.400.missing-data",
+      "error.render.preview.400.missing-template-slug",
+      "error.render.preview.400.project-required-for-document",
+      "error.render.preview.400.template-error",
+      "error.render.preview.400.template-unsafe",
+      "error.render.preview.400.validation-error",
+      "error.render.preview.401.account-deletion-scheduled",
+      "error.render.preview.401.api-key-expired",
+      "error.render.preview.401.invalid-api-key",
+      "error.render.preview.401.missing-api-key",
+      "error.render.preview.401.organization-deletion-scheduled",
+      "error.render.preview.403.organization-cancelled",
+      "error.render.preview.403.organization-payment-grace",
+      "error.render.preview.403.project-out-of-scope",
+      "error.render.preview.404.environment-not-found",
+      "error.render.preview.404.project-not-found",
+      "error.render.preview.404.project-not-in-environment",
+      "error.render.preview.404.template-not-found",
+      "error.render.preview.410.organization-purged",
+      "error.render.preview.413.document-too-large",
+      "error.render.preview.413.render-body-too-large",
+      "error.render.preview.429.rate-limit-exceeded",
+      "error.render.preview.500.internal-error",
+      "error.render.preview.500.storage-error",
+      "error.render.preview.500.template-html-missing",
+      "error.render.preview.502.storage-access-denied",
+      "error.render.preview.503.organization-migrating",
+      "error.render.preview.503.publish-in-progress",
+      "error.render.preview.504.render-timeout",
+      "render.preview.ok",
+      "render.preview.all-params"
+    ],
+    "render.preview.template": [
+      "error.render.preview.400.empty-document",
+      "error.render.preview.400.environment-mismatch",
+      "error.render.preview.400.missing-data",
+      "error.render.preview.400.missing-template-slug",
+      "error.render.preview.400.project-required-for-document",
+      "error.render.preview.400.template-error",
+      "error.render.preview.400.template-unsafe",
+      "error.render.preview.400.validation-error",
+      "error.render.preview.401.account-deletion-scheduled",
+      "error.render.preview.401.api-key-expired",
+      "error.render.preview.401.invalid-api-key",
+      "error.render.preview.401.missing-api-key",
+      "error.render.preview.401.organization-deletion-scheduled",
+      "error.render.preview.403.organization-cancelled",
+      "error.render.preview.403.organization-payment-grace",
+      "error.render.preview.403.project-out-of-scope",
+      "error.render.preview.404.environment-not-found",
+      "error.render.preview.404.project-not-found",
+      "error.render.preview.404.project-not-in-environment",
+      "error.render.preview.404.template-not-found",
+      "error.render.preview.410.organization-purged",
+      "error.render.preview.413.document-too-large",
+      "error.render.preview.413.render-body-too-large",
+      "error.render.preview.429.rate-limit-exceeded",
+      "error.render.preview.500.internal-error",
+      "error.render.preview.500.storage-error",
+      "error.render.preview.500.template-html-missing",
+      "error.render.preview.502.storage-access-denied",
+      "error.render.preview.503.organization-migrating",
+      "error.render.preview.503.publish-in-progress",
+      "error.render.preview.504.render-timeout",
+      "render.preview.ok",
+      "render.preview.all-params"
     ]
   },
   "deprecated": {},
@@ -20286,46 +21742,242 @@
   "sdkMethods": [
     {
       "method": "render.pdf",
+      "params": [
+        {
+          "name": "project",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "template",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "data",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "name": "metadata",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "name": "format",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "required": false,
+          "type": "string"
+        }
+      ],
       "route": "POST /v1/render"
     },
     {
       "method": "render.pdfStream",
+      "params": [
+        {
+          "name": "project",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "template",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "data",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "name": "metadata",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "name": "format",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "required": false,
+          "type": "string"
+        }
+      ],
       "route": "POST /v1/render"
     },
     {
       "method": "render.document",
+      "params": [
+        {
+          "name": "project",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "template",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "data",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "name": "metadata",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "name": "format",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "required": false,
+          "type": "string"
+        }
+      ],
       "route": "POST /v1/render"
     },
     {
       "method": "documents.get",
+      "params": [
+        {
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
       "route": "GET /v1/documents/:id"
     },
     {
       "method": "documents.proof",
+      "params": [
+        {
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
       "route": "GET /v1/documents/:id/proof"
     },
     {
       "method": "documents.preview",
+      "params": [
+        {
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
       "route": "GET /v1/documents/:id/preview"
     },
     {
       "method": "documents.thumbnails",
+      "params": [
+        {
+          "name": "id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "thumbnails",
+          "required": false,
+          "type": "object"
+        }
+      ],
       "route": "POST /v1/documents/:id/thumbnails"
     },
     {
       "method": "documents.delete",
+      "params": [
+        {
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
       "route": "DELETE /v1/documents/:id"
     },
     {
       "method": "documents.verify",
+      "params": [
+        {
+          "name": "sha256",
+          "required": true,
+          "type": "string"
+        }
+      ],
       "route": "POST /v1/integrity/verify"
     },
     {
       "method": "render.preview",
+      "params": [
+        {
+          "name": "project",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "template",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "data",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "name": "metadata",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "name": "format",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "required": false,
+          "type": "string"
+        }
+      ],
       "route": "POST /v1/preview"
     },
     {
       "method": "auth.whoami",
+      "params": [],
       "route": "GET /v1/me"
     }
   ]
