@@ -9513,6 +9513,150 @@
             "template": "invoice"
           }
         ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "EMPTY_DOCUMENT",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "EMPTY_DOCUMENT from case error.render.pdf.400.empty-document",
+            "requestId": "req_error.render.pdf.400.empty-document_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.400.empty-document",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.400.empty-document_1"
+          },
+          "json": {
+            "detail": "EMPTY_DOCUMENT from case error.render.pdf.400.empty-document",
+            "error": "EMPTY_DOCUMENT",
+            "requestId": "req_error.render.pdf.400.empty-document_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "render.pdf gets 400 EMPTY_DOCUMENT"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "EMPTY_DOCUMENT",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "EMPTY_DOCUMENT from case error.render.pdf-stream.400.empty-document",
+            "requestId": "req_error.render.pdf-stream.400.empty-document_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.400.empty-document",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.400.empty-document_1"
+          },
+          "json": {
+            "detail": "EMPTY_DOCUMENT from case error.render.pdf-stream.400.empty-document",
+            "error": "EMPTY_DOCUMENT",
+            "requestId": "req_error.render.pdf-stream.400.empty-document_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "render.pdfStream gets 400 EMPTY_DOCUMENT"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
         "method": "render.document"
       },
       "expect": {
@@ -9573,6 +9717,150 @@
         }
       ],
       "title": "render.document gets 400 ENVIRONMENT_MISMATCH"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "ENVIRONMENT_MISMATCH",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "ENVIRONMENT_MISMATCH from case error.render.pdf.400.environment-mismatch",
+            "requestId": "req_error.render.pdf.400.environment-mismatch_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.400.environment-mismatch",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.400.environment-mismatch_1"
+          },
+          "json": {
+            "detail": "ENVIRONMENT_MISMATCH from case error.render.pdf.400.environment-mismatch",
+            "error": "ENVIRONMENT_MISMATCH",
+            "requestId": "req_error.render.pdf.400.environment-mismatch_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "render.pdf gets 400 ENVIRONMENT_MISMATCH"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "ENVIRONMENT_MISMATCH",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "ENVIRONMENT_MISMATCH from case error.render.pdf-stream.400.environment-mismatch",
+            "requestId": "req_error.render.pdf-stream.400.environment-mismatch_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.400.environment-mismatch",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.400.environment-mismatch_1"
+          },
+          "json": {
+            "detail": "ENVIRONMENT_MISMATCH from case error.render.pdf-stream.400.environment-mismatch",
+            "error": "ENVIRONMENT_MISMATCH",
+            "requestId": "req_error.render.pdf-stream.400.environment-mismatch_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "render.pdfStream gets 400 ENVIRONMENT_MISMATCH"
     },
     {
       "call": {
@@ -9657,6 +9945,150 @@
             "template": "invoice"
           }
         ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "MISSING_DATA",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "MISSING_DATA from case error.render.pdf.400.missing-data",
+            "requestId": "req_error.render.pdf.400.missing-data_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.400.missing-data",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.400.missing-data_1"
+          },
+          "json": {
+            "detail": "MISSING_DATA from case error.render.pdf.400.missing-data",
+            "error": "MISSING_DATA",
+            "requestId": "req_error.render.pdf.400.missing-data_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "render.pdf gets 400 MISSING_DATA"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "MISSING_DATA",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "MISSING_DATA from case error.render.pdf-stream.400.missing-data",
+            "requestId": "req_error.render.pdf-stream.400.missing-data_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.400.missing-data",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.400.missing-data_1"
+          },
+          "json": {
+            "detail": "MISSING_DATA from case error.render.pdf-stream.400.missing-data",
+            "error": "MISSING_DATA",
+            "requestId": "req_error.render.pdf-stream.400.missing-data_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "render.pdfStream gets 400 MISSING_DATA"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
         "method": "render.document"
       },
       "expect": {
@@ -9717,6 +10149,150 @@
         }
       ],
       "title": "render.document gets 400 MISSING_TEMPLATE_SLUG"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "MISSING_TEMPLATE_SLUG",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "MISSING_TEMPLATE_SLUG from case error.render.pdf.400.missing-template-slug",
+            "requestId": "req_error.render.pdf.400.missing-template-slug_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.400.missing-template-slug",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.400.missing-template-slug_1"
+          },
+          "json": {
+            "detail": "MISSING_TEMPLATE_SLUG from case error.render.pdf.400.missing-template-slug",
+            "error": "MISSING_TEMPLATE_SLUG",
+            "requestId": "req_error.render.pdf.400.missing-template-slug_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "render.pdf gets 400 MISSING_TEMPLATE_SLUG"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "MISSING_TEMPLATE_SLUG",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "MISSING_TEMPLATE_SLUG from case error.render.pdf-stream.400.missing-template-slug",
+            "requestId": "req_error.render.pdf-stream.400.missing-template-slug_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.400.missing-template-slug",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.400.missing-template-slug_1"
+          },
+          "json": {
+            "detail": "MISSING_TEMPLATE_SLUG from case error.render.pdf-stream.400.missing-template-slug",
+            "error": "MISSING_TEMPLATE_SLUG",
+            "requestId": "req_error.render.pdf-stream.400.missing-template-slug_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "render.pdfStream gets 400 MISSING_TEMPLATE_SLUG"
     },
     {
       "call": {
@@ -9801,6 +10377,150 @@
             "template": "invoice"
           }
         ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "PROJECT_REQUIRED_FOR_DOCUMENT",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "PROJECT_REQUIRED_FOR_DOCUMENT from case error.render.pdf.400.project-required-for-document",
+            "requestId": "req_error.render.pdf.400.project-required-for-document_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.400.project-required-for-document",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.400.project-required-for-document_1"
+          },
+          "json": {
+            "detail": "PROJECT_REQUIRED_FOR_DOCUMENT from case error.render.pdf.400.project-required-for-document",
+            "error": "PROJECT_REQUIRED_FOR_DOCUMENT",
+            "requestId": "req_error.render.pdf.400.project-required-for-document_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "render.pdf gets 400 PROJECT_REQUIRED_FOR_DOCUMENT"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "PROJECT_REQUIRED_FOR_DOCUMENT",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "PROJECT_REQUIRED_FOR_DOCUMENT from case error.render.pdf-stream.400.project-required-for-document",
+            "requestId": "req_error.render.pdf-stream.400.project-required-for-document_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.400.project-required-for-document",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.400.project-required-for-document_1"
+          },
+          "json": {
+            "detail": "PROJECT_REQUIRED_FOR_DOCUMENT from case error.render.pdf-stream.400.project-required-for-document",
+            "error": "PROJECT_REQUIRED_FOR_DOCUMENT",
+            "requestId": "req_error.render.pdf-stream.400.project-required-for-document_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "render.pdfStream gets 400 PROJECT_REQUIRED_FOR_DOCUMENT"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
         "method": "render.document"
       },
       "expect": {
@@ -9861,6 +10581,150 @@
         }
       ],
       "title": "render.document gets 400 TEMPLATE_ERROR"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "TEMPLATE_ERROR",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "TEMPLATE_ERROR from case error.render.pdf.400.template-error",
+            "requestId": "req_error.render.pdf.400.template-error_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.400.template-error",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.400.template-error_1"
+          },
+          "json": {
+            "detail": "TEMPLATE_ERROR from case error.render.pdf.400.template-error",
+            "error": "TEMPLATE_ERROR",
+            "requestId": "req_error.render.pdf.400.template-error_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "render.pdf gets 400 TEMPLATE_ERROR"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "TEMPLATE_ERROR",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "TEMPLATE_ERROR from case error.render.pdf-stream.400.template-error",
+            "requestId": "req_error.render.pdf-stream.400.template-error_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.400.template-error",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.400.template-error_1"
+          },
+          "json": {
+            "detail": "TEMPLATE_ERROR from case error.render.pdf-stream.400.template-error",
+            "error": "TEMPLATE_ERROR",
+            "requestId": "req_error.render.pdf-stream.400.template-error_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "render.pdfStream gets 400 TEMPLATE_ERROR"
     },
     {
       "call": {
@@ -9945,6 +10809,150 @@
             "template": "invoice"
           }
         ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "TEMPLATE_UNSAFE",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "TEMPLATE_UNSAFE from case error.render.pdf.400.template-unsafe",
+            "requestId": "req_error.render.pdf.400.template-unsafe_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.400.template-unsafe",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.400.template-unsafe_1"
+          },
+          "json": {
+            "detail": "TEMPLATE_UNSAFE from case error.render.pdf.400.template-unsafe",
+            "error": "TEMPLATE_UNSAFE",
+            "requestId": "req_error.render.pdf.400.template-unsafe_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "render.pdf gets 400 TEMPLATE_UNSAFE"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "TEMPLATE_UNSAFE",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "TEMPLATE_UNSAFE from case error.render.pdf-stream.400.template-unsafe",
+            "requestId": "req_error.render.pdf-stream.400.template-unsafe_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.400.template-unsafe",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.400.template-unsafe_1"
+          },
+          "json": {
+            "detail": "TEMPLATE_UNSAFE from case error.render.pdf-stream.400.template-unsafe",
+            "error": "TEMPLATE_UNSAFE",
+            "requestId": "req_error.render.pdf-stream.400.template-unsafe_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "render.pdfStream gets 400 TEMPLATE_UNSAFE"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
         "method": "render.document"
       },
       "expect": {
@@ -10005,6 +11013,150 @@
         }
       ],
       "title": "render.document gets 400 VALIDATION_ERROR"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "VALIDATION_ERROR",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "VALIDATION_ERROR from case error.render.pdf.400.validation-error",
+            "requestId": "req_error.render.pdf.400.validation-error_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.400.validation-error",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.400.validation-error_1"
+          },
+          "json": {
+            "detail": "VALIDATION_ERROR from case error.render.pdf.400.validation-error",
+            "error": "VALIDATION_ERROR",
+            "requestId": "req_error.render.pdf.400.validation-error_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "render.pdf gets 400 VALIDATION_ERROR"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "VALIDATION_ERROR",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": true,
+            "message": "VALIDATION_ERROR from case error.render.pdf-stream.400.validation-error",
+            "requestId": "req_error.render.pdf-stream.400.validation-error_1",
+            "retryable": false,
+            "status": 400
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.400.validation-error",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.400.validation-error_1"
+          },
+          "json": {
+            "detail": "VALIDATION_ERROR from case error.render.pdf-stream.400.validation-error",
+            "error": "VALIDATION_ERROR",
+            "requestId": "req_error.render.pdf-stream.400.validation-error_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "render.pdfStream gets 400 VALIDATION_ERROR"
     },
     {
       "call": {
@@ -10449,6 +11601,150 @@
             "template": "invoice"
           }
         ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "ORGANIZATION_CANCELLED",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "ORGANIZATION_CANCELLED from case error.render.pdf.403.organization-cancelled",
+            "requestId": "req_error.render.pdf.403.organization-cancelled_1",
+            "retryable": false,
+            "status": 403
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.403.organization-cancelled",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.403.organization-cancelled_1"
+          },
+          "json": {
+            "detail": "ORGANIZATION_CANCELLED from case error.render.pdf.403.organization-cancelled",
+            "error": "ORGANIZATION_CANCELLED",
+            "requestId": "req_error.render.pdf.403.organization-cancelled_1"
+          },
+          "status": 403
+        }
+      ],
+      "title": "render.pdf gets 403 ORGANIZATION_CANCELLED"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "ORGANIZATION_CANCELLED",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "ORGANIZATION_CANCELLED from case error.render.pdf-stream.403.organization-cancelled",
+            "requestId": "req_error.render.pdf-stream.403.organization-cancelled_1",
+            "retryable": false,
+            "status": 403
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.403.organization-cancelled",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.403.organization-cancelled_1"
+          },
+          "json": {
+            "detail": "ORGANIZATION_CANCELLED from case error.render.pdf-stream.403.organization-cancelled",
+            "error": "ORGANIZATION_CANCELLED",
+            "requestId": "req_error.render.pdf-stream.403.organization-cancelled_1"
+          },
+          "status": 403
+        }
+      ],
+      "title": "render.pdfStream gets 403 ORGANIZATION_CANCELLED"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
         "method": "render.document"
       },
       "expect": {
@@ -10509,6 +11805,150 @@
         }
       ],
       "title": "render.document gets 403 ORGANIZATION_PAYMENT_GRACE"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "ORGANIZATION_PAYMENT_GRACE",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "ORGANIZATION_PAYMENT_GRACE from case error.render.pdf.403.organization-payment-grace",
+            "requestId": "req_error.render.pdf.403.organization-payment-grace_1",
+            "retryable": false,
+            "status": 403
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.403.organization-payment-grace",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.403.organization-payment-grace_1"
+          },
+          "json": {
+            "detail": "ORGANIZATION_PAYMENT_GRACE from case error.render.pdf.403.organization-payment-grace",
+            "error": "ORGANIZATION_PAYMENT_GRACE",
+            "requestId": "req_error.render.pdf.403.organization-payment-grace_1"
+          },
+          "status": 403
+        }
+      ],
+      "title": "render.pdf gets 403 ORGANIZATION_PAYMENT_GRACE"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "ORGANIZATION_PAYMENT_GRACE",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "ORGANIZATION_PAYMENT_GRACE from case error.render.pdf-stream.403.organization-payment-grace",
+            "requestId": "req_error.render.pdf-stream.403.organization-payment-grace_1",
+            "retryable": false,
+            "status": 403
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.403.organization-payment-grace",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.403.organization-payment-grace_1"
+          },
+          "json": {
+            "detail": "ORGANIZATION_PAYMENT_GRACE from case error.render.pdf-stream.403.organization-payment-grace",
+            "error": "ORGANIZATION_PAYMENT_GRACE",
+            "requestId": "req_error.render.pdf-stream.403.organization-payment-grace_1"
+          },
+          "status": 403
+        }
+      ],
+      "title": "render.pdfStream gets 403 ORGANIZATION_PAYMENT_GRACE"
     },
     {
       "call": {
@@ -10593,6 +12033,150 @@
             "template": "invoice"
           }
         ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "PROJECT_OUT_OF_SCOPE",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "PROJECT_OUT_OF_SCOPE from case error.render.pdf.403.project-out-of-scope",
+            "requestId": "req_error.render.pdf.403.project-out-of-scope_1",
+            "retryable": false,
+            "status": 403
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.403.project-out-of-scope",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.403.project-out-of-scope_1"
+          },
+          "json": {
+            "detail": "PROJECT_OUT_OF_SCOPE from case error.render.pdf.403.project-out-of-scope",
+            "error": "PROJECT_OUT_OF_SCOPE",
+            "requestId": "req_error.render.pdf.403.project-out-of-scope_1"
+          },
+          "status": 403
+        }
+      ],
+      "title": "render.pdf gets 403 PROJECT_OUT_OF_SCOPE"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "PROJECT_OUT_OF_SCOPE",
+            "isAuthError": true,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "PROJECT_OUT_OF_SCOPE from case error.render.pdf-stream.403.project-out-of-scope",
+            "requestId": "req_error.render.pdf-stream.403.project-out-of-scope_1",
+            "retryable": false,
+            "status": 403
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.403.project-out-of-scope",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.403.project-out-of-scope_1"
+          },
+          "json": {
+            "detail": "PROJECT_OUT_OF_SCOPE from case error.render.pdf-stream.403.project-out-of-scope",
+            "error": "PROJECT_OUT_OF_SCOPE",
+            "requestId": "req_error.render.pdf-stream.403.project-out-of-scope_1"
+          },
+          "status": 403
+        }
+      ],
+      "title": "render.pdfStream gets 403 PROJECT_OUT_OF_SCOPE"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
         "method": "render.document"
       },
       "expect": {
@@ -10653,6 +12237,150 @@
         }
       ],
       "title": "render.document gets 404 ENVIRONMENT_NOT_FOUND"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "ENVIRONMENT_NOT_FOUND",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "ENVIRONMENT_NOT_FOUND from case error.render.pdf.404.environment-not-found",
+            "requestId": "req_error.render.pdf.404.environment-not-found_1",
+            "retryable": false,
+            "status": 404
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.404.environment-not-found",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.404.environment-not-found_1"
+          },
+          "json": {
+            "detail": "ENVIRONMENT_NOT_FOUND from case error.render.pdf.404.environment-not-found",
+            "error": "ENVIRONMENT_NOT_FOUND",
+            "requestId": "req_error.render.pdf.404.environment-not-found_1"
+          },
+          "status": 404
+        }
+      ],
+      "title": "render.pdf gets 404 ENVIRONMENT_NOT_FOUND"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "ENVIRONMENT_NOT_FOUND",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "ENVIRONMENT_NOT_FOUND from case error.render.pdf-stream.404.environment-not-found",
+            "requestId": "req_error.render.pdf-stream.404.environment-not-found_1",
+            "retryable": false,
+            "status": 404
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.404.environment-not-found",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.404.environment-not-found_1"
+          },
+          "json": {
+            "detail": "ENVIRONMENT_NOT_FOUND from case error.render.pdf-stream.404.environment-not-found",
+            "error": "ENVIRONMENT_NOT_FOUND",
+            "requestId": "req_error.render.pdf-stream.404.environment-not-found_1"
+          },
+          "status": 404
+        }
+      ],
+      "title": "render.pdfStream gets 404 ENVIRONMENT_NOT_FOUND"
     },
     {
       "call": {
@@ -10737,6 +12465,150 @@
             "template": "invoice"
           }
         ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "PROJECT_NOT_FOUND",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "PROJECT_NOT_FOUND from case error.render.pdf.404.project-not-found",
+            "requestId": "req_error.render.pdf.404.project-not-found_1",
+            "retryable": false,
+            "status": 404
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.404.project-not-found",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.404.project-not-found_1"
+          },
+          "json": {
+            "detail": "PROJECT_NOT_FOUND from case error.render.pdf.404.project-not-found",
+            "error": "PROJECT_NOT_FOUND",
+            "requestId": "req_error.render.pdf.404.project-not-found_1"
+          },
+          "status": 404
+        }
+      ],
+      "title": "render.pdf gets 404 PROJECT_NOT_FOUND"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "PROJECT_NOT_FOUND",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "PROJECT_NOT_FOUND from case error.render.pdf-stream.404.project-not-found",
+            "requestId": "req_error.render.pdf-stream.404.project-not-found_1",
+            "retryable": false,
+            "status": 404
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.404.project-not-found",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.404.project-not-found_1"
+          },
+          "json": {
+            "detail": "PROJECT_NOT_FOUND from case error.render.pdf-stream.404.project-not-found",
+            "error": "PROJECT_NOT_FOUND",
+            "requestId": "req_error.render.pdf-stream.404.project-not-found_1"
+          },
+          "status": 404
+        }
+      ],
+      "title": "render.pdfStream gets 404 PROJECT_NOT_FOUND"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
         "method": "render.document"
       },
       "expect": {
@@ -10809,6 +12681,150 @@
             "template": "invoice"
           }
         ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "PROJECT_NOT_IN_ENVIRONMENT",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "PROJECT_NOT_IN_ENVIRONMENT from case error.render.pdf.404.project-not-in-environment",
+            "requestId": "req_error.render.pdf.404.project-not-in-environment_1",
+            "retryable": false,
+            "status": 404
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.404.project-not-in-environment",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.404.project-not-in-environment_1"
+          },
+          "json": {
+            "detail": "PROJECT_NOT_IN_ENVIRONMENT from case error.render.pdf.404.project-not-in-environment",
+            "error": "PROJECT_NOT_IN_ENVIRONMENT",
+            "requestId": "req_error.render.pdf.404.project-not-in-environment_1"
+          },
+          "status": 404
+        }
+      ],
+      "title": "render.pdf gets 404 PROJECT_NOT_IN_ENVIRONMENT"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "PROJECT_NOT_IN_ENVIRONMENT",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "PROJECT_NOT_IN_ENVIRONMENT from case error.render.pdf-stream.404.project-not-in-environment",
+            "requestId": "req_error.render.pdf-stream.404.project-not-in-environment_1",
+            "retryable": false,
+            "status": 404
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.404.project-not-in-environment",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.404.project-not-in-environment_1"
+          },
+          "json": {
+            "detail": "PROJECT_NOT_IN_ENVIRONMENT from case error.render.pdf-stream.404.project-not-in-environment",
+            "error": "PROJECT_NOT_IN_ENVIRONMENT",
+            "requestId": "req_error.render.pdf-stream.404.project-not-in-environment_1"
+          },
+          "status": 404
+        }
+      ],
+      "title": "render.pdfStream gets 404 PROJECT_NOT_IN_ENVIRONMENT"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
         "method": "render.document"
       },
       "expect": {
@@ -10869,6 +12885,150 @@
         }
       ],
       "title": "render.document gets 404 TEMPLATE_NOT_FOUND"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "TEMPLATE_NOT_FOUND",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "TEMPLATE_NOT_FOUND from case error.render.pdf.404.template-not-found",
+            "requestId": "req_error.render.pdf.404.template-not-found_1",
+            "retryable": false,
+            "status": 404
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.404.template-not-found",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.404.template-not-found_1"
+          },
+          "json": {
+            "detail": "TEMPLATE_NOT_FOUND from case error.render.pdf.404.template-not-found",
+            "error": "TEMPLATE_NOT_FOUND",
+            "requestId": "req_error.render.pdf.404.template-not-found_1"
+          },
+          "status": 404
+        }
+      ],
+      "title": "render.pdf gets 404 TEMPLATE_NOT_FOUND"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "TEMPLATE_NOT_FOUND",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "TEMPLATE_NOT_FOUND from case error.render.pdf-stream.404.template-not-found",
+            "requestId": "req_error.render.pdf-stream.404.template-not-found_1",
+            "retryable": false,
+            "status": 404
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.404.template-not-found",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.404.template-not-found_1"
+          },
+          "json": {
+            "detail": "TEMPLATE_NOT_FOUND from case error.render.pdf-stream.404.template-not-found",
+            "error": "TEMPLATE_NOT_FOUND",
+            "requestId": "req_error.render.pdf-stream.404.template-not-found_1"
+          },
+          "status": 404
+        }
+      ],
+      "title": "render.pdfStream gets 404 TEMPLATE_NOT_FOUND"
     },
     {
       "call": {
@@ -11025,6 +13185,150 @@
             "template": "invoice"
           }
         ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "DOCUMENT_TOO_LARGE",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "DOCUMENT_TOO_LARGE from case error.render.pdf.413.document-too-large",
+            "requestId": "req_error.render.pdf.413.document-too-large_1",
+            "retryable": false,
+            "status": 413
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.413.document-too-large",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.413.document-too-large_1"
+          },
+          "json": {
+            "detail": "DOCUMENT_TOO_LARGE from case error.render.pdf.413.document-too-large",
+            "error": "DOCUMENT_TOO_LARGE",
+            "requestId": "req_error.render.pdf.413.document-too-large_1"
+          },
+          "status": 413
+        }
+      ],
+      "title": "render.pdf gets 413 DOCUMENT_TOO_LARGE"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "DOCUMENT_TOO_LARGE",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "DOCUMENT_TOO_LARGE from case error.render.pdf-stream.413.document-too-large",
+            "requestId": "req_error.render.pdf-stream.413.document-too-large_1",
+            "retryable": false,
+            "status": 413
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.413.document-too-large",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.413.document-too-large_1"
+          },
+          "json": {
+            "detail": "DOCUMENT_TOO_LARGE from case error.render.pdf-stream.413.document-too-large",
+            "error": "DOCUMENT_TOO_LARGE",
+            "requestId": "req_error.render.pdf-stream.413.document-too-large_1"
+          },
+          "status": 413
+        }
+      ],
+      "title": "render.pdfStream gets 413 DOCUMENT_TOO_LARGE"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
         "method": "render.document"
       },
       "expect": {
@@ -11085,6 +13389,150 @@
         }
       ],
       "title": "render.document gets 413 RENDER_BODY_TOO_LARGE"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "RENDER_BODY_TOO_LARGE",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "RENDER_BODY_TOO_LARGE from case error.render.pdf.413.render-body-too-large",
+            "requestId": "req_error.render.pdf.413.render-body-too-large_1",
+            "retryable": false,
+            "status": 413
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.413.render-body-too-large",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.413.render-body-too-large_1"
+          },
+          "json": {
+            "detail": "RENDER_BODY_TOO_LARGE from case error.render.pdf.413.render-body-too-large",
+            "error": "RENDER_BODY_TOO_LARGE",
+            "requestId": "req_error.render.pdf.413.render-body-too-large_1"
+          },
+          "status": 413
+        }
+      ],
+      "title": "render.pdf gets 413 RENDER_BODY_TOO_LARGE"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "RENDER_BODY_TOO_LARGE",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "RENDER_BODY_TOO_LARGE from case error.render.pdf-stream.413.render-body-too-large",
+            "requestId": "req_error.render.pdf-stream.413.render-body-too-large_1",
+            "retryable": false,
+            "status": 413
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.413.render-body-too-large",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.413.render-body-too-large_1"
+          },
+          "json": {
+            "detail": "RENDER_BODY_TOO_LARGE from case error.render.pdf-stream.413.render-body-too-large",
+            "error": "RENDER_BODY_TOO_LARGE",
+            "requestId": "req_error.render.pdf-stream.413.render-body-too-large_1"
+          },
+          "status": 413
+        }
+      ],
+      "title": "render.pdfStream gets 413 RENDER_BODY_TOO_LARGE"
     },
     {
       "call": {
@@ -11170,6 +13618,152 @@
             "template": "invoice"
           }
         ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "OVERAGE_CAP_EXCEEDED",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": true,
+            "isValidationError": false,
+            "message": "OVERAGE_CAP_EXCEEDED from case error.render.pdf.429.overage-cap-exceeded",
+            "requestId": "req_error.render.pdf.429.overage-cap-exceeded_1",
+            "retryable": false,
+            "status": 429
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.429.overage-cap-exceeded",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "Retry-After": "3600",
+            "x-request-id": "req_error.render.pdf.429.overage-cap-exceeded_1"
+          },
+          "json": {
+            "detail": "OVERAGE_CAP_EXCEEDED from case error.render.pdf.429.overage-cap-exceeded",
+            "error": "OVERAGE_CAP_EXCEEDED",
+            "requestId": "req_error.render.pdf.429.overage-cap-exceeded_1"
+          },
+          "status": 429
+        }
+      ],
+      "title": "render.pdf gets 429 OVERAGE_CAP_EXCEEDED"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "OVERAGE_CAP_EXCEEDED",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": true,
+            "isValidationError": false,
+            "message": "OVERAGE_CAP_EXCEEDED from case error.render.pdf-stream.429.overage-cap-exceeded",
+            "requestId": "req_error.render.pdf-stream.429.overage-cap-exceeded_1",
+            "retryable": false,
+            "status": 429
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.429.overage-cap-exceeded",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "Retry-After": "3600",
+            "x-request-id": "req_error.render.pdf-stream.429.overage-cap-exceeded_1"
+          },
+          "json": {
+            "detail": "OVERAGE_CAP_EXCEEDED from case error.render.pdf-stream.429.overage-cap-exceeded",
+            "error": "OVERAGE_CAP_EXCEEDED",
+            "requestId": "req_error.render.pdf-stream.429.overage-cap-exceeded_1"
+          },
+          "status": 429
+        }
+      ],
+      "title": "render.pdfStream gets 429 OVERAGE_CAP_EXCEEDED"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
         "method": "render.document"
       },
       "expect": {
@@ -11231,6 +13825,152 @@
         }
       ],
       "title": "render.document gets 429 QUOTA_EXCEEDED"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "QUOTA_EXCEEDED",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": true,
+            "isValidationError": false,
+            "message": "QUOTA_EXCEEDED from case error.render.pdf.429.quota-exceeded",
+            "requestId": "req_error.render.pdf.429.quota-exceeded_1",
+            "retryable": false,
+            "status": 429
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.429.quota-exceeded",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "Retry-After": "3600",
+            "x-request-id": "req_error.render.pdf.429.quota-exceeded_1"
+          },
+          "json": {
+            "detail": "QUOTA_EXCEEDED from case error.render.pdf.429.quota-exceeded",
+            "error": "QUOTA_EXCEEDED",
+            "requestId": "req_error.render.pdf.429.quota-exceeded_1"
+          },
+          "status": 429
+        }
+      ],
+      "title": "render.pdf gets 429 QUOTA_EXCEEDED"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "QUOTA_EXCEEDED",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": true,
+            "isValidationError": false,
+            "message": "QUOTA_EXCEEDED from case error.render.pdf-stream.429.quota-exceeded",
+            "requestId": "req_error.render.pdf-stream.429.quota-exceeded_1",
+            "retryable": false,
+            "status": 429
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.429.quota-exceeded",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "Retry-After": "3600",
+            "x-request-id": "req_error.render.pdf-stream.429.quota-exceeded_1"
+          },
+          "json": {
+            "detail": "QUOTA_EXCEEDED from case error.render.pdf-stream.429.quota-exceeded",
+            "error": "QUOTA_EXCEEDED",
+            "requestId": "req_error.render.pdf-stream.429.quota-exceeded_1"
+          },
+          "status": 429
+        }
+      ],
+      "title": "render.pdfStream gets 429 QUOTA_EXCEEDED"
     },
     {
       "call": {
@@ -11374,6 +14114,292 @@
         }
       ],
       "title": "render.document gets 429 RATE_LIMIT_EXCEEDED"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          },
+          {
+            "attempt": 2,
+            "delayMs": 1000,
+            "type": "retry"
+          },
+          {
+            "attempt": 2,
+            "type": "request"
+          },
+          {
+            "attempt": 3,
+            "delayMs": 1000,
+            "type": "retry"
+          },
+          {
+            "attempt": 3,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 1000,
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 1000,
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "RATE_LIMIT_EXCEEDED",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": true,
+            "isValidationError": false,
+            "message": "RATE_LIMIT_EXCEEDED from case error.render.pdf.429.rate-limit-exceeded",
+            "requestId": "req_error.render.pdf.429.rate-limit-exceeded_3",
+            "retryable": true,
+            "status": 429
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.429.rate-limit-exceeded",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_error.render.pdf.429.rate-limit-exceeded_1"
+          },
+          "json": {
+            "detail": "RATE_LIMIT_EXCEEDED from case error.render.pdf.429.rate-limit-exceeded",
+            "error": "RATE_LIMIT_EXCEEDED",
+            "requestId": "req_error.render.pdf.429.rate-limit-exceeded_1"
+          },
+          "status": 429
+        },
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_error.render.pdf.429.rate-limit-exceeded_2"
+          },
+          "json": {
+            "detail": "RATE_LIMIT_EXCEEDED from case error.render.pdf.429.rate-limit-exceeded",
+            "error": "RATE_LIMIT_EXCEEDED",
+            "requestId": "req_error.render.pdf.429.rate-limit-exceeded_2"
+          },
+          "status": 429
+        },
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_error.render.pdf.429.rate-limit-exceeded_3"
+          },
+          "json": {
+            "detail": "RATE_LIMIT_EXCEEDED from case error.render.pdf.429.rate-limit-exceeded",
+            "error": "RATE_LIMIT_EXCEEDED",
+            "requestId": "req_error.render.pdf.429.rate-limit-exceeded_3"
+          },
+          "status": 429
+        }
+      ],
+      "title": "render.pdf gets 429 RATE_LIMIT_EXCEEDED"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          },
+          {
+            "attempt": 2,
+            "delayMs": 1000,
+            "type": "retry"
+          },
+          {
+            "attempt": 2,
+            "type": "request"
+          },
+          {
+            "attempt": 3,
+            "delayMs": 1000,
+            "type": "retry"
+          },
+          {
+            "attempt": 3,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 1000,
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 1000,
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "RATE_LIMIT_EXCEEDED",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": true,
+            "isValidationError": false,
+            "message": "RATE_LIMIT_EXCEEDED from case error.render.pdf-stream.429.rate-limit-exceeded",
+            "requestId": "req_error.render.pdf-stream.429.rate-limit-exceeded_3",
+            "retryable": true,
+            "status": 429
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.429.rate-limit-exceeded",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_error.render.pdf-stream.429.rate-limit-exceeded_1"
+          },
+          "json": {
+            "detail": "RATE_LIMIT_EXCEEDED from case error.render.pdf-stream.429.rate-limit-exceeded",
+            "error": "RATE_LIMIT_EXCEEDED",
+            "requestId": "req_error.render.pdf-stream.429.rate-limit-exceeded_1"
+          },
+          "status": 429
+        },
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_error.render.pdf-stream.429.rate-limit-exceeded_2"
+          },
+          "json": {
+            "detail": "RATE_LIMIT_EXCEEDED from case error.render.pdf-stream.429.rate-limit-exceeded",
+            "error": "RATE_LIMIT_EXCEEDED",
+            "requestId": "req_error.render.pdf-stream.429.rate-limit-exceeded_2"
+          },
+          "status": 429
+        },
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_error.render.pdf-stream.429.rate-limit-exceeded_3"
+          },
+          "json": {
+            "detail": "RATE_LIMIT_EXCEEDED from case error.render.pdf-stream.429.rate-limit-exceeded",
+            "error": "RATE_LIMIT_EXCEEDED",
+            "requestId": "req_error.render.pdf-stream.429.rate-limit-exceeded_3"
+          },
+          "status": 429
+        }
+      ],
+      "title": "render.pdfStream gets 429 RATE_LIMIT_EXCEEDED"
     },
     {
       "call": {
@@ -11678,6 +14704,298 @@
             "template": "invoice"
           }
         ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          },
+          {
+            "attempt": 2,
+            "delayMs": {
+              "max": 31,
+              "min": 10
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 2,
+            "type": "request"
+          },
+          {
+            "attempt": 3,
+            "delayMs": {
+              "max": 61,
+              "min": 20
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 3,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 10,
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 20,
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "STORAGE_ERROR",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "STORAGE_ERROR from case error.render.pdf.500.storage-error",
+            "requestId": "req_error.render.pdf.500.storage-error_3",
+            "retryable": true,
+            "status": 500
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.500.storage-error",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.500.storage-error_1"
+          },
+          "json": {
+            "detail": "STORAGE_ERROR from case error.render.pdf.500.storage-error",
+            "error": "STORAGE_ERROR",
+            "requestId": "req_error.render.pdf.500.storage-error_1"
+          },
+          "status": 500
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.500.storage-error_2"
+          },
+          "json": {
+            "detail": "STORAGE_ERROR from case error.render.pdf.500.storage-error",
+            "error": "STORAGE_ERROR",
+            "requestId": "req_error.render.pdf.500.storage-error_2"
+          },
+          "status": 500
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.500.storage-error_3"
+          },
+          "json": {
+            "detail": "STORAGE_ERROR from case error.render.pdf.500.storage-error",
+            "error": "STORAGE_ERROR",
+            "requestId": "req_error.render.pdf.500.storage-error_3"
+          },
+          "status": 500
+        }
+      ],
+      "title": "render.pdf gets 500 STORAGE_ERROR"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          },
+          {
+            "attempt": 2,
+            "delayMs": {
+              "max": 31,
+              "min": 10
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 2,
+            "type": "request"
+          },
+          {
+            "attempt": 3,
+            "delayMs": {
+              "max": 61,
+              "min": 20
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 3,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 10,
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 20,
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "STORAGE_ERROR",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "STORAGE_ERROR from case error.render.pdf-stream.500.storage-error",
+            "requestId": "req_error.render.pdf-stream.500.storage-error_3",
+            "retryable": true,
+            "status": 500
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.500.storage-error",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.500.storage-error_1"
+          },
+          "json": {
+            "detail": "STORAGE_ERROR from case error.render.pdf-stream.500.storage-error",
+            "error": "STORAGE_ERROR",
+            "requestId": "req_error.render.pdf-stream.500.storage-error_1"
+          },
+          "status": 500
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.500.storage-error_2"
+          },
+          "json": {
+            "detail": "STORAGE_ERROR from case error.render.pdf-stream.500.storage-error",
+            "error": "STORAGE_ERROR",
+            "requestId": "req_error.render.pdf-stream.500.storage-error_2"
+          },
+          "status": 500
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.500.storage-error_3"
+          },
+          "json": {
+            "detail": "STORAGE_ERROR from case error.render.pdf-stream.500.storage-error",
+            "error": "STORAGE_ERROR",
+            "requestId": "req_error.render.pdf-stream.500.storage-error_3"
+          },
+          "status": 500
+        }
+      ],
+      "title": "render.pdfStream gets 500 STORAGE_ERROR"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
         "method": "render.document"
       },
       "expect": {
@@ -11824,6 +15142,298 @@
             "template": "invoice"
           }
         ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          },
+          {
+            "attempt": 2,
+            "delayMs": {
+              "max": 31,
+              "min": 10
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 2,
+            "type": "request"
+          },
+          {
+            "attempt": 3,
+            "delayMs": {
+              "max": 61,
+              "min": 20
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 3,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 10,
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 20,
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "TEMPLATE_HTML_MISSING",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "TEMPLATE_HTML_MISSING from case error.render.pdf.500.template-html-missing",
+            "requestId": "req_error.render.pdf.500.template-html-missing_3",
+            "retryable": true,
+            "status": 500
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.500.template-html-missing",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.500.template-html-missing_1"
+          },
+          "json": {
+            "detail": "TEMPLATE_HTML_MISSING from case error.render.pdf.500.template-html-missing",
+            "error": "TEMPLATE_HTML_MISSING",
+            "requestId": "req_error.render.pdf.500.template-html-missing_1"
+          },
+          "status": 500
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.500.template-html-missing_2"
+          },
+          "json": {
+            "detail": "TEMPLATE_HTML_MISSING from case error.render.pdf.500.template-html-missing",
+            "error": "TEMPLATE_HTML_MISSING",
+            "requestId": "req_error.render.pdf.500.template-html-missing_2"
+          },
+          "status": 500
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.500.template-html-missing_3"
+          },
+          "json": {
+            "detail": "TEMPLATE_HTML_MISSING from case error.render.pdf.500.template-html-missing",
+            "error": "TEMPLATE_HTML_MISSING",
+            "requestId": "req_error.render.pdf.500.template-html-missing_3"
+          },
+          "status": 500
+        }
+      ],
+      "title": "render.pdf gets 500 TEMPLATE_HTML_MISSING"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          },
+          {
+            "attempt": 2,
+            "delayMs": {
+              "max": 31,
+              "min": 10
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 2,
+            "type": "request"
+          },
+          {
+            "attempt": 3,
+            "delayMs": {
+              "max": 61,
+              "min": 20
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 3,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 10,
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 20,
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "TEMPLATE_HTML_MISSING",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "TEMPLATE_HTML_MISSING from case error.render.pdf-stream.500.template-html-missing",
+            "requestId": "req_error.render.pdf-stream.500.template-html-missing_3",
+            "retryable": true,
+            "status": 500
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.500.template-html-missing",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.500.template-html-missing_1"
+          },
+          "json": {
+            "detail": "TEMPLATE_HTML_MISSING from case error.render.pdf-stream.500.template-html-missing",
+            "error": "TEMPLATE_HTML_MISSING",
+            "requestId": "req_error.render.pdf-stream.500.template-html-missing_1"
+          },
+          "status": 500
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.500.template-html-missing_2"
+          },
+          "json": {
+            "detail": "TEMPLATE_HTML_MISSING from case error.render.pdf-stream.500.template-html-missing",
+            "error": "TEMPLATE_HTML_MISSING",
+            "requestId": "req_error.render.pdf-stream.500.template-html-missing_2"
+          },
+          "status": 500
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.500.template-html-missing_3"
+          },
+          "json": {
+            "detail": "TEMPLATE_HTML_MISSING from case error.render.pdf-stream.500.template-html-missing",
+            "error": "TEMPLATE_HTML_MISSING",
+            "requestId": "req_error.render.pdf-stream.500.template-html-missing_3"
+          },
+          "status": 500
+        }
+      ],
+      "title": "render.pdfStream gets 500 TEMPLATE_HTML_MISSING"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
         "method": "render.document"
       },
       "expect": {
@@ -11884,6 +15494,150 @@
         }
       ],
       "title": "render.document gets 502 STORAGE_ACCESS_DENIED"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "STORAGE_ACCESS_DENIED",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "STORAGE_ACCESS_DENIED from case error.render.pdf.502.storage-access-denied",
+            "requestId": "req_error.render.pdf.502.storage-access-denied_1",
+            "retryable": false,
+            "status": 502
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.502.storage-access-denied",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.502.storage-access-denied_1"
+          },
+          "json": {
+            "detail": "STORAGE_ACCESS_DENIED from case error.render.pdf.502.storage-access-denied",
+            "error": "STORAGE_ACCESS_DENIED",
+            "requestId": "req_error.render.pdf.502.storage-access-denied_1"
+          },
+          "status": 502
+        }
+      ],
+      "title": "render.pdf gets 502 STORAGE_ACCESS_DENIED"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "STORAGE_ACCESS_DENIED",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "STORAGE_ACCESS_DENIED from case error.render.pdf-stream.502.storage-access-denied",
+            "requestId": "req_error.render.pdf-stream.502.storage-access-denied_1",
+            "retryable": false,
+            "status": 502
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.502.storage-access-denied",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.502.storage-access-denied_1"
+          },
+          "json": {
+            "detail": "STORAGE_ACCESS_DENIED from case error.render.pdf-stream.502.storage-access-denied",
+            "error": "STORAGE_ACCESS_DENIED",
+            "requestId": "req_error.render.pdf-stream.502.storage-access-denied_1"
+          },
+          "status": 502
+        }
+      ],
+      "title": "render.pdfStream gets 502 STORAGE_ACCESS_DENIED"
     },
     {
       "call": {
@@ -12042,6 +15796,298 @@
             "template": "invoice"
           }
         ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          },
+          {
+            "attempt": 2,
+            "delayMs": {
+              "max": 31,
+              "min": 10
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 2,
+            "type": "request"
+          },
+          {
+            "attempt": 3,
+            "delayMs": {
+              "max": 61,
+              "min": 20
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 3,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 10,
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 20,
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "ORGANIZATION_MIGRATING",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "ORGANIZATION_MIGRATING from case error.render.pdf.503.organization-migrating",
+            "requestId": "req_error.render.pdf.503.organization-migrating_3",
+            "retryable": true,
+            "status": 503
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.503.organization-migrating",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.503.organization-migrating_1"
+          },
+          "json": {
+            "detail": "ORGANIZATION_MIGRATING from case error.render.pdf.503.organization-migrating",
+            "error": "ORGANIZATION_MIGRATING",
+            "requestId": "req_error.render.pdf.503.organization-migrating_1"
+          },
+          "status": 503
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.503.organization-migrating_2"
+          },
+          "json": {
+            "detail": "ORGANIZATION_MIGRATING from case error.render.pdf.503.organization-migrating",
+            "error": "ORGANIZATION_MIGRATING",
+            "requestId": "req_error.render.pdf.503.organization-migrating_2"
+          },
+          "status": 503
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.503.organization-migrating_3"
+          },
+          "json": {
+            "detail": "ORGANIZATION_MIGRATING from case error.render.pdf.503.organization-migrating",
+            "error": "ORGANIZATION_MIGRATING",
+            "requestId": "req_error.render.pdf.503.organization-migrating_3"
+          },
+          "status": 503
+        }
+      ],
+      "title": "render.pdf gets 503 ORGANIZATION_MIGRATING"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          },
+          {
+            "attempt": 2,
+            "delayMs": {
+              "max": 31,
+              "min": 10
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 2,
+            "type": "request"
+          },
+          {
+            "attempt": 3,
+            "delayMs": {
+              "max": 61,
+              "min": 20
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 3,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 10,
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 20,
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "ORGANIZATION_MIGRATING",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "ORGANIZATION_MIGRATING from case error.render.pdf-stream.503.organization-migrating",
+            "requestId": "req_error.render.pdf-stream.503.organization-migrating_3",
+            "retryable": true,
+            "status": 503
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.503.organization-migrating",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.503.organization-migrating_1"
+          },
+          "json": {
+            "detail": "ORGANIZATION_MIGRATING from case error.render.pdf-stream.503.organization-migrating",
+            "error": "ORGANIZATION_MIGRATING",
+            "requestId": "req_error.render.pdf-stream.503.organization-migrating_1"
+          },
+          "status": 503
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.503.organization-migrating_2"
+          },
+          "json": {
+            "detail": "ORGANIZATION_MIGRATING from case error.render.pdf-stream.503.organization-migrating",
+            "error": "ORGANIZATION_MIGRATING",
+            "requestId": "req_error.render.pdf-stream.503.organization-migrating_2"
+          },
+          "status": 503
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.503.organization-migrating_3"
+          },
+          "json": {
+            "detail": "ORGANIZATION_MIGRATING from case error.render.pdf-stream.503.organization-migrating",
+            "error": "ORGANIZATION_MIGRATING",
+            "requestId": "req_error.render.pdf-stream.503.organization-migrating_3"
+          },
+          "status": 503
+        }
+      ],
+      "title": "render.pdfStream gets 503 ORGANIZATION_MIGRATING"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
         "method": "render.document"
       },
       "expect": {
@@ -12173,6 +16219,292 @@
         }
       ],
       "title": "render.document gets 503 PUBLISH_IN_PROGRESS"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          },
+          {
+            "attempt": 2,
+            "delayMs": 1000,
+            "type": "retry"
+          },
+          {
+            "attempt": 2,
+            "type": "request"
+          },
+          {
+            "attempt": 3,
+            "delayMs": 1000,
+            "type": "retry"
+          },
+          {
+            "attempt": 3,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 1000,
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 1000,
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "PUBLISH_IN_PROGRESS",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "PUBLISH_IN_PROGRESS from case error.render.pdf.503.publish-in-progress",
+            "requestId": "req_error.render.pdf.503.publish-in-progress_3",
+            "retryable": true,
+            "status": 503
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.503.publish-in-progress",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_error.render.pdf.503.publish-in-progress_1"
+          },
+          "json": {
+            "detail": "PUBLISH_IN_PROGRESS from case error.render.pdf.503.publish-in-progress",
+            "error": "PUBLISH_IN_PROGRESS",
+            "requestId": "req_error.render.pdf.503.publish-in-progress_1"
+          },
+          "status": 503
+        },
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_error.render.pdf.503.publish-in-progress_2"
+          },
+          "json": {
+            "detail": "PUBLISH_IN_PROGRESS from case error.render.pdf.503.publish-in-progress",
+            "error": "PUBLISH_IN_PROGRESS",
+            "requestId": "req_error.render.pdf.503.publish-in-progress_2"
+          },
+          "status": 503
+        },
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_error.render.pdf.503.publish-in-progress_3"
+          },
+          "json": {
+            "detail": "PUBLISH_IN_PROGRESS from case error.render.pdf.503.publish-in-progress",
+            "error": "PUBLISH_IN_PROGRESS",
+            "requestId": "req_error.render.pdf.503.publish-in-progress_3"
+          },
+          "status": 503
+        }
+      ],
+      "title": "render.pdf gets 503 PUBLISH_IN_PROGRESS"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          },
+          {
+            "attempt": 2,
+            "delayMs": 1000,
+            "type": "retry"
+          },
+          {
+            "attempt": 2,
+            "type": "request"
+          },
+          {
+            "attempt": 3,
+            "delayMs": 1000,
+            "type": "retry"
+          },
+          {
+            "attempt": 3,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 1000,
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 1000,
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "PUBLISH_IN_PROGRESS",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "PUBLISH_IN_PROGRESS from case error.render.pdf-stream.503.publish-in-progress",
+            "requestId": "req_error.render.pdf-stream.503.publish-in-progress_3",
+            "retryable": true,
+            "status": 503
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.503.publish-in-progress",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_error.render.pdf-stream.503.publish-in-progress_1"
+          },
+          "json": {
+            "detail": "PUBLISH_IN_PROGRESS from case error.render.pdf-stream.503.publish-in-progress",
+            "error": "PUBLISH_IN_PROGRESS",
+            "requestId": "req_error.render.pdf-stream.503.publish-in-progress_1"
+          },
+          "status": 503
+        },
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_error.render.pdf-stream.503.publish-in-progress_2"
+          },
+          "json": {
+            "detail": "PUBLISH_IN_PROGRESS from case error.render.pdf-stream.503.publish-in-progress",
+            "error": "PUBLISH_IN_PROGRESS",
+            "requestId": "req_error.render.pdf-stream.503.publish-in-progress_2"
+          },
+          "status": 503
+        },
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_error.render.pdf-stream.503.publish-in-progress_3"
+          },
+          "json": {
+            "detail": "PUBLISH_IN_PROGRESS from case error.render.pdf-stream.503.publish-in-progress",
+            "error": "PUBLISH_IN_PROGRESS",
+            "requestId": "req_error.render.pdf-stream.503.publish-in-progress_3"
+          },
+          "status": 503
+        }
+      ],
+      "title": "render.pdfStream gets 503 PUBLISH_IN_PROGRESS"
     },
     {
       "call": {
@@ -12319,6 +16651,298 @@
         }
       ],
       "title": "render.document gets 504 RENDER_TIMEOUT"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          },
+          {
+            "attempt": 2,
+            "delayMs": {
+              "max": 31,
+              "min": 10
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 2,
+            "type": "request"
+          },
+          {
+            "attempt": 3,
+            "delayMs": {
+              "max": 61,
+              "min": 20
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 3,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 10,
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 20,
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "RENDER_TIMEOUT",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "RENDER_TIMEOUT from case error.render.pdf.504.render-timeout",
+            "requestId": "req_error.render.pdf.504.render-timeout_3",
+            "retryable": true,
+            "status": 504
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.504.render-timeout",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.504.render-timeout_1"
+          },
+          "json": {
+            "detail": "RENDER_TIMEOUT from case error.render.pdf.504.render-timeout",
+            "error": "RENDER_TIMEOUT",
+            "requestId": "req_error.render.pdf.504.render-timeout_1"
+          },
+          "status": 504
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.504.render-timeout_2"
+          },
+          "json": {
+            "detail": "RENDER_TIMEOUT from case error.render.pdf.504.render-timeout",
+            "error": "RENDER_TIMEOUT",
+            "requestId": "req_error.render.pdf.504.render-timeout_2"
+          },
+          "status": 504
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.504.render-timeout_3"
+          },
+          "json": {
+            "detail": "RENDER_TIMEOUT from case error.render.pdf.504.render-timeout",
+            "error": "RENDER_TIMEOUT",
+            "requestId": "req_error.render.pdf.504.render-timeout_3"
+          },
+          "status": 504
+        }
+      ],
+      "title": "render.pdf gets 504 RENDER_TIMEOUT"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          },
+          {
+            "attempt": 2,
+            "delayMs": {
+              "max": 31,
+              "min": 10
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 2,
+            "type": "request"
+          },
+          {
+            "attempt": 3,
+            "delayMs": {
+              "max": 61,
+              "min": 20
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 3,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 10,
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "minGapMsBefore": 20,
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "RENDER_TIMEOUT",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "RENDER_TIMEOUT from case error.render.pdf-stream.504.render-timeout",
+            "requestId": "req_error.render.pdf-stream.504.render-timeout_3",
+            "retryable": true,
+            "status": 504
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.504.render-timeout",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.504.render-timeout_1"
+          },
+          "json": {
+            "detail": "RENDER_TIMEOUT from case error.render.pdf-stream.504.render-timeout",
+            "error": "RENDER_TIMEOUT",
+            "requestId": "req_error.render.pdf-stream.504.render-timeout_1"
+          },
+          "status": 504
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.504.render-timeout_2"
+          },
+          "json": {
+            "detail": "RENDER_TIMEOUT from case error.render.pdf-stream.504.render-timeout",
+            "error": "RENDER_TIMEOUT",
+            "requestId": "req_error.render.pdf-stream.504.render-timeout_2"
+          },
+          "status": 504
+        },
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.504.render-timeout_3"
+          },
+          "json": {
+            "detail": "RENDER_TIMEOUT from case error.render.pdf-stream.504.render-timeout",
+            "error": "RENDER_TIMEOUT",
+            "requestId": "req_error.render.pdf-stream.504.render-timeout_3"
+          },
+          "status": 504
+        }
+      ],
+      "title": "render.pdfStream gets 504 RENDER_TIMEOUT"
     },
     {
       "call": {
@@ -18804,19 +23428,27 @@
     "DOCUMENT_TOO_LARGE": [
       "error.documents.thumbnails.413.document-too-large",
       "error.render.preview.413.document-too-large",
-      "error.render.document.413.document-too-large"
+      "error.render.document.413.document-too-large",
+      "error.render.pdf.413.document-too-large",
+      "error.render.pdf-stream.413.document-too-large"
     ],
     "EMPTY_DOCUMENT": [
       "error.render.preview.400.empty-document",
-      "error.render.document.400.empty-document"
+      "error.render.document.400.empty-document",
+      "error.render.pdf.400.empty-document",
+      "error.render.pdf-stream.400.empty-document"
     ],
     "ENVIRONMENT_MISMATCH": [
       "error.render.preview.400.environment-mismatch",
-      "error.render.document.400.environment-mismatch"
+      "error.render.document.400.environment-mismatch",
+      "error.render.pdf.400.environment-mismatch",
+      "error.render.pdf-stream.400.environment-mismatch"
     ],
     "ENVIRONMENT_NOT_FOUND": [
       "error.render.preview.404.environment-not-found",
-      "error.render.document.404.environment-not-found"
+      "error.render.document.404.environment-not-found",
+      "error.render.pdf.404.environment-not-found",
+      "error.render.pdf-stream.404.environment-not-found"
     ],
     "ENVIRONMENT_PROTECTED": [
       "error.documents.delete.403.environment-protected"
@@ -18865,11 +23497,15 @@
     ],
     "MISSING_DATA": [
       "error.render.preview.400.missing-data",
-      "error.render.document.400.missing-data"
+      "error.render.document.400.missing-data",
+      "error.render.pdf.400.missing-data",
+      "error.render.pdf-stream.400.missing-data"
     ],
     "MISSING_TEMPLATE_SLUG": [
       "error.render.preview.400.missing-template-slug",
-      "error.render.document.400.missing-template-slug"
+      "error.render.document.400.missing-template-slug",
+      "error.render.pdf.400.missing-template-slug",
+      "error.render.pdf-stream.400.missing-template-slug"
     ],
     "NOT_FOUND": [
       "documents.get.not-found-route"
@@ -18879,7 +23515,9 @@
       "error.documents.thumbnails.403.organization-cancelled",
       "error.documents.verify.403.organization-cancelled",
       "error.render.preview.403.organization-cancelled",
-      "error.render.document.403.organization-cancelled"
+      "error.render.document.403.organization-cancelled",
+      "error.render.pdf.403.organization-cancelled",
+      "error.render.pdf-stream.403.organization-cancelled"
     ],
     "ORGANIZATION_DELETION_SCHEDULED": [
       "error.documents.delete.401.organization-deletion-scheduled",
@@ -18898,6 +23536,8 @@
       "error.documents.verify.503.organization-migrating",
       "error.render.preview.503.organization-migrating",
       "error.render.document.503.organization-migrating",
+      "error.render.pdf.503.organization-migrating",
+      "error.render.pdf-stream.503.organization-migrating",
       "retry.exhausted.last-error"
     ],
     "ORGANIZATION_PAYMENT_GRACE": [
@@ -18905,7 +23545,9 @@
       "error.documents.thumbnails.403.organization-payment-grace",
       "error.documents.verify.403.organization-payment-grace",
       "error.render.preview.403.organization-payment-grace",
-      "error.render.document.403.organization-payment-grace"
+      "error.render.document.403.organization-payment-grace",
+      "error.render.pdf.403.organization-payment-grace",
+      "error.render.pdf-stream.403.organization-payment-grace"
     ],
     "ORGANIZATION_PURGED": [
       "error.documents.delete.410.organization-purged",
@@ -18921,23 +23563,33 @@
     "OVERAGE_CAP_EXCEEDED": [
       "error.documents.thumbnails.429.overage-cap-exceeded",
       "error.render.document.429.overage-cap-exceeded",
+      "error.render.pdf.429.overage-cap-exceeded",
+      "error.render.pdf-stream.429.overage-cap-exceeded",
       "retry.overage.not-retried"
     ],
     "PROJECT_NOT_FOUND": [
       "error.render.preview.404.project-not-found",
-      "error.render.document.404.project-not-found"
+      "error.render.document.404.project-not-found",
+      "error.render.pdf.404.project-not-found",
+      "error.render.pdf-stream.404.project-not-found"
     ],
     "PROJECT_NOT_IN_ENVIRONMENT": [
       "error.render.preview.404.project-not-in-environment",
-      "error.render.document.404.project-not-in-environment"
+      "error.render.document.404.project-not-in-environment",
+      "error.render.pdf.404.project-not-in-environment",
+      "error.render.pdf-stream.404.project-not-in-environment"
     ],
     "PROJECT_OUT_OF_SCOPE": [
       "error.render.preview.403.project-out-of-scope",
-      "error.render.document.403.project-out-of-scope"
+      "error.render.document.403.project-out-of-scope",
+      "error.render.pdf.403.project-out-of-scope",
+      "error.render.pdf-stream.403.project-out-of-scope"
     ],
     "PROJECT_REQUIRED_FOR_DOCUMENT": [
       "error.render.preview.400.project-required-for-document",
       "error.render.document.400.project-required-for-document",
+      "error.render.pdf.400.project-required-for-document",
+      "error.render.pdf-stream.400.project-required-for-document",
       "options.missing-project"
     ],
     "PROJECT_ROLE_REQUIRED": [
@@ -18951,25 +23603,35 @@
     ],
     "PUBLISH_IN_PROGRESS": [
       "error.render.preview.503.publish-in-progress",
-      "error.render.document.503.publish-in-progress"
+      "error.render.document.503.publish-in-progress",
+      "error.render.pdf.503.publish-in-progress",
+      "error.render.pdf-stream.503.publish-in-progress"
     ],
     "QUOTA_EXCEEDED": [
       "error.render.document.429.quota-exceeded",
+      "error.render.pdf.429.quota-exceeded",
+      "error.render.pdf-stream.429.quota-exceeded",
       "retry.quota.not-retried"
     ],
     "RATE_LIMIT_EXCEEDED": [
       "error.documents.thumbnails.429.rate-limit-exceeded",
       "error.render.preview.429.rate-limit-exceeded",
-      "error.render.document.429.rate-limit-exceeded"
+      "error.render.document.429.rate-limit-exceeded",
+      "error.render.pdf.429.rate-limit-exceeded",
+      "error.render.pdf-stream.429.rate-limit-exceeded"
     ],
     "RENDER_BODY_TOO_LARGE": [
       "error.render.preview.413.render-body-too-large",
-      "error.render.document.413.render-body-too-large"
+      "error.render.document.413.render-body-too-large",
+      "error.render.pdf.413.render-body-too-large",
+      "error.render.pdf-stream.413.render-body-too-large"
     ],
     "RENDER_TIMEOUT": [
       "error.documents.thumbnails.504.render-timeout",
       "error.render.preview.504.render-timeout",
-      "error.render.document.504.render-timeout"
+      "error.render.document.504.render-timeout",
+      "error.render.pdf.504.render-timeout",
+      "error.render.pdf-stream.504.render-timeout"
     ],
     "STORAGE_ACCESS_DENIED": [
       "error.documents.delete.502.storage-access-denied",
@@ -18978,6 +23640,8 @@
       "error.documents.thumbnails.502.storage-access-denied",
       "error.render.preview.502.storage-access-denied",
       "error.render.document.502.storage-access-denied",
+      "error.render.pdf.502.storage-access-denied",
+      "error.render.pdf-stream.502.storage-access-denied",
       "retry.storage-denied.not-retried"
     ],
     "STORAGE_ERROR": [
@@ -18986,24 +23650,34 @@
       "error.documents.preview.500.storage-error",
       "error.documents.thumbnails.500.storage-error",
       "error.render.preview.500.storage-error",
-      "error.render.document.500.storage-error"
+      "error.render.document.500.storage-error",
+      "error.render.pdf.500.storage-error",
+      "error.render.pdf-stream.500.storage-error"
     ],
     "TEMPLATE_ERROR": [
       "error.documents.thumbnails.400.template-error",
       "error.render.preview.400.template-error",
-      "error.render.document.400.template-error"
+      "error.render.document.400.template-error",
+      "error.render.pdf.400.template-error",
+      "error.render.pdf-stream.400.template-error"
     ],
     "TEMPLATE_HTML_MISSING": [
       "error.render.preview.500.template-html-missing",
-      "error.render.document.500.template-html-missing"
+      "error.render.document.500.template-html-missing",
+      "error.render.pdf.500.template-html-missing",
+      "error.render.pdf-stream.500.template-html-missing"
     ],
     "TEMPLATE_NOT_FOUND": [
       "error.render.preview.404.template-not-found",
-      "error.render.document.404.template-not-found"
+      "error.render.document.404.template-not-found",
+      "error.render.pdf.404.template-not-found",
+      "error.render.pdf-stream.404.template-not-found"
     ],
     "TEMPLATE_UNSAFE": [
       "error.render.preview.400.template-unsafe",
-      "error.render.document.400.template-unsafe"
+      "error.render.document.400.template-unsafe",
+      "error.render.pdf.400.template-unsafe",
+      "error.render.pdf-stream.400.template-unsafe"
     ],
     "THUMBNAILS_NOT_AVAILABLE": [
       "error.documents.thumbnails.403.thumbnails-not-available"
@@ -19017,6 +23691,8 @@
       "error.documents.verify.400.validation-error",
       "error.render.preview.400.validation-error",
       "error.render.document.400.validation-error",
+      "error.render.pdf.400.validation-error",
+      "error.render.pdf-stream.400.validation-error",
       "error.detail-over-title",
       "error.message-fallback",
       "error.message-fallback.message",
@@ -19530,6 +24206,32 @@
       "error.message-fallback.status"
     ],
     "render.pdf": [
+      "error.render.pdf.400.empty-document",
+      "error.render.pdf.400.environment-mismatch",
+      "error.render.pdf.400.missing-data",
+      "error.render.pdf.400.missing-template-slug",
+      "error.render.pdf.400.project-required-for-document",
+      "error.render.pdf.400.template-error",
+      "error.render.pdf.400.template-unsafe",
+      "error.render.pdf.400.validation-error",
+      "error.render.pdf.403.organization-cancelled",
+      "error.render.pdf.403.organization-payment-grace",
+      "error.render.pdf.403.project-out-of-scope",
+      "error.render.pdf.404.environment-not-found",
+      "error.render.pdf.404.project-not-found",
+      "error.render.pdf.404.project-not-in-environment",
+      "error.render.pdf.404.template-not-found",
+      "error.render.pdf.413.document-too-large",
+      "error.render.pdf.413.render-body-too-large",
+      "error.render.pdf.429.overage-cap-exceeded",
+      "error.render.pdf.429.quota-exceeded",
+      "error.render.pdf.429.rate-limit-exceeded",
+      "error.render.pdf.500.storage-error",
+      "error.render.pdf.500.template-html-missing",
+      "error.render.pdf.502.storage-access-denied",
+      "error.render.pdf.503.organization-migrating",
+      "error.render.pdf.503.publish-in-progress",
+      "error.render.pdf.504.render-timeout",
       "render.pdf.ok",
       "render.pdf.all-params",
       "download.forbidden",
@@ -19538,6 +24240,32 @@
       "download.timeout"
     ],
     "render.pdf.data": [
+      "error.render.pdf.400.empty-document",
+      "error.render.pdf.400.environment-mismatch",
+      "error.render.pdf.400.missing-data",
+      "error.render.pdf.400.missing-template-slug",
+      "error.render.pdf.400.project-required-for-document",
+      "error.render.pdf.400.template-error",
+      "error.render.pdf.400.template-unsafe",
+      "error.render.pdf.400.validation-error",
+      "error.render.pdf.403.organization-cancelled",
+      "error.render.pdf.403.organization-payment-grace",
+      "error.render.pdf.403.project-out-of-scope",
+      "error.render.pdf.404.environment-not-found",
+      "error.render.pdf.404.project-not-found",
+      "error.render.pdf.404.project-not-in-environment",
+      "error.render.pdf.404.template-not-found",
+      "error.render.pdf.413.document-too-large",
+      "error.render.pdf.413.render-body-too-large",
+      "error.render.pdf.429.overage-cap-exceeded",
+      "error.render.pdf.429.quota-exceeded",
+      "error.render.pdf.429.rate-limit-exceeded",
+      "error.render.pdf.500.storage-error",
+      "error.render.pdf.500.template-html-missing",
+      "error.render.pdf.502.storage-access-denied",
+      "error.render.pdf.503.organization-migrating",
+      "error.render.pdf.503.publish-in-progress",
+      "error.render.pdf.504.render-timeout",
       "render.pdf.ok",
       "render.pdf.all-params",
       "download.forbidden",
@@ -19558,6 +24286,32 @@
       "render.pdf.all-params"
     ],
     "render.pdf.project": [
+      "error.render.pdf.400.empty-document",
+      "error.render.pdf.400.environment-mismatch",
+      "error.render.pdf.400.missing-data",
+      "error.render.pdf.400.missing-template-slug",
+      "error.render.pdf.400.project-required-for-document",
+      "error.render.pdf.400.template-error",
+      "error.render.pdf.400.template-unsafe",
+      "error.render.pdf.400.validation-error",
+      "error.render.pdf.403.organization-cancelled",
+      "error.render.pdf.403.organization-payment-grace",
+      "error.render.pdf.403.project-out-of-scope",
+      "error.render.pdf.404.environment-not-found",
+      "error.render.pdf.404.project-not-found",
+      "error.render.pdf.404.project-not-in-environment",
+      "error.render.pdf.404.template-not-found",
+      "error.render.pdf.413.document-too-large",
+      "error.render.pdf.413.render-body-too-large",
+      "error.render.pdf.429.overage-cap-exceeded",
+      "error.render.pdf.429.quota-exceeded",
+      "error.render.pdf.429.rate-limit-exceeded",
+      "error.render.pdf.500.storage-error",
+      "error.render.pdf.500.template-html-missing",
+      "error.render.pdf.502.storage-access-denied",
+      "error.render.pdf.503.organization-migrating",
+      "error.render.pdf.503.publish-in-progress",
+      "error.render.pdf.504.render-timeout",
       "render.pdf.ok",
       "render.pdf.all-params",
       "download.forbidden",
@@ -19566,6 +24320,32 @@
       "download.timeout"
     ],
     "render.pdf.template": [
+      "error.render.pdf.400.empty-document",
+      "error.render.pdf.400.environment-mismatch",
+      "error.render.pdf.400.missing-data",
+      "error.render.pdf.400.missing-template-slug",
+      "error.render.pdf.400.project-required-for-document",
+      "error.render.pdf.400.template-error",
+      "error.render.pdf.400.template-unsafe",
+      "error.render.pdf.400.validation-error",
+      "error.render.pdf.403.organization-cancelled",
+      "error.render.pdf.403.organization-payment-grace",
+      "error.render.pdf.403.project-out-of-scope",
+      "error.render.pdf.404.environment-not-found",
+      "error.render.pdf.404.project-not-found",
+      "error.render.pdf.404.project-not-in-environment",
+      "error.render.pdf.404.template-not-found",
+      "error.render.pdf.413.document-too-large",
+      "error.render.pdf.413.render-body-too-large",
+      "error.render.pdf.429.overage-cap-exceeded",
+      "error.render.pdf.429.quota-exceeded",
+      "error.render.pdf.429.rate-limit-exceeded",
+      "error.render.pdf.500.storage-error",
+      "error.render.pdf.500.template-html-missing",
+      "error.render.pdf.502.storage-access-denied",
+      "error.render.pdf.503.organization-migrating",
+      "error.render.pdf.503.publish-in-progress",
+      "error.render.pdf.504.render-timeout",
       "render.pdf.ok",
       "render.pdf.all-params",
       "download.forbidden",
@@ -19574,10 +24354,62 @@
       "download.timeout"
     ],
     "render.pdfStream": [
+      "error.render.pdf-stream.400.empty-document",
+      "error.render.pdf-stream.400.environment-mismatch",
+      "error.render.pdf-stream.400.missing-data",
+      "error.render.pdf-stream.400.missing-template-slug",
+      "error.render.pdf-stream.400.project-required-for-document",
+      "error.render.pdf-stream.400.template-error",
+      "error.render.pdf-stream.400.template-unsafe",
+      "error.render.pdf-stream.400.validation-error",
+      "error.render.pdf-stream.403.organization-cancelled",
+      "error.render.pdf-stream.403.organization-payment-grace",
+      "error.render.pdf-stream.403.project-out-of-scope",
+      "error.render.pdf-stream.404.environment-not-found",
+      "error.render.pdf-stream.404.project-not-found",
+      "error.render.pdf-stream.404.project-not-in-environment",
+      "error.render.pdf-stream.404.template-not-found",
+      "error.render.pdf-stream.413.document-too-large",
+      "error.render.pdf-stream.413.render-body-too-large",
+      "error.render.pdf-stream.429.overage-cap-exceeded",
+      "error.render.pdf-stream.429.quota-exceeded",
+      "error.render.pdf-stream.429.rate-limit-exceeded",
+      "error.render.pdf-stream.500.storage-error",
+      "error.render.pdf-stream.500.template-html-missing",
+      "error.render.pdf-stream.502.storage-access-denied",
+      "error.render.pdf-stream.503.organization-migrating",
+      "error.render.pdf-stream.503.publish-in-progress",
+      "error.render.pdf-stream.504.render-timeout",
       "render.pdf-stream.ok",
       "render.pdf-stream.all-params"
     ],
     "render.pdfStream.data": [
+      "error.render.pdf-stream.400.empty-document",
+      "error.render.pdf-stream.400.environment-mismatch",
+      "error.render.pdf-stream.400.missing-data",
+      "error.render.pdf-stream.400.missing-template-slug",
+      "error.render.pdf-stream.400.project-required-for-document",
+      "error.render.pdf-stream.400.template-error",
+      "error.render.pdf-stream.400.template-unsafe",
+      "error.render.pdf-stream.400.validation-error",
+      "error.render.pdf-stream.403.organization-cancelled",
+      "error.render.pdf-stream.403.organization-payment-grace",
+      "error.render.pdf-stream.403.project-out-of-scope",
+      "error.render.pdf-stream.404.environment-not-found",
+      "error.render.pdf-stream.404.project-not-found",
+      "error.render.pdf-stream.404.project-not-in-environment",
+      "error.render.pdf-stream.404.template-not-found",
+      "error.render.pdf-stream.413.document-too-large",
+      "error.render.pdf-stream.413.render-body-too-large",
+      "error.render.pdf-stream.429.overage-cap-exceeded",
+      "error.render.pdf-stream.429.quota-exceeded",
+      "error.render.pdf-stream.429.rate-limit-exceeded",
+      "error.render.pdf-stream.500.storage-error",
+      "error.render.pdf-stream.500.template-html-missing",
+      "error.render.pdf-stream.502.storage-access-denied",
+      "error.render.pdf-stream.503.organization-migrating",
+      "error.render.pdf-stream.503.publish-in-progress",
+      "error.render.pdf-stream.504.render-timeout",
       "render.pdf-stream.ok",
       "render.pdf-stream.all-params"
     ],
@@ -19594,10 +24426,62 @@
       "render.pdf-stream.all-params"
     ],
     "render.pdfStream.project": [
+      "error.render.pdf-stream.400.empty-document",
+      "error.render.pdf-stream.400.environment-mismatch",
+      "error.render.pdf-stream.400.missing-data",
+      "error.render.pdf-stream.400.missing-template-slug",
+      "error.render.pdf-stream.400.project-required-for-document",
+      "error.render.pdf-stream.400.template-error",
+      "error.render.pdf-stream.400.template-unsafe",
+      "error.render.pdf-stream.400.validation-error",
+      "error.render.pdf-stream.403.organization-cancelled",
+      "error.render.pdf-stream.403.organization-payment-grace",
+      "error.render.pdf-stream.403.project-out-of-scope",
+      "error.render.pdf-stream.404.environment-not-found",
+      "error.render.pdf-stream.404.project-not-found",
+      "error.render.pdf-stream.404.project-not-in-environment",
+      "error.render.pdf-stream.404.template-not-found",
+      "error.render.pdf-stream.413.document-too-large",
+      "error.render.pdf-stream.413.render-body-too-large",
+      "error.render.pdf-stream.429.overage-cap-exceeded",
+      "error.render.pdf-stream.429.quota-exceeded",
+      "error.render.pdf-stream.429.rate-limit-exceeded",
+      "error.render.pdf-stream.500.storage-error",
+      "error.render.pdf-stream.500.template-html-missing",
+      "error.render.pdf-stream.502.storage-access-denied",
+      "error.render.pdf-stream.503.organization-migrating",
+      "error.render.pdf-stream.503.publish-in-progress",
+      "error.render.pdf-stream.504.render-timeout",
       "render.pdf-stream.ok",
       "render.pdf-stream.all-params"
     ],
     "render.pdfStream.template": [
+      "error.render.pdf-stream.400.empty-document",
+      "error.render.pdf-stream.400.environment-mismatch",
+      "error.render.pdf-stream.400.missing-data",
+      "error.render.pdf-stream.400.missing-template-slug",
+      "error.render.pdf-stream.400.project-required-for-document",
+      "error.render.pdf-stream.400.template-error",
+      "error.render.pdf-stream.400.template-unsafe",
+      "error.render.pdf-stream.400.validation-error",
+      "error.render.pdf-stream.403.organization-cancelled",
+      "error.render.pdf-stream.403.organization-payment-grace",
+      "error.render.pdf-stream.403.project-out-of-scope",
+      "error.render.pdf-stream.404.environment-not-found",
+      "error.render.pdf-stream.404.project-not-found",
+      "error.render.pdf-stream.404.project-not-in-environment",
+      "error.render.pdf-stream.404.template-not-found",
+      "error.render.pdf-stream.413.document-too-large",
+      "error.render.pdf-stream.413.render-body-too-large",
+      "error.render.pdf-stream.429.overage-cap-exceeded",
+      "error.render.pdf-stream.429.quota-exceeded",
+      "error.render.pdf-stream.429.rate-limit-exceeded",
+      "error.render.pdf-stream.500.storage-error",
+      "error.render.pdf-stream.500.template-html-missing",
+      "error.render.pdf-stream.502.storage-access-denied",
+      "error.render.pdf-stream.503.organization-migrating",
+      "error.render.pdf-stream.503.publish-in-progress",
+      "error.render.pdf-stream.504.render-timeout",
       "render.pdf-stream.ok",
       "render.pdf-stream.all-params"
     ],

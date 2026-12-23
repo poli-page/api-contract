@@ -88,8 +88,10 @@ A test may apply these to a native result, and nothing else:
 
 ### `cases`
 
-The test cases, generated ones (one per declared error of each route, id `error.…`) first, then
-the fixed ones.
+The test cases, generated ones (id `error.<method>.<status>.<code>`) first, then the fixed ones.
+There is one generated case per method, status and code of the declared errors of the method's route
+(none for `*`). The errors of the API key check and `INTERNAL_ERROR`, which every route has, get a
+case on one method of each route only.
 
 ## Case format
 
