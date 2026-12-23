@@ -6,8 +6,8 @@ codes and messages, retries) and the test cases each SDK and integration library
 local mock server.
 
 This repository is published from the `develop` branch of the Poli Page monorepo, by CI, each
-time an API change changes the contract. Do not edit it here: changes are overwritten by the
-next publish. Each publish is a commit `contract from develop <sha>`.
+time an API change changes the contract or `check-consumer.py`. Do not edit it here: changes are
+overwritten by the next publish. Each publish is a commit `contract from develop <sha>`.
 
 ## Versions
 
@@ -139,6 +139,29 @@ answer). An entry with `dynamicOnly` is raised only by the SDKs that check `proj
 one with `fileHelperOnly` only by file helpers (render-to-file and `verifyFile`); no case reaches
 the latter.
 `readMessage` is used instead of `message` when a file helper could not read its input.
+
+## `check-consumer.py`
+
+The check each SDK and integration repo runs on itself (Python 3.9+, no dependency): download it at
+the pinned commit, next to `contract.json`, and run it from the repo root with `POLI_CONTRACT`
+naming that `contract.json`. When the script changes here, move the pin to get the new one, even if
+the contract is the same. It exits 0 when all is well, 1 with one problem per line, 2 on a usage
+error.
+
+- `python3 check-consumer.py manifest [--no-file-helper] <manifest.json>...`: each demo manifest's
+  `calls` (`call`, `method`, `route`) are exactly the demo routes of `implDemo`,
+  `POST /render/file` (`renderToFile`) and `GET /errors/not-found` (`render.pdf`). `call` is
+  compared folded, so `render().pdfStream()` and `render.pdf_stream(input)` are the same call.
+  `--no-file-helper` is for a runtime without a filesystem, which has no `renderToFile`.
+- `python3 check-consumer.py docs`: in a repo with an `example-app/` (an integration library),
+  `README.md` and the docs site document every `implDemo` route. In an SDK, every method of
+  `sdkMethods` has a reference page (`docs/src/content/docs/reference/methods/render-pdf.mdx`), an
+  example in `examples/` named after it and a mention in `README.md`, and every code of
+  `policy.apiCodes` is on `docs/src/content/docs/reference/errors.mdx`: generate the pages first.
+  In both, a moved `api-contract.pin` needs a `CHANGELOG.md` item above the released versions,
+  whatever changed in the mirror.
+  It reads the release tags, so check out the full history (`actions/checkout`: `fetch-depth: 0`).
+- `python3 check-consumer.py --self-test`: the script's own tests (needs `git`).
 
 ## License
 
