@@ -50,8 +50,11 @@ def fold(name, sdk):
 
 
 def parameters(node):
-    """(name, annotation) of each parameter but the receiver, in either grammar."""
-    for child in node.named_children:
+    """(name, annotation) of each parameter but the receiver, in either grammar.
+
+    `node` is a parameter list, or the lone `identifier` of an arrow written `x => …`.
+    """
+    for child in [node] if node.type == 'identifier' else node.named_children:
         if child.type in SKIPPED_PARAMS:
             continue
         name = child.child_by_field_name('pattern') or child.child_by_field_name('name')
