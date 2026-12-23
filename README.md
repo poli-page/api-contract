@@ -26,12 +26,12 @@ One JSON object, keys sorted, with twelve fields.
 
 ### `formatVersion`
 
-`3`, the version of this layout; a harness that does not know a version fails instead of skipping
+`4`, the version of this layout; a harness that does not know a version fails instead of skipping
 what it added. Version 2 added `expect.minCallMs`. Version 3 publishes only the routes the SDKs
 call, moves `sdkMethods` out of `policy`, drops `policy.retryRules`, `policy.errorCaseMethod` and
 the text of the normalizations, and adds `policy.apiCodes`, `implDemo`, `localHelpers`,
 `localParams`, `coverage`, `deprecated`, `reservedCodes` and the `params` of each `sdkMethods`
-entry.
+entry. Version 4 added `text` and `base64` to the `expect` of an `impl` case.
 
 ### `routes`
 
@@ -120,7 +120,9 @@ Each case has a unique `id`, a `title` and a `kind`.
       call): compare the events and requests up to that point, not the result.
 - `impl`: for integration libraries. Send `request` to the example app, its SDK pointed at the
   local server answering `responses`, and compare the app's answer with `expect` (`status`,
-  `location`, `json`, `contentType`, and the SDK's `requests` when present).
+  `location`, `contentType`, the body, and the SDK's `requests` when present). The body is at most
+  one of `json` (parsed, then compared field for field), `text` (compared exactly) or `base64`
+  (compared byte for byte); with none of them, it is not compared.
 
 ### Placeholders
 

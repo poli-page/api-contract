@@ -22632,6 +22632,7 @@
     },
     {
       "expect": {
+        "base64": "JVBERi0xLjQKMSAwIG9iaiA8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4gZW5kb2JqCjIgMCBvYmogPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFtdIC9Db3VudCAwID4+IGVuZG9iagp0cmFpbGVyIDw8IC9Sb290IDEgMCBSID4+CiUlRU9GCg==",
         "contentType": "application/pdf",
         "requests": [
           {
@@ -22699,6 +22700,7 @@
     },
     {
       "expect": {
+        "base64": "JVBERi0xLjQKMSAwIG9iaiA8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4gZW5kb2JqCjIgMCBvYmogPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFtdIC9Db3VudCAwID4+IGVuZG9iagp0cmFpbGVyIDw8IC9Sb290IDEgMCBSID4+CiUlRU9GCg==",
         "contentType": "application/pdf",
         "requests": [
           {
@@ -22767,6 +22769,32 @@
     {
       "expect": {
         "contentType": "application/json",
+        "json": {
+          "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+          "createdAt": "2026-09-29T09:45:22.000Z",
+          "deleteAfter": "2026-10-06T09:45:22.000Z",
+          "diagnostics": [],
+          "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+          "environment": "sandbox",
+          "expiresAt": "2026-09-29T10:00:22.000Z",
+          "format": "A4",
+          "id": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+          "locale": "fr-FR",
+          "metadata": {
+            "customerId": "cust_123"
+          },
+          "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+          "orientation": "portrait",
+          "pageCount": 2,
+          "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+          "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+          "projectSlug": "billing",
+          "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
+          "sizeBytes": 38421,
+          "storage": "ephemeral",
+          "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
+          "templateSlug": "invoice"
+        },
         "requests": [
           {
             "auth": "bearer",
@@ -22829,7 +22857,8 @@
             "path": "/v1/preview"
           }
         ],
-        "status": 200
+        "status": 200,
+        "text": "<!doctype html><html><body><div class=\"poli-page\">SDK Demo</div></body></html>"
       },
       "id": "impl.render-preview",
       "kind": "impl",
@@ -22914,7 +22943,8 @@
             "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/preview"
           }
         ],
-        "status": 200
+        "status": 200,
+        "text": "<!doctype html><html><body><div class=\"poli-page\">SDK Demo</div></body></html>"
       },
       "id": "impl.documents-preview",
       "kind": "impl",
@@ -22938,6 +22968,15 @@
     {
       "expect": {
         "contentType": "application/json",
+        "json": [
+          {
+            "contentType": "image/png",
+            "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+            "height": 283,
+            "page": 1,
+            "width": 200
+          }
+        ],
         "requests": [
           {
             "auth": "bearer",
@@ -22960,7 +22999,15 @@
             "x-request-id": "req_impl_ok"
           },
           "json": {
-            "thumbnails": []
+            "thumbnails": [
+              {
+                "contentType": "image/png",
+                "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+                "height": 283,
+                "page": 1,
+                "width": 200
+              }
+            ]
           },
           "status": 200
         }
@@ -22998,6 +23045,34 @@
     {
       "expect": {
         "contentType": "application/json",
+        "json": {
+          "jws": "eyJhbGciOiJFUzI1NiJ9.e30.c2ln",
+          "proof": {
+            "document": {
+              "createdAt": "2026-09-29T09:45:22.000Z",
+              "environment": "sandbox",
+              "format": "A4",
+              "id": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+              "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+              "pageCount": 2,
+              "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+              "projectSlug": "billing",
+              "sizeBytes": 38421,
+              "state": "available",
+              "templateSlug": "invoice"
+            },
+            "engineVersion": "0.18.0",
+            "hashes": {
+              "bundleHash": null,
+              "dataSha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+              "pdfSha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657"
+            },
+            "iat": 1796380000,
+            "iss": "https://api.poli.page",
+            "type": "poli-page.document-proof",
+            "version": 1
+          }
+        },
         "requests": [
           {
             "auth": "bearer",
@@ -23055,6 +23130,18 @@
     {
       "expect": {
         "contentType": "application/json",
+        "json": {
+          "matches": [
+            {
+              "createdAt": "2026-09-29T09:45:22.000Z",
+              "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+              "environment": "sandbox",
+              "projectSlug": "billing",
+              "state": "available",
+              "templateSlug": "invoice"
+            }
+          ]
+        },
         "requests": [
           {
             "auth": "bearer",
@@ -23135,6 +23222,32 @@
     {
       "expect": {
         "contentType": "application/json",
+        "json": {
+          "auth": {
+            "environment": "sandbox",
+            "expiresAt": "2027-03-01T00:00:00.000Z",
+            "keyType": "standard",
+            "mode": "api-key",
+            "projects": null,
+            "role": null,
+            "serviceAccount": null
+          },
+          "key": {
+            "createdAt": "2026-09-29T10:00:00.000Z",
+            "id": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+            "lastUsedAt": "2026-12-18T09:00:00.000Z",
+            "name": "Billing service",
+            "prefix": "pp_sandbox_",
+            "preview": "pp_sandbox_3f9a...d7e8"
+          },
+          "org": {
+            "id": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+            "lifecycleStatus": "active",
+            "name": "Acme",
+            "slug": "acme",
+            "tier": "pro"
+          }
+        },
         "requests": [
           {
             "auth": "bearer",
@@ -23388,6 +23501,613 @@
         }
       ],
       "title": "A 5xx on every attempt answers the last error after the retries"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "json": {
+          "code": "MISSING_DATA",
+          "message": "MISSING_DATA from case impl.missing-data",
+          "requestId": "req_impl.missing-data_1",
+          "status": 400
+        },
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "status": 400
+      },
+      "id": "impl.missing-data",
+      "kind": "impl",
+      "request": {
+        "method": "POST",
+        "path": "/documents"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_impl.missing-data_1"
+          },
+          "json": {
+            "detail": "MISSING_DATA from case impl.missing-data",
+            "error": "MISSING_DATA",
+            "requestId": "req_impl.missing-data_1"
+          },
+          "status": 400
+        }
+      ],
+      "title": "POST /documents answers 400 MISSING_DATA"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "json": {
+          "code": "INVALID_API_KEY",
+          "message": "INVALID_API_KEY from case impl.invalid-api-key",
+          "requestId": "req_impl.invalid-api-key_1",
+          "status": 401
+        },
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/me"
+          }
+        ],
+        "status": 401
+      },
+      "id": "impl.invalid-api-key",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/me"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_impl.invalid-api-key_1"
+          },
+          "json": {
+            "detail": "INVALID_API_KEY from case impl.invalid-api-key",
+            "error": "INVALID_API_KEY",
+            "requestId": "req_impl.invalid-api-key_1"
+          },
+          "status": 401
+        }
+      ],
+      "title": "GET /me answers 401 INVALID_API_KEY"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "json": {
+          "code": "ENVIRONMENT_PROTECTED",
+          "message": "ENVIRONMENT_PROTECTED from case impl.environment-protected",
+          "requestId": "req_impl.environment-protected_1",
+          "status": 403
+        },
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "DELETE",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+          }
+        ],
+        "status": 403
+      },
+      "id": "impl.environment-protected",
+      "kind": "impl",
+      "request": {
+        "method": "DELETE",
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_impl.environment-protected_1"
+          },
+          "json": {
+            "detail": "ENVIRONMENT_PROTECTED from case impl.environment-protected",
+            "error": "ENVIRONMENT_PROTECTED",
+            "requestId": "req_impl.environment-protected_1"
+          },
+          "status": 403
+        }
+      ],
+      "title": "DELETE /documents/{id} answers 403 ENVIRONMENT_PROTECTED"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "json": {
+          "code": "DOCUMENT_GONE",
+          "message": "DOCUMENT_GONE from case impl.document-gone",
+          "requestId": "req_impl.document-gone_1",
+          "status": 410
+        },
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/preview"
+          }
+        ],
+        "status": 410
+      },
+      "id": "impl.document-gone",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/preview"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_impl.document-gone_1"
+          },
+          "json": {
+            "detail": "DOCUMENT_GONE from case impl.document-gone",
+            "error": "DOCUMENT_GONE",
+            "requestId": "req_impl.document-gone_1"
+          },
+          "status": 410
+        }
+      ],
+      "title": "GET /documents/{id}/preview answers 410 DOCUMENT_GONE"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "json": {
+          "code": "RENDER_BODY_TOO_LARGE",
+          "message": "RENDER_BODY_TOO_LARGE from case impl.render-body-too-large",
+          "requestId": "req_impl.render-body-too-large_1",
+          "status": 413
+        },
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "method": "POST",
+            "path": "/v1/preview"
+          }
+        ],
+        "status": 413
+      },
+      "id": "impl.render-body-too-large",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/render/preview"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_impl.render-body-too-large_1"
+          },
+          "json": {
+            "detail": "RENDER_BODY_TOO_LARGE from case impl.render-body-too-large",
+            "error": "RENDER_BODY_TOO_LARGE",
+            "requestId": "req_impl.render-body-too-large_1"
+          },
+          "status": 413
+        }
+      ],
+      "title": "GET /render/preview answers 413 RENDER_BODY_TOO_LARGE"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "json": {
+          "code": "RATE_LIMIT_EXCEEDED",
+          "message": "RATE_LIMIT_EXCEEDED from case impl.rate-limit-exceeded",
+          "requestId": "req_impl.rate-limit-exceeded_3",
+          "status": 429
+        },
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "method": "POST",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "method": "POST",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "method": "POST",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
+          }
+        ],
+        "status": 429
+      },
+      "id": "impl.rate-limit-exceeded",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
+      },
+      "responses": [
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_impl.rate-limit-exceeded_1"
+          },
+          "json": {
+            "detail": "RATE_LIMIT_EXCEEDED from case impl.rate-limit-exceeded",
+            "error": "RATE_LIMIT_EXCEEDED",
+            "requestId": "req_impl.rate-limit-exceeded_1"
+          },
+          "status": 429
+        },
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_impl.rate-limit-exceeded_2"
+          },
+          "json": {
+            "detail": "RATE_LIMIT_EXCEEDED from case impl.rate-limit-exceeded",
+            "error": "RATE_LIMIT_EXCEEDED",
+            "requestId": "req_impl.rate-limit-exceeded_2"
+          },
+          "status": 429
+        },
+        {
+          "headers": {
+            "Retry-After": "1",
+            "x-request-id": "req_impl.rate-limit-exceeded_3"
+          },
+          "json": {
+            "detail": "RATE_LIMIT_EXCEEDED from case impl.rate-limit-exceeded",
+            "error": "RATE_LIMIT_EXCEEDED",
+            "requestId": "req_impl.rate-limit-exceeded_3"
+          },
+          "status": 429
+        }
+      ],
+      "title": "GET /documents/{id}/thumbnails answers 429 RATE_LIMIT_EXCEEDED"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "json": {
+          "code": "STORAGE_ACCESS_DENIED",
+          "message": "STORAGE_ACCESS_DENIED from case impl.storage-access-denied",
+          "requestId": "req_impl.storage-access-denied_1",
+          "status": 502
+        },
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+          }
+        ],
+        "status": 502
+      },
+      "id": "impl.storage-access-denied",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_impl.storage-access-denied_1"
+          },
+          "json": {
+            "detail": "STORAGE_ACCESS_DENIED from case impl.storage-access-denied",
+            "error": "STORAGE_ACCESS_DENIED",
+            "requestId": "req_impl.storage-access-denied_1"
+          },
+          "status": 502
+        }
+      ],
+      "title": "GET /documents/{id} answers 502 STORAGE_ACCESS_DENIED"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "json": {
+          "code": "PROOF_SIGNING_UNAVAILABLE",
+          "message": "PROOF_SIGNING_UNAVAILABLE from case impl.proof-signing-unavailable",
+          "requestId": "req_impl.proof-signing-unavailable_3",
+          "status": 503
+        },
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/proof"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/proof"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/proof"
+          }
+        ],
+        "status": 503
+      },
+      "id": "impl.proof-signing-unavailable",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/proof"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_impl.proof-signing-unavailable_1"
+          },
+          "json": {
+            "detail": "PROOF_SIGNING_UNAVAILABLE from case impl.proof-signing-unavailable",
+            "error": "PROOF_SIGNING_UNAVAILABLE",
+            "requestId": "req_impl.proof-signing-unavailable_1"
+          },
+          "status": 503
+        },
+        {
+          "headers": {
+            "x-request-id": "req_impl.proof-signing-unavailable_2"
+          },
+          "json": {
+            "detail": "PROOF_SIGNING_UNAVAILABLE from case impl.proof-signing-unavailable",
+            "error": "PROOF_SIGNING_UNAVAILABLE",
+            "requestId": "req_impl.proof-signing-unavailable_2"
+          },
+          "status": 503
+        },
+        {
+          "headers": {
+            "x-request-id": "req_impl.proof-signing-unavailable_3"
+          },
+          "json": {
+            "detail": "PROOF_SIGNING_UNAVAILABLE from case impl.proof-signing-unavailable",
+            "error": "PROOF_SIGNING_UNAVAILABLE",
+            "requestId": "req_impl.proof-signing-unavailable_3"
+          },
+          "status": 503
+        }
+      ],
+      "title": "GET /documents/{id}/proof answers 503 PROOF_SIGNING_UNAVAILABLE"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "json": {
+          "code": "RENDER_TIMEOUT",
+          "message": "RENDER_TIMEOUT from case impl.render-timeout",
+          "requestId": "req_impl.render-timeout_3",
+          "status": 504
+        },
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "status": 504
+      },
+      "id": "impl.render-timeout",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/render/pdf"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_impl.render-timeout_1"
+          },
+          "json": {
+            "detail": "RENDER_TIMEOUT from case impl.render-timeout",
+            "error": "RENDER_TIMEOUT",
+            "requestId": "req_impl.render-timeout_1"
+          },
+          "status": 504
+        },
+        {
+          "headers": {
+            "x-request-id": "req_impl.render-timeout_2"
+          },
+          "json": {
+            "detail": "RENDER_TIMEOUT from case impl.render-timeout",
+            "error": "RENDER_TIMEOUT",
+            "requestId": "req_impl.render-timeout_2"
+          },
+          "status": 504
+        },
+        {
+          "headers": {
+            "x-request-id": "req_impl.render-timeout_3"
+          },
+          "json": {
+            "detail": "RENDER_TIMEOUT from case impl.render-timeout",
+            "error": "RENDER_TIMEOUT",
+            "requestId": "req_impl.render-timeout_3"
+          },
+          "status": 504
+        }
+      ],
+      "title": "GET /render/pdf answers 504 RENDER_TIMEOUT"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "json": {
+          "code": "DOWNLOAD_FAILED",
+          "message": "Failed to download PDF: HTTP 403",
+          "requestId": null,
+          "status": 403
+        },
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "none",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c"
+          }
+        ],
+        "status": 403
+      },
+      "id": "impl.download-failed",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/render/pdf"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_render_ok"
+          },
+          "json": {
+            "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+            "createdAt": "2026-09-29T09:45:22.000Z",
+            "deleteAfter": "2026-10-06T09:45:22.000Z",
+            "diagnostics": [],
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+            "environment": "sandbox",
+            "expiresAt": "2026-09-29T10:00:22.000Z",
+            "format": "A4",
+            "locale": "fr-FR",
+            "metadata": {
+              "customerId": "cust_123"
+            },
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+            "orientation": "portrait",
+            "pageCount": 2,
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+            "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
+            "sizeBytes": 38421,
+            "storage": "ephemeral",
+            "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
+            "templateSlug": "invoice"
+          },
+          "status": 200
+        },
+        {
+          "headers": {
+            "content-type": "application/xml"
+          },
+          "status": 403,
+          "text": "<Error><Code>AccessDenied</Code></Error>"
+        }
+      ],
+      "title": "GET /render/pdf answers DOWNLOAD_FAILED with a storage status"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "json": {
+          "code": "DOWNLOAD_FAILED",
+          "message": "Failed to download PDF: network error",
+          "requestId": null,
+          "status": null
+        },
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "method": "POST",
+            "path": "/v1/render"
+          },
+          {
+            "auth": "none",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c"
+          }
+        ],
+        "status": 500
+      },
+      "id": "impl.download-failed-network",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/render/stream"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_render_ok"
+          },
+          "json": {
+            "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
+            "createdAt": "2026-09-29T09:45:22.000Z",
+            "deleteAfter": "2026-10-06T09:45:22.000Z",
+            "diagnostics": [],
+            "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+            "environment": "sandbox",
+            "expiresAt": "2026-09-29T10:00:22.000Z",
+            "format": "A4",
+            "locale": "fr-FR",
+            "metadata": {
+              "customerId": "cust_123"
+            },
+            "organizationId": "0d646679-446f-47db-aa22-2b2ac4c1a2b7",
+            "orientation": "portrait",
+            "pageCount": 2,
+            "presignedPdfUrl": "{{mock}}/storage/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53.pdf?X-Amz-Expires=900&X-Amz-Signature=5f2b9c",
+            "projectId": "8f1c2d4e-1b2a-4c3d-9e8f-0a1b2c3d4e5f",
+            "projectSlug": "billing",
+            "sha256": "93e31154c364805a3ef8c904bc257f5ef77600c31b67d392704cd6e1e9cd0657",
+            "sizeBytes": 38421,
+            "storage": "ephemeral",
+            "templateId": "5d2a7c9e-3f4b-4a1c-8d2e-6f7a8b9c0d1e",
+            "templateSlug": "invoice"
+          },
+          "status": 200
+        },
+        {
+          "fault": "drop"
+        }
+      ],
+      "title": "GET /render/stream answers DOWNLOAD_FAILED without a storage status"
     }
   ],
   "coverage": {
@@ -25601,7 +26321,7 @@
       "status": 504
     }
   ],
-  "formatVersion": 3,
+  "formatVersion": 4,
   "implDemo": {
     "auth.whoami": {
       "method": "GET",

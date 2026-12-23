@@ -19,6 +19,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+# The contract format this script reads; it is published beside that contract.json.
+FORMAT_VERSION = 4
 PAGES = Path('docs/src/content/docs')
 # The demo routes `implDemo` does not list (sdk-specification.md §11.2 and §11.3).
 NEGATIVE = ('render.pdf', 'GET', '/errors/not-found')
@@ -177,8 +179,9 @@ def main():
     if not path:
         parser.error('POLI_CONTRACT must name contract.json')
     contract = json.loads(Path(path).read_text(encoding='utf-8'))
-    if contract['formatVersion'] != 3:
-        sys.exit(f"{path}: unknown formatVersion {contract['formatVersion']}, this script reads 3")
+    if contract['formatVersion'] != FORMAT_VERSION:
+        sys.exit(f"{path}: unknown formatVersion {contract['formatVersion']}, "
+                 f'this script reads {FORMAT_VERSION}')
 
     if args.command == 'manifest':
         problems = manifest_problems(contract, args.files, not args.no_file_helper)
@@ -197,7 +200,7 @@ class SelfTest(unittest.TestCase):
     """`--self-test`: the script run on throwaway repos against a small contract."""
 
     CONTRACT = {
-        'formatVersion': 3,
+        'formatVersion': FORMAT_VERSION,
         'sdkMethods': [{'method': m} for m in ('render.pdf', 'render.pdfStream', 'auth.whoami')],
         'implDemo': {
             'render.pdf': {'method': 'GET', 'path': '/render/pdf'},
@@ -466,10 +469,11 @@ class SelfTest(unittest.TestCase):
         self.assertIn('POLI_CONTRACT must name contract.json', output)
 
     def test_unknown_contract_format(self):
-        self.write({'contract.json': json.dumps({**self.CONTRACT, 'formatVersion': 4})})
+        newer = FORMAT_VERSION + 1
+        self.write({'contract.json': json.dumps({**self.CONTRACT, 'formatVersion': newer})})
         status, output = self.manifest(self.CALLS)
         self.assertEqual(status, 1, output)
-        self.assertIn('formatVersion 4', output)
+        self.assertIn(f'formatVersion {newer}', output)
 
 
 if __name__ == '__main__':
