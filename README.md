@@ -6,7 +6,7 @@ codes and messages, retries) and the test cases each SDK and integration library
 local mock server.
 
 This repository is published from the `develop` branch of the Poli Page monorepo, by CI, each
-time an API change changes the contract or `check-consumer.py`. Do not edit it here: changes are
+time an API change changes the contract, `check-consumer.py` or `census/`. Do not edit it here: changes are
 overwritten by the next publish. Each publish is a commit `contract from develop <sha>`.
 
 ## Versions
@@ -166,6 +166,52 @@ error.
   whatever changed in the mirror.
   It reads the release tags, so check out the full history (`actions/checkout`: `fetch-depth: 0`).
 - `python3 check-consumer.py --self-test`: the script's own tests (needs `git`).
+
+## `census/`
+
+The check that an SDK's public methods, params and error codes are those of the contract, nothing
+missing and nothing extra (Python 3.9+). Download the whole directory at the pinned commit, next to
+`contract.json`, then run from the SDK's repo root, with `POLI_CONTRACT` naming that
+`contract.json`:
+
+- `pip install -r census/requirements.txt`: the tree-sitter grammars, pinned by hash.
+- `python3 census/census.py [surface.map]`: reads the sources the map names. It exits 0 when all is
+  well, 1 with one problem per line, 2 on a usage error or a missing grammar.
+- `python3 census/census.py --self-test`: the script's own tests, on the SDKs of `census/canary/`.
+
+It reads only the `formatVersion` of the `contract.json` published with it, and fails on any other.
+
+It reads TypeScript (`"sdk": "node"`) and Python (`"sdk": "python"`). `surface.map` is a JSON file
+of the SDK repo:
+
+```json
+{
+	"sdk": "node",
+	"files": ["src/types.ts"],
+	"types": {
+		"render": ["RenderNamespace"],
+		"documents": ["DocumentsNamespace"],
+		"auth": ["AuthNamespace"]
+	},
+	"codes": ["src/error.ts:ErrorCode"],
+	"members": { "documents.verifyFile": "src/node.ts:verifyFile" },
+	"params": { "ThumbnailOptions": "thumbnails" },
+	"localParams": ["timeout", "signal", "idempotencyKey"]
+}
+```
+
+- `files`: the sources declaring the public types, their bases and their options types. A base that
+  none of them declares fails (but `ABC`, `Generic`, `Protocol`, `TypedDict` and `object`).
+- `types`: the types of each namespace. Each is compared on its own, so list the sync and the async
+  one.
+- `codes`: where the error codes are: `file:TypeAlias` in TypeScript, a module of upper-case
+  constants in Python.
+- `members` (optional): each local helper that is not a method of those types, as `file:symbol`; the
+  symbol must exist.
+- `params` (optional): an options type that is one param. Any other options type gives its fields.
+- `localParams`: those of the contract's `localParams` the SDK takes.
+
+A non-empty `deprecated` fails: the census cannot check a deprecation yet.
 
 ## License
 

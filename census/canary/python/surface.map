@@ -1,0 +1,16 @@
+{
+	"sdk": "python",
+	"files": ["canary/client.py", "canary/models.py"],
+	"types": {
+		"render": ["RenderSync", "RenderAsync"],
+		"documents": ["DocumentsSync", "DocumentsAsync"],
+		"auth": ["AuthSync", "AuthAsync"]
+	},
+	"members": {
+		"documents.verifyBytes": "canary/fs.py:verify_bytes",
+		"documents.verifyFile": "canary/fs.py:verify_file"
+	},
+	"codes": ["canary/error_codes.py"],
+	"params": { "ThumbnailOptions": "thumbnails" },
+	"localParams": ["timeout", "idempotencyKey"]
+}

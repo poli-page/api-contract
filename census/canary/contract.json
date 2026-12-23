@@ -1,0 +1,27 @@
+{
+	"formatVersion": 4,
+	"sdkMethods": [
+		{
+			"method": "render.pdf",
+			"params": [{ "name": "project" }, { "name": "template" }]
+		},
+		{
+			"method": "render.pdfStream",
+			"params": [{ "name": "project" }, { "name": "template" }]
+		},
+		{
+			"method": "documents.thumbnails",
+			"params": [{ "name": "id" }, { "name": "thumbnails" }]
+		},
+		{ "method": "auth.whoami", "params": [] }
+	],
+	"localHelpers": ["documents.verifyBytes", "documents.verifyFile"],
+	"localParams": ["timeout", "signal", "idempotencyKey"],
+	"policy": {
+		"apiCodes": { "NOT_FOUND": 404 },
+		"sdkErrors": { "network_error": {}, "timeout": {}, "aborted": {} },
+		"cancellationSdks": ["node"]
+	},
+	"reservedCodes": { "PROJECT_ACCESS_REQUIRES_PRO": 403 },
+	"deprecated": {}
+}

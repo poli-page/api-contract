@@ -1,0 +1,16 @@
+{
+	"sdk": "node",
+	"files": ["src/types.ts"],
+	"types": {
+		"render": ["RenderNamespace"],
+		"documents": ["DocumentsNamespace"],
+		"auth": ["AuthNamespace"]
+	},
+	"members": {
+		"documents.verifyBytes": "src/node.ts:verifyBytes",
+		"documents.verifyFile": "src/node.ts:verifyFile"
+	},
+	"codes": ["src/error.ts:ErrorCode"],
+	"params": { "ThumbnailOptions": "thumbnails" },
+	"localParams": ["signal", "idempotencyKey"]
+}
