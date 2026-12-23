@@ -21785,6 +21785,47 @@
   ],
   "sdkMethods": [
     {
+      "method": "render.document",
+      "params": [
+        {
+          "name": "project",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "template",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "data",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "name": "metadata",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "name": "format",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "orientation",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "route": "POST /v1/render"
+    },
+    {
       "method": "render.pdf",
       "params": [
         {
@@ -21827,47 +21868,6 @@
     },
     {
       "method": "render.pdfStream",
-      "params": [
-        {
-          "name": "project",
-          "required": true,
-          "type": "string"
-        },
-        {
-          "name": "template",
-          "required": true,
-          "type": "string"
-        },
-        {
-          "name": "data",
-          "required": true,
-          "type": "object"
-        },
-        {
-          "name": "metadata",
-          "required": false,
-          "type": "object"
-        },
-        {
-          "name": "format",
-          "required": false,
-          "type": "string"
-        },
-        {
-          "name": "orientation",
-          "required": false,
-          "type": "string"
-        },
-        {
-          "name": "locale",
-          "required": false,
-          "type": "string"
-        }
-      ],
-      "route": "POST /v1/render"
-    },
-    {
-      "method": "render.document",
       "params": [
         {
           "name": "project",

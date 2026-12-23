@@ -79,7 +79,9 @@ A test may apply these to a native result, and nothing else:
 - `localHelpers` and `localParams`: the helpers and params an SDK implements without the API.
 - `reservedCodes`: codes, with their status, that an SDK must know although no route answers them
   today.
-- `deprecated`: the methods, params and codes a later version removes; empty when there is none.
+- `deprecated`: what a later version removes, keyed by a method (`render.pdf`), a `method.param`
+  (`render.pdf.metadata`) or an API code (`NOT_FOUND`), each `{ removeIn, use? }`: the contract
+  version `X.Y` that may remove it and its replacement; `{}` when there is none.
 - `coverage`: for each method, each of its params (`method.param`) and each code of
   `policy.apiCodes`, the ids of the `sdk` cases that call the method, send the param or end in the
   code.
