@@ -1,0 +1,16 @@
+{
+	"sdk": "php",
+	"files": ["Client.php", "Models.php"],
+	"types": {
+		"render": ["Render"],
+		"documents": ["Documents"],
+		"auth": ["Auth"]
+	},
+	"members": {
+		"documents.verifyBytes": "functions.php:verifyBytes",
+		"documents.verifyFile": "functions.php:verifyFile"
+	},
+	"codes": ["PoliPageException.php"],
+	"params": { "ThumbnailOptions": "thumbnails" },
+	"localParams": ["idempotencyKey"]
+}

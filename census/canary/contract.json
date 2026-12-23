@@ -20,7 +20,7 @@
 	"policy": {
 		"apiCodes": { "NOT_FOUND": 404 },
 		"sdkErrors": { "network_error": {}, "timeout": {}, "aborted": {} },
-		"cancellationSdks": ["node"]
+		"cancellationSdks": ["node", "go", "java", "csharp"]
 	},
 	"reservedCodes": { "PROJECT_ACCESS_REQUIRES_PRO": 403 },
 	"deprecated": {}

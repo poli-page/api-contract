@@ -16,8 +16,10 @@
 (class_definition name: (identifier) @owner
   superclasses: (argument_list [(identifier) (attribute) (subscript) (call)] @base))
 
-(module (expression_statement
+((module (expression_statement
   (assignment left: (identifier) @code right: (string (string_content) @value))))
+  ; Upper-case names are the constants.
+  (#match? @code "^[^a-z]*[A-Z][^a-z]*$"))
 
 (module (function_definition name: (identifier) @symbol))
 (module (decorated_definition definition: (function_definition name: (identifier) @symbol)))

@@ -1,0 +1,21 @@
+{
+	"sdk": "go",
+	"files": ["client.go"],
+	"types": {
+		"render": ["Render"],
+		"documents": ["Documents"],
+		"auth": ["Auth"]
+	},
+	"members": {
+		"documents.verifyBytes": "fs.go:VerifyBytes",
+		"documents.verifyFile": "fs.go:VerifyFile"
+	},
+	"codes": ["errors.go"],
+	"params": {
+		"Context": "signal",
+		"RenderOption": "idempotencyKey",
+		"RequestOption": "timeout",
+		"ThumbnailOptions": "thumbnails"
+	},
+	"localParams": ["timeout", "signal", "idempotencyKey"]
+}

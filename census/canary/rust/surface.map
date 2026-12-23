@@ -1,0 +1,16 @@
+{
+	"sdk": "rust",
+	"files": ["src/client.rs", "src/blocking.rs"],
+	"types": {
+		"render": ["src/client.rs:Render", "src/blocking.rs:Render"],
+		"documents": ["src/client.rs:Documents"],
+		"auth": ["src/client.rs:Auth"]
+	},
+	"members": {
+		"documents.verifyBytes": "src/fs.rs:verify_bytes",
+		"documents.verifyFile": "src/fs.rs:verify_file"
+	},
+	"codes": ["src/error.rs"],
+	"params": { "ThumbnailOptions": "thumbnails" },
+	"localParams": ["idempotencyKey"]
+}

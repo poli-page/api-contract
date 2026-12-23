@@ -1,0 +1,20 @@
+{
+	"sdk": "csharp",
+	"files": ["Client.cs", "Models.cs"],
+	"types": {
+		"render": ["Render"],
+		"documents": ["Documents"],
+		"auth": ["Auth"]
+	},
+	"members": {
+		"documents.verifyBytes": "Integrity.cs:VerifyBytesAsync",
+		"documents.verifyFile": "Integrity.cs:VerifyFileAsync"
+	},
+	"codes": ["PoliPageErrorCode.cs"],
+	"params": {
+		"CancellationToken": "signal",
+		"ThumbnailOptions": "thumbnails",
+		"RequestOptions": "timeout"
+	},
+	"localParams": ["timeout", "signal", "idempotencyKey"]
+}

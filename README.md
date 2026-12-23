@@ -167,6 +167,13 @@ error.
   It reads the release tags, so check out the full history (`actions/checkout`: `fetch-depth: 0`).
 - `python3 check-consumer.py --self-test`: the script's own tests (needs `git`).
 
+A stable tag never moves, so one cut before a check does not have it. A release pinned to a
+stable tag without `check-consumer.py` or `census/` skips the check the tag lacks. That release goes
+out without it, unless `main` ran it on the released commit: a release cut from a branch may start
+at a commit whose own pin predates the check. Skip only when the file is missing and the pinned
+commit carries a stable tag (`vX.Y.0`): fail the job on a file missing at any other pin, as on a
+`main` following `develop`, and on any other download error.
+
 ## `census/`
 
 The check that an SDK's public methods, params and error codes are those of the contract, nothing
@@ -180,9 +187,14 @@ missing and nothing extra (Python 3.9+). Download the whole directory at the pin
 - `python3 census/census.py --self-test`: the script's own tests, on the SDKs of `census/canary/`.
 
 It reads only the `formatVersion` of the `contract.json` published with it, and fails on any other.
+A release pinned to a stable tag without `census/` skips it, on the conditions given for
+`check-consumer.py` above.
 
-It reads TypeScript (`"sdk": "node"`) and Python (`"sdk": "python"`). `surface.map` is a JSON file
-of the SDK repo:
+It reads the eight SDK languages (`"sdk"`: `node`, `python`, `go`, `java`, `csharp`, `php`, `ruby`
+or `rust`). Only what a language makes public counts: in Rust `pub` alone, in Ruby what `private`,
+`protected` and `private_class_method` do not hide. A Ruby `alias` or `alias_method` in a mapped
+type fails, unless it names a `_` method or is given to `private` or `protected`: the census cannot
+tell what it takes. `surface.map` is a JSON file of the SDK repo:
 
 ```json
 {
@@ -203,12 +215,13 @@ of the SDK repo:
 - `files`: the sources declaring the public types, their bases and their options types. A base that
   none of them declares fails (but `ABC`, `Generic`, `Protocol`, `TypedDict` and `object`).
 - `types`: the types of each namespace. Each is compared on its own, so list the sync and the async
-  one.
+  one. `file:Type` reads the type from that file only (Rust's `Render` and `blocking::Render`).
 - `codes`: where the error codes are: `file:TypeAlias` in TypeScript, a module of upper-case
-  constants in Python.
+  constants in Python, elsewhere a file whose public string constants are all error codes.
 - `members` (optional): each local helper that is not a method of those types, as `file:symbol`; the
-  symbol must exist.
-- `params` (optional): an options type that is one param. Any other options type gives its fields.
+  symbol, a public function (a public method in Java and C#), must exist.
+- `params` (optional): an options type that is one param. Any other options type gives its public
+  fields. A param with no type is keyed by its name (Ruby's `**options`).
 - `localParams`: those of the contract's `localParams` the SDK takes.
 
 A non-empty `deprecated` fails: the census cannot check a deprecation yet.

@@ -1,0 +1,16 @@
+{
+	"sdk": "java",
+	"files": ["Client.java", "Models.java"],
+	"types": {
+		"render": ["Render", "RenderAsync"],
+		"documents": ["Documents"],
+		"auth": ["Auth"]
+	},
+	"members": {
+		"documents.verifyBytes": "Integrity.java:verifyBytes",
+		"documents.verifyFile": "Integrity.java:verifyFile"
+	},
+	"codes": ["PoliPageErrorCode.java"],
+	"params": { "ThumbnailOptions": "thumbnails", "RequestOption": "timeout" },
+	"localParams": ["timeout", "idempotencyKey"]
+}

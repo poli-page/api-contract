@@ -1,0 +1,16 @@
+{
+	"sdk": "ruby",
+	"files": ["client.rb"],
+	"types": {
+		"render": ["Render"],
+		"documents": ["Documents"],
+		"auth": ["Auth"]
+	},
+	"members": {
+		"documents.verifyBytes": "integrity.rb:verify_bytes",
+		"documents.verifyFile": "integrity.rb:verify_file"
+	},
+	"codes": ["errors.rb"],
+	"params": { "options": "thumbnails" },
+	"localParams": ["idempotencyKey"]
+}

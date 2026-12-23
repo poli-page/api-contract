@@ -26,7 +26,13 @@ HERE = Path(__file__).resolve().parent
 FORMAT_VERSION = 4
 
 try:
+    import tree_sitter_c_sharp
+    import tree_sitter_go
+    import tree_sitter_java
+    import tree_sitter_php
     import tree_sitter_python
+    import tree_sitter_ruby
+    import tree_sitter_rust
     import tree_sitter_typescript
     from tree_sitter import Language, Parser
 except ImportError as error:
@@ -37,8 +43,28 @@ except ImportError as error:
 SDKS = {
     'node': ('typescript', tree_sitter_typescript.language_typescript),
     'python': ('python', tree_sitter_python.language),
+    'go': ('go', tree_sitter_go.language),
+    'java': ('java', tree_sitter_java.language),
+    'csharp': ('csharp', tree_sitter_c_sharp.language),
+    'php': ('php', tree_sitter_php.language_php),
+    'ruby': ('ruby', tree_sitter_ruby.language),
+    'rust': ('rust', tree_sitter_rust.language),
 }
-SKIPPED_PARAMS = {'comment', 'keyword_separator', 'positional_separator'}
+# What a parameter list holds that the caller does not pass as a param.
+SKIPPED_PARAMS = {
+    'comment', 'keyword_separator', 'positional_separator', 'self_parameter', 'block_parameter',
+    'attribute_item',
+}
+# Words of an annotation that wrap the type, and name none.
+TYPE_WRAPPERS = {'None', 'Optional', 'null', 'undefined', 'Option', 'mut'}
+# The nodes that hold `public`, `private`, `static`... in one grammar or another.
+MODIFIERS = {
+    'accessibility_modifier', 'visibility_modifier', 'static_modifier', 'modifier', 'modifiers',
+}
+HIDING = {b'private', b'protected', b'internal'}
+RUBY_VISIBILITIES = {b'private', b'protected', b'public'}
+# Where a method's name is a constructor's; elsewhere such a method is an ordinary one.
+CONSTRUCTORS = {'node': 'constructor', 'ruby': 'initialize'}
 # Bases of the standard library: they hold no member of an SDK.
 STANDARD_BASES = {'ABC', 'Generic', 'Protocol', 'TypedDict', 'object'}
 
@@ -49,21 +75,82 @@ def fold(name, sdk):
     return folded.removesuffix('async') if sdk == 'csharp' else folded
 
 
+def short_name(text):
+    """`*models.Base[T]` is declared as `Base`."""
+    return re.split(r'\.|::|\\', re.split(r'[<\[(]', text)[0])[-1].strip(' *')
+
+
 def parameters(node):
-    """(name, annotation) of each parameter but the receiver, in either grammar.
+    """(name, annotation) of each parameter but the receiver, in any grammar.
 
     `node` is a parameter list, or the lone `identifier` of an arrow written `x => …`.
     """
-    for child in [node] if node.type == 'identifier' else node.named_children:
+    children = [node] if node.type == 'identifier' else node.named_children
+    # C# writes a `params` array straight in the list, with no `parameter` node of its own.
+    if node.child_by_field_name('name'):
+        children = [child for child in children if child.type == 'parameter'] + [node]
+    for child in children:
         if child.type in SKIPPED_PARAMS:
             continue
-        name = child.child_by_field_name('pattern') or child.child_by_field_name('name')
-        if name is None:
-            name = child if child.type == 'identifier' else child.named_children[0]
         annotation = child.child_by_field_name('type')
-        text = name.text.decode()
-        if text not in ('self', 'cls', 'this'):
-            yield text, annotation.text.decode() if annotation else ''
+        # Go declares several names at once: `a, b string`.
+        names = child.children_by_field_name('pattern') or child.children_by_field_name('name')
+        if child.type == 'spread_parameter':  # Java's `T... name` has no field at all.
+            annotation, declarator = child.named_children[-2:]
+            names = [declarator.child_by_field_name('name')]
+        elif not names:  # A bare `*` or `**` of Ruby names nothing.
+            names = [child] if child.type == 'identifier' else child.named_children[:1]
+        for name in names:
+            text = name.text.decode().lstrip('$')
+            if text not in ('self', 'cls', 'this'):
+                yield text, annotation.text.decode() if annotation else ''
+
+
+def modifiers(node):
+    words = set()
+    for child in node.children:
+        if child.type == 'modifiers':  # Java's holds its annotations too: they are named nodes.
+            words.update(word.type.encode() for word in child.children if not word.is_named)
+        elif child.type in MODIFIERS:
+            words.update(child.text.split())
+    return words
+
+
+def ruby_names(node):
+    """The names a call lists, `:a`, `"a"`, `%i[a]` or `[:a]`, not those in a method's body."""
+    if node.type in ('simple_symbol', 'string_content'):
+        yield node.text.lstrip(b':')
+    elif node.type not in ('method', 'singleton_method'):
+        children = node.named_children
+        # `private alias_method :new, :old` lists the new name alone.
+        if (call := node.child_by_field_name('method')) and call.text == b'alias_method':
+            children = node.child_by_field_name('arguments').named_children[:1]
+        for child in children:
+            yield from ruby_names(child)
+
+
+def ruby_hidden(method):
+    """Ruby has no visibility syntax: `private` is a call made while the class body runs."""
+    name = method.child_by_field_name('name').text
+    statement = method.parent.parent if method.parent.type == 'argument_list' else method
+    if method.type == 'singleton_method':  # No section hides `def self.x`.
+        return any(
+            call.text == b'private_class_method' and (each == statement or name in ruby_names(each))
+            for each in statement.parent.named_children
+            if (call := each.child_by_field_name('method'))
+        )
+    section = visibility = b'public'
+    for each in statement.parent.named_children:
+        call = each.child_by_field_name('method')  # None but in a call.
+        word = call.text if call else each.text
+        if each == statement:  # `private def x`, or else what the section says.
+            visibility = word if word in RUBY_VISIBILITIES else section
+        elif word in RUBY_VISIBILITIES:
+            if not each.child_by_field_name('arguments'):  # A bare `private` opens a section.
+                section = word
+            elif name in ruby_names(each):
+                visibility = word
+    return visibility != b'public'
 
 
 def literals(node):
@@ -77,6 +164,7 @@ class Source:
     """What the query of the language captures in the SDK's files."""
 
     def __init__(self, sdk, paths):
+        self.sdk = sdk
         query_name, grammar = SDKS[sdk]
         language = Language(grammar())
         query = language.query((HERE / 'queries' / f'{query_name}.scm').read_text(encoding='utf-8'))
@@ -84,6 +172,7 @@ class Source:
         self.methods = defaultdict(lambda: defaultdict(list))  # type: {method: its parameters}
         self.fields = defaultdict(set)
         self.bases = defaultdict(set)
+        self.aliases = defaultdict(set)
         self.codes = defaultdict(set)  # (file, type alias, or '' for a module): the codes
         self.symbols = set()  # (file, exported name)
         self.problems = []
@@ -100,35 +189,42 @@ class Source:
 
     def add(self, path, nodes):
         text = {name: node.text.decode() for name, node in nodes.items()}
+        owner = short_name(text.get('owner', ''))
+        # The declaration of a field or a constant, where its modifiers can rule it out.
+        words = modifiers(nodes['member']) if 'member' in nodes else set()
         if 'declared' in text:
-            self.declared[text['declared']] += 1
+            self.declared[short_name(text['declared'])] += 1
         elif 'method' in text:
-            name = text['method']
-            member = nodes['method'].parent
-            # An arrow given to a field typed as a function repeats the type's params, bare.
-            annotation = member.child_by_field_name('type')
-            if nodes['params'].parent.type == 'arrow_function' and annotation:
-                if any(child.type == 'function_type' for child in annotation.named_children):
-                    return
-            private = any(
-                child.type == 'accessibility_modifier' and child.text != b'public'
-                for child in member.children
-            )
-            if not (private or name.startswith('_') or name == 'constructor'):
-                self.methods[text['owner']][name] += parameters(nodes['params'])
+            self.add_method(owner, nodes['method'], nodes.get('params'))
         elif 'field' in text:
-            self.fields[text['owner']].add(text['field'])
+            if not words & {b'static', b'const'}:
+                self.fields[owner].add(text['field'])
         elif 'base' in text:
-            # `models.Base[T]` is declared as `Base`.
-            base = re.split(r'[<\[(]', text['base'])[0].split('.')[-1].strip()
-            self.bases[text['owner']].add(base)
+            self.bases[owner].add(short_name(text['base']))
+        elif 'renamed' in text:
+            name = text['renamed'].strip(':"\'')
+            if not name.startswith('_'):
+                self.aliases[owner].add(name)
         elif 'union' in text:
             self.codes[path, text['alias']].update(literals(nodes['union']))
         elif 'code' in text:
-            if text['code'].isupper():
-                self.codes[path, ''].add(text['value'])
-        else:
+            if not words & HIDING:
+                # C#'s `@"..."` has no content node to capture.
+                self.codes[path, ''].add(text['value'].strip('@"'))
+        elif not (self.sdk == 'ruby' and ruby_hidden(nodes['symbol'].parent)):
             self.symbols.add((path, text['symbol']))
+
+    def add_method(self, owner, node, params):
+        name = node.text.decode()
+        member = node.parent
+        # An arrow given to a field typed as a function repeats the type's params, bare.
+        annotation = member.child_by_field_name('type')
+        if params and params.parent.type == 'arrow_function' and annotation:
+            if any(child.type == 'function_type' for child in annotation.named_children):
+                return
+        hidden = modifiers(member) & HIDING or (self.sdk == 'ruby' and ruby_hidden(member))
+        if not (hidden or name.startswith('_') or name == CONSTRUCTORS.get(self.sdk)):
+            self.methods[owner][name] += parameters(params) if params else ()
 
     def lineage(self, name):
         """A type and its bases, the nearest first."""
@@ -142,6 +238,10 @@ class Source:
                 f'{each}: base {base} is not declared in the surface.map files'
                 for base in sorted(bases - STANDARD_BASES)
                 if base == each or not self.declared[base]
+            ]
+            self.problems += [
+                f'{each}: alias {name}: the census cannot check it'
+                for name in sorted(self.aliases.get(each, ()))
             ]
             names += sorted(bases - set(names))
         return names
@@ -160,10 +260,13 @@ def taken_params(signature, surface, source):
     """The contract params a signature takes, by folded name: an options type gives its fields."""
     taken = {}
     for name, annotation in signature:
-        words = re.findall(r'[A-Za-z_]\w*', re.sub(r'\w+\.', '', annotation))
-        types = set(words) - {'None', 'Optional', 'null', 'undefined'}
+        # Without its namespaces, and in Rust its lifetimes (`'a`).
+        lifetime = r"'\w+|" if surface['sdk'] == 'rust' else ''
+        bare = re.sub(lifetime + r'\w+(?:\.|::|\\)', '', annotation)
+        types = set(re.findall(r'[A-Za-z_]\w*', bare)) - TYPE_WRAPPERS
         type_name = types.pop() if len(types) == 1 else ''
-        mapped = surface.get('params', {}).get(type_name)
+        # A param with no annotation is mapped by its own name: Ruby's `**options`.
+        mapped = surface.get('params', {}).get(type_name or name)
         names = [mapped] if mapped else source.fields_of(type_name) or [name]
         taken.update((fold(each, surface['sdk']), each) for each in names)
     return taken
@@ -174,7 +277,8 @@ def param_problems(contract, surface, method, taken):
     required = [param['name'] for param in method['params']]
     if method['method'].startswith('render.'):
         required.append('idempotencyKey')
-    if sdk in contract['policy']['cancellationSdks']:
+    # Java cancels by interrupting the thread or cancelling the future: no param carries it.
+    if sdk != 'java' and sdk in contract['policy']['cancellationSdks']:
         required.append('signal')
     # Only a render method takes idempotencyKey: it is required there, extra elsewhere.
     optional = [name for name in surface.get('localParams', []) if name != 'idempotencyKey']
@@ -216,7 +320,11 @@ def method_problems(contract, surface, source):
         listed = of_namespace(members, namespace)
         # Each type on its own: a sync class never makes up for its async one.
         for type_name in type_names:
-            methods = source.methods_of(type_name)
+            # `file:Type` is read from that file only: Rust has a `Render` and a `blocking::Render`.
+            path, _, name = type_name.rpartition(':')
+            scope = Source(sdk, [path]) if path else source
+            methods = scope.methods_of(name)
+            problems += scope.problems
             if not methods:
                 problems.append(f'{type_name}: no method found in the surface.map files')
                 continue
@@ -291,7 +399,7 @@ def main():
     surface = read_json(args.surface)
     absent = {'sdk', 'files', 'types', 'codes'} - set(surface)
     if absent or surface['sdk'] not in SDKS:
-        parser.error(f'{args.surface}: needs files, types, codes and sdk ({" or ".join(SDKS)})')
+        parser.error(f'{args.surface}: needs files, types, codes and sdk (one of {", ".join(SDKS)})')
 
     problems = census(contract, surface)
     for problem in problems:
@@ -317,6 +425,47 @@ class SelfTest(unittest.TestCase):
             'RenderAsync: extra method render.fake_method',
             'RenderAsync: render.pdf: extra param fake_field',
             'RenderAsync: render.pdfStream: extra param fake_field',
+            'codes: extra FAKE_CODE',
+        ],
+        'go': [
+            'Render: extra method render.FakeMethod',
+            'Render: render.pdf: extra param FakeField',
+            'Render: render.pdfStream: extra param FakeField',
+            'codes: extra FAKE_CODE',
+        ],
+        'java': [
+            'Render: extra method render.fakeMethod',
+            'Render: render.pdf: extra param fakeField',
+            'Render: render.pdfStream: extra param fakeField',
+            'RenderAsync: render.pdf: extra param fakeField',
+            'RenderAsync: render.pdfStream: extra param fakeField',
+            'codes: extra FAKE_CODE',
+        ],
+        'csharp': [
+            'Render: extra method render.FakeMethod',
+            'Render: render.pdf: extra param FakeField',
+            'Render: render.pdfStream: extra param FakeField',
+            'codes: extra FAKE_CODE',
+        ],
+        'php': [
+            'Render: extra method render.fakeMethod',
+            'Render: render.pdf: extra param fakeField',
+            'Render: render.pdfStream: extra param fakeField',
+            'codes: extra FAKE_CODE',
+        ],
+        'ruby': [
+            'Render: extra method render.fake_method',
+            'Render: render.pdf: extra param fake_field',
+            'Render: render.pdfStream: extra param fake_field',
+            'codes: extra FAKE_CODE',
+        ],
+        'rust': [
+            'src/client.rs:Render: extra method render.fake_method',
+            'src/client.rs:Render: render.pdf: extra param fake_field',
+            'src/client.rs:Render: render.pdfStream: extra param fake_field',
+            'src/blocking.rs:Render: extra method render.fake_method',
+            'src/blocking.rs:Render: render.pdf: extra param fake_field',
+            'src/blocking.rs:Render: render.pdfStream: extra param fake_field',
             'codes: extra FAKE_CODE',
         ],
     }
@@ -477,6 +626,10 @@ class SelfTest(unittest.TestCase):
                     for sdk_type, method in renders
                 ],
             ),
+            'single-quoted forward references': (
+                {'edits': [('canary/client.py', '"RenderInput"', "'RenderInput'")]},
+                [],
+            ),
             'no timeout': (
                 {'edits': [('canary/models.py', '    timeout: NotRequired[float]\n', '')]},
                 [],
@@ -498,6 +651,183 @@ class SelfTest(unittest.TestCase):
             with self.subTest(name):
                 self.assert_problems(self.check('python', **change), *problems)
 
+    def test_other_languages(self):
+        def edits(file, old, new):
+            return {'edits': [(file, old, new)]}
+
+        def undeclared(owner):
+            return [f'{owner}: base Missing is not declared in the surface.map files']
+
+        def gone(helper):
+            return [f'surface.map: members: documents.{helper} does not exist']
+
+        def unmapped(canary, owner, field, *more):
+            """Without its `params` mapping, an options type gives its public instance fields."""
+            path = HERE / 'canary' / canary / 'surface.map'
+            params = json.loads(path.read_text(encoding='utf-8'))['params']
+            del params['ThumbnailOptions']
+            problems = ['missing param thumbnails', *(f'extra param {f}' for f in (field, *more))]
+            return (
+                canary, 'an options type without its param mapping',
+                {'surface': {'params': params}},
+                [f'{owner}: documents.thumbnails: {problem}' for problem in problems],
+            )
+
+        go_identified = (
+            'type identified struct{}\n\nfunc (identified) Whoami('
+            'ctx context.Context, opts ...option.RequestOption) error { return nil }\n'
+        )
+        go_interfaces = (
+            'type identified interface{ whoer }\n\ntype whoer interface {\n'
+            '\tWhoami(context.Context, ...option.RequestOption) error\n\tforget()\n}\n'
+        )
+        go_members = {
+            'documents.verifyBytes': 'fs.go:verifyBytes',
+            'documents.verifyFile': 'fs.go:VerifyFile',
+        }
+        cases = [
+            unmapped('go', 'Documents', 'Width'),
+            unmapped('java', 'Documents', 'width'),
+            unmapped('csharp', 'Documents', 'Width'),
+            unmapped('php', 'Documents', 'width'),
+            unmapped('rust', 'src/client.rs:Documents', 'width'),
+            (
+                'csharp', 'a public field',
+                {**unmapped('csharp', '', '')[2], 'edits': [
+                    ('Models.cs', 'internal int Retries;', 'public int Height;'),
+                ]},
+                unmapped('csharp', 'Documents', 'Width', 'Height')[3],
+            ),
+            (
+                'go', 'several names in one declaration',
+                edits('client.go', 'id string, options', 'id, retries string, options'),
+                ['Documents: documents.thumbnails: extra param retries'],
+            ),
+            (
+                'go', 'embedded interfaces, with unnamed and unexported members',
+                edits('client.go', go_identified, go_interfaces),
+                [],
+            ),
+            (
+                'go', 'an embedded type in no listed file',
+                edits('client.go', '{ *identified }', '{\n\t*identified\n\tother.Missing\n}'),
+                undeclared('Auth'),
+            ),
+            (
+                'go', 'an unexported helper',
+                {
+                    **edits('fs.go', 'func VerifyBytes', 'func verifyBytes'),
+                    'surface': {'members': go_members},
+                },
+                gone('verifyBytes: fs.go:verifyBytes'),
+            ),
+            (
+                'java', 'a public method of the superclass',
+                edits('Client.java', 'protected void retry', 'public void retry'),
+                ['Render: extra method render.retry'],
+            ),
+            (
+                'java', 'an interface in no listed file',
+                edits('Client.java', 'implements Thumbnails', 'implements Thumbnails, Missing'),
+                undeclared('Documents'),
+            ),
+            (
+                'java', 'a parent interface in no listed file',
+                edits('Client.java', 'interface Thumbnails', 'interface Thumbnails extends Missing'),
+                undeclared('Thumbnails'),
+            ),
+            (
+                'java', 'constants of an interface',
+                {'edits': [
+                    ('PoliPageErrorCode.java', 'final class', 'interface'),
+                    (
+                        'PoliPageErrorCode.java', 'public static final String NOT_FOUND',
+                        'String NOT_FOUND',
+                    ),
+                    (
+                        'PoliPageErrorCode.java',
+                        '  private static final String PREFIX = "poli";\n', '',
+                    ),
+                ]},
+                [],
+            ),
+            (
+                'java', 'a helper that is not public',
+                edits('Integrity.java', 'public static VerifyResult verifyB', 'static VerifyResult verifyB'),
+                gone('verifyBytes: Integrity.java:verifyBytes'),
+            ),
+            (
+                'csharp', 'a public method of the superclass',
+                edits('Client.cs', 'protected void Count', 'public void Count'),
+                ['Render: extra method render.Count'],
+            ),
+            (
+                'csharp', 'a helper that is not public',
+                edits('Integrity.cs', 'public static Task<VerifyResult> VerifyB',
+                      'internal static Task<VerifyResult> VerifyB'),
+                gone('verifyBytes: Integrity.cs:VerifyBytesAsync'),
+            ),
+            (
+                'php', 'a public method of the superclass',
+                edits('Client.php', 'protected function retry', 'public function retry'),
+                ['Render: extra method render.retry'],
+            ),
+            (
+                'php', 'an interface in no listed file',
+                edits('Client.php', 'class Documents', 'class Documents implements \\Sdk\\Missing'),
+                undeclared('Documents'),
+            ),
+            (
+                'ruby', 'a public method of the superclass',
+                edits('client.rb', '    private\n\n    def sleep_for', '    def sleep_for'),
+                ['Render: extra method render.sleep_for'],
+            ),
+            ('ruby', 'a prepended module', edits('client.rb', 'include ', 'prepend '), []),
+            (
+                'ruby', 'a compact class name',
+                edits('client.rb', 'class Calls\n', 'class Canary::Calls\n'),
+                [],
+            ),
+            (
+                'ruby', 'a method given to another call than a visibility',
+                edits('client.rb', 'def whoami', 'memoize def whoami'),
+                [],
+            ),
+            (
+                'ruby', 'a setter',
+                edits('client.rb', 'def whoami', 'def key=(key) = key\n\n    def whoami'),
+                ['Auth: extra method auth.key='],
+            ),
+            (
+                'rust', 'a generic impl and an attribute on a param',
+                {'edits': [
+                    ('src/client.rs', 'impl Documents {', "impl<'a> Documents<'a> {"),
+                    ('src/client.rs', 'id: &str', '#[allow(unused)] id: &str'),
+                ]},
+                [],
+            ),
+            (
+                'rust', 'a helper that is not public',
+                edits('src/fs.rs', 'pub async fn verify_bytes', 'pub(crate) async fn verify_bytes'),
+                gone('verifyBytes: src/fs.rs:verify_bytes'),
+            ),
+            (
+                'rust', 'a type file that is gone',
+                {'surface': {'types': {
+                    'render': ['src/gone.rs:Render'],
+                    'documents': ['src/client.rs:Documents'],
+                    'auth': ['src/client.rs:Auth'],
+                }}},
+                [
+                    'surface.map: no file src/gone.rs',
+                    'src/gone.rs:Render: no method found in the surface.map files',
+                ],
+            ),
+        ]
+        for canary, name, change, problems in cases:
+            with self.subTest(f'{canary}: {name}'):
+                self.assert_problems(self.check(canary, **change), *problems)
+
     def test_fold(self):
         for name, sdk in (
             ('pdf_stream', 'python'), ('async_pdf_stream', 'python'),
@@ -508,7 +838,7 @@ class SelfTest(unittest.TestCase):
         self.assertEqual(fold('pdfStreamAsync', 'node'), 'pdfstreamasync')
 
     def test_usage_errors(self):
-        needs = 'sdk (node or python)'
+        needs = 'sdk (one of node, python, go, java, csharp, php, ruby, rust)'
         newer = FORMAT_VERSION + 1
         for name, change, status, message in (
             ('an unknown sdk', {'surface': {'sdk': 'cobol'}}, 2, needs),
