@@ -50,6 +50,9 @@ SDKS = {
     'ruby': ('ruby', tree_sitter_ruby.language),
     'rust': ('rust', tree_sitter_rust.language),
 }
+# Per SDK, the methods a namespace type may have besides the contract's: neither extra when there
+# nor missing when not. Java's `downloadPdf` cannot be on its descriptor, a record with no client.
+ALLOWED_METHODS = {'java': {'documents.downloadPdf'}}
 # What a parameter list holds that the caller does not pass as a param.
 SKIPPED_PARAMS = {
     'comment', 'keyword_separator', 'positional_separator', 'self_parameter', 'block_parameter',
@@ -337,7 +340,8 @@ def method_problems(contract, surface, source):
             for name in methods:
                 key = fold(name, sdk)
                 if key not in expected:
-                    problems.append(f'{type_name}: extra method {namespace}.{name}')
+                    if f'{namespace}.{name}' not in ALLOWED_METHODS.get(sdk, ()):
+                        problems.append(f'{type_name}: extra method {namespace}.{name}')
                 elif expected[key] in routes:
                     taken = taken_params(methods[name], surface, source)
                     problems += [

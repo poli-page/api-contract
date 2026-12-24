@@ -177,7 +177,8 @@ commit carries a stable tag (`vX.Y.0`): fail the job on a file missing at any ot
 ## `census/`
 
 The check that an SDK's public methods, params and error codes are those of the contract, nothing
-missing and nothing extra (Python 3.9+). Download the whole directory at the pinned commit, next to
+missing and nothing extra (Python 3.9+). The one exception: Java's `documents` types may have
+`downloadPdf`, its descriptor's helper. Download the whole directory at the pinned commit, next to
 `contract.json`, then run from the SDK's repo root, with `POLI_CONTRACT` naming that
 `contract.json`:
 

@@ -34,7 +34,11 @@ public interface RenderAsync {
   private void send() {}
 }
 
-public final class Documents implements Thumbnails {}
+public final class Documents implements Thumbnails {
+  public byte[] downloadPdf(DocumentDescriptor descriptor) {
+    return null;
+  }
+}
 
 public interface Thumbnails {
   default List<Thumbnail> thumbnails(String id) {
