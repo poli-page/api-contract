@@ -4697,67 +4697,6 @@
           {
             "attempt": 1,
             "type": "request"
-          }
-        ],
-        "requests": [
-          {
-            "auth": "bearer",
-            "idempotencyKey": "stable",
-            "json": {},
-            "method": "POST",
-            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
-          }
-        ],
-        "result": {
-          "error": {
-            "code": "OVERAGE_CAP_EXCEEDED",
-            "isAuthError": false,
-            "isNetworkError": false,
-            "isRateLimitError": true,
-            "isValidationError": false,
-            "message": "OVERAGE_CAP_EXCEEDED from case error.documents.thumbnails.429.overage-cap-exceeded",
-            "requestId": "req_error.documents.thumbnails.429.overage-cap-exceeded_1",
-            "retryable": false,
-            "status": 429
-          },
-          "ok": false
-        }
-      },
-      "id": "error.documents.thumbnails.429.overage-cap-exceeded",
-      "kind": "sdk",
-      "options": {
-        "maxRetries": 2,
-        "retryDelayMs": 20,
-        "timeoutMs": 1000
-      },
-      "responses": [
-        {
-          "headers": {
-            "Retry-After": "3600",
-            "x-request-id": "req_error.documents.thumbnails.429.overage-cap-exceeded_1"
-          },
-          "json": {
-            "detail": "OVERAGE_CAP_EXCEEDED from case error.documents.thumbnails.429.overage-cap-exceeded",
-            "error": "OVERAGE_CAP_EXCEEDED",
-            "requestId": "req_error.documents.thumbnails.429.overage-cap-exceeded_1"
-          },
-          "status": 429
-        }
-      ],
-      "title": "documents.thumbnails gets 429 OVERAGE_CAP_EXCEEDED"
-    },
-    {
-      "call": {
-        "args": [
-          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
-        ],
-        "method": "documents.thumbnails"
-      },
-      "expect": {
-        "events": [
-          {
-            "attempt": 1,
-            "type": "request"
           },
           {
             "attempt": 2,
@@ -24281,7 +24220,6 @@
       "error.render.document.410.organization-purged"
     ],
     "OVERAGE_CAP_EXCEEDED": [
-      "error.documents.thumbnails.429.overage-cap-exceeded",
       "error.render.document.429.overage-cap-exceeded",
       "error.render.pdf.429.overage-cap-exceeded",
       "error.render.pdf-stream.429.overage-cap-exceeded",
@@ -24624,7 +24562,6 @@
       "error.documents.thumbnails.410.document-gone",
       "error.documents.thumbnails.410.organization-purged",
       "error.documents.thumbnails.413.document-too-large",
-      "error.documents.thumbnails.429.overage-cap-exceeded",
       "error.documents.thumbnails.429.rate-limit-exceeded",
       "error.documents.thumbnails.500.internal-error",
       "error.documents.thumbnails.500.storage-error",
@@ -24651,7 +24588,6 @@
       "error.documents.thumbnails.410.document-gone",
       "error.documents.thumbnails.410.organization-purged",
       "error.documents.thumbnails.413.document-too-large",
-      "error.documents.thumbnails.429.overage-cap-exceeded",
       "error.documents.thumbnails.429.rate-limit-exceeded",
       "error.documents.thumbnails.500.internal-error",
       "error.documents.thumbnails.500.storage-error",
@@ -25785,12 +25721,6 @@
       "method": "POST",
       "route": "/v1/documents/:id/thumbnails",
       "status": 413
-    },
-    {
-      "code": "OVERAGE_CAP_EXCEEDED",
-      "method": "POST",
-      "route": "/v1/documents/:id/thumbnails",
-      "status": 429
     },
     {
       "code": "RATE_LIMIT_EXCEEDED",

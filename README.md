@@ -169,10 +169,10 @@ error.
 
 A stable tag never moves, so one cut before a check does not have it. A release pinned to a
 stable tag without `check-consumer.py` or `census/` skips the check the tag lacks. That release goes
-out without it, unless `main` ran it on the released commit: a release cut from a branch may start
-at a commit whose own pin predates the check. Skip only when the file is missing and the pinned
-commit carries a stable tag (`vX.Y.0`): fail the job on a file missing at any other pin, as on a
-`main` following `develop`, and on any other download error.
+out without it, unless `main` ran it on the commit the release starts from, whose own pin may
+predate the check too. Skip only when the file is missing and the pinned commit carries a stable tag
+(`vX.Y.0`): fail the job on a file missing at any other pin, as on a `main` following `develop`, and
+on any other download error.
 
 ## `census/`
 
