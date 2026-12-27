@@ -4697,6 +4697,66 @@
           {
             "attempt": 1,
             "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {},
+            "method": "POST",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "UNSUPPORTED_FEATURE",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "UNSUPPORTED_FEATURE from case error.documents.thumbnails.422.unsupported-feature",
+            "requestId": "req_error.documents.thumbnails.422.unsupported-feature_1",
+            "retryable": false,
+            "status": 422
+          },
+          "ok": false
+        }
+      },
+      "id": "error.documents.thumbnails.422.unsupported-feature",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.documents.thumbnails.422.unsupported-feature_1"
+          },
+          "json": {
+            "detail": "UNSUPPORTED_FEATURE from case error.documents.thumbnails.422.unsupported-feature",
+            "error": "UNSUPPORTED_FEATURE",
+            "requestId": "req_error.documents.thumbnails.422.unsupported-feature_1"
+          },
+          "status": 422
+        }
+      ],
+      "title": "documents.thumbnails gets 422 UNSUPPORTED_FEATURE"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.thumbnails"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
           },
           {
             "attempt": 2,
@@ -8280,6 +8340,78 @@
         }
       ],
       "title": "render.preview gets 413 RENDER_BODY_TOO_LARGE"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.preview"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/preview"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "UNSUPPORTED_FEATURE",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "UNSUPPORTED_FEATURE from case error.render.preview.422.unsupported-feature",
+            "requestId": "req_error.render.preview.422.unsupported-feature_1",
+            "retryable": false,
+            "status": 422
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.preview.422.unsupported-feature",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.preview.422.unsupported-feature_1"
+          },
+          "json": {
+            "detail": "UNSUPPORTED_FEATURE from case error.render.preview.422.unsupported-feature",
+            "error": "UNSUPPORTED_FEATURE",
+            "requestId": "req_error.render.preview.422.unsupported-feature_1"
+          },
+          "status": 422
+        }
+      ],
+      "title": "render.preview gets 422 UNSUPPORTED_FEATURE"
     },
     {
       "call": {
@@ -13472,6 +13604,222 @@
         }
       ],
       "title": "render.pdfStream gets 413 RENDER_BODY_TOO_LARGE"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.document"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "UNSUPPORTED_FEATURE",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "UNSUPPORTED_FEATURE from case error.render.document.422.unsupported-feature",
+            "requestId": "req_error.render.document.422.unsupported-feature_1",
+            "retryable": false,
+            "status": 422
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.document.422.unsupported-feature",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.document.422.unsupported-feature_1"
+          },
+          "json": {
+            "detail": "UNSUPPORTED_FEATURE from case error.render.document.422.unsupported-feature",
+            "error": "UNSUPPORTED_FEATURE",
+            "requestId": "req_error.render.document.422.unsupported-feature_1"
+          },
+          "status": 422
+        }
+      ],
+      "title": "render.document gets 422 UNSUPPORTED_FEATURE"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdf"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "UNSUPPORTED_FEATURE",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "UNSUPPORTED_FEATURE from case error.render.pdf.422.unsupported-feature",
+            "requestId": "req_error.render.pdf.422.unsupported-feature_1",
+            "retryable": false,
+            "status": 422
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf.422.unsupported-feature",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf.422.unsupported-feature_1"
+          },
+          "json": {
+            "detail": "UNSUPPORTED_FEATURE from case error.render.pdf.422.unsupported-feature",
+            "error": "UNSUPPORTED_FEATURE",
+            "requestId": "req_error.render.pdf.422.unsupported-feature_1"
+          },
+          "status": 422
+        }
+      ],
+      "title": "render.pdf gets 422 UNSUPPORTED_FEATURE"
+    },
+    {
+      "call": {
+        "args": [
+          {
+            "data": {
+              "invoiceNumber": "INV-001"
+            },
+            "project": "billing",
+            "template": "invoice"
+          }
+        ],
+        "method": "render.pdfStream"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "invoiceNumber": "INV-001"
+              },
+              "project": "billing",
+              "template": "invoice"
+            },
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "UNSUPPORTED_FEATURE",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "UNSUPPORTED_FEATURE from case error.render.pdf-stream.422.unsupported-feature",
+            "requestId": "req_error.render.pdf-stream.422.unsupported-feature_1",
+            "retryable": false,
+            "status": 422
+          },
+          "ok": false
+        }
+      },
+      "id": "error.render.pdf-stream.422.unsupported-feature",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_error.render.pdf-stream.422.unsupported-feature_1"
+          },
+          "json": {
+            "detail": "UNSUPPORTED_FEATURE from case error.render.pdf-stream.422.unsupported-feature",
+            "error": "UNSUPPORTED_FEATURE",
+            "requestId": "req_error.render.pdf-stream.422.unsupported-feature_1"
+          },
+          "status": 422
+        }
+      ],
+      "title": "render.pdfStream gets 422 UNSUPPORTED_FEATURE"
     },
     {
       "call": {
@@ -23645,6 +23993,46 @@
       "expect": {
         "contentType": "application/json",
         "json": {
+          "code": "UNSUPPORTED_FEATURE",
+          "message": "UNSUPPORTED_FEATURE from case impl.unsupported-feature",
+          "requestId": "req_impl.unsupported-feature_1",
+          "status": 422
+        },
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "method": "POST",
+            "path": "/v1/render"
+          }
+        ],
+        "status": 422
+      },
+      "id": "impl.unsupported-feature",
+      "kind": "impl",
+      "request": {
+        "method": "POST",
+        "path": "/documents"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_impl.unsupported-feature_1"
+          },
+          "json": {
+            "detail": "UNSUPPORTED_FEATURE from case impl.unsupported-feature",
+            "error": "UNSUPPORTED_FEATURE",
+            "requestId": "req_impl.unsupported-feature_1"
+          },
+          "status": 422
+        }
+      ],
+      "title": "POST /documents answers 422 UNSUPPORTED_FEATURE"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "json": {
           "code": "RATE_LIMIT_EXCEEDED",
           "message": "RATE_LIMIT_EXCEEDED from case impl.rate-limit-exceeded",
           "requestId": "req_impl.rate-limit-exceeded_3",
@@ -24340,6 +24728,13 @@
     "THUMBNAILS_NOT_AVAILABLE": [
       "error.documents.thumbnails.403.thumbnails-not-available"
     ],
+    "UNSUPPORTED_FEATURE": [
+      "error.documents.thumbnails.422.unsupported-feature",
+      "error.render.preview.422.unsupported-feature",
+      "error.render.document.422.unsupported-feature",
+      "error.render.pdf.422.unsupported-feature",
+      "error.render.pdf-stream.422.unsupported-feature"
+    ],
     "VALIDATION_ERROR": [
       "error.documents.delete.400.validation-error",
       "error.documents.get.400.validation-error",
@@ -24562,6 +24957,7 @@
       "error.documents.thumbnails.410.document-gone",
       "error.documents.thumbnails.410.organization-purged",
       "error.documents.thumbnails.413.document-too-large",
+      "error.documents.thumbnails.422.unsupported-feature",
       "error.documents.thumbnails.429.rate-limit-exceeded",
       "error.documents.thumbnails.500.internal-error",
       "error.documents.thumbnails.500.storage-error",
@@ -24588,6 +24984,7 @@
       "error.documents.thumbnails.410.document-gone",
       "error.documents.thumbnails.410.organization-purged",
       "error.documents.thumbnails.413.document-too-large",
+      "error.documents.thumbnails.422.unsupported-feature",
       "error.documents.thumbnails.429.rate-limit-exceeded",
       "error.documents.thumbnails.500.internal-error",
       "error.documents.thumbnails.500.storage-error",
@@ -24660,6 +25057,7 @@
       "error.render.document.410.organization-purged",
       "error.render.document.413.document-too-large",
       "error.render.document.413.render-body-too-large",
+      "error.render.document.422.unsupported-feature",
       "error.render.document.429.overage-cap-exceeded",
       "error.render.document.429.quota-exceeded",
       "error.render.document.429.rate-limit-exceeded",
@@ -24713,6 +25111,7 @@
       "error.render.document.410.organization-purged",
       "error.render.document.413.document-too-large",
       "error.render.document.413.render-body-too-large",
+      "error.render.document.422.unsupported-feature",
       "error.render.document.429.overage-cap-exceeded",
       "error.render.document.429.quota-exceeded",
       "error.render.document.429.rate-limit-exceeded",
@@ -24781,6 +25180,7 @@
       "error.render.document.410.organization-purged",
       "error.render.document.413.document-too-large",
       "error.render.document.413.render-body-too-large",
+      "error.render.document.422.unsupported-feature",
       "error.render.document.429.overage-cap-exceeded",
       "error.render.document.429.quota-exceeded",
       "error.render.document.429.rate-limit-exceeded",
@@ -24833,6 +25233,7 @@
       "error.render.document.410.organization-purged",
       "error.render.document.413.document-too-large",
       "error.render.document.413.render-body-too-large",
+      "error.render.document.422.unsupported-feature",
       "error.render.document.429.overage-cap-exceeded",
       "error.render.document.429.quota-exceeded",
       "error.render.document.429.rate-limit-exceeded",
@@ -24879,6 +25280,7 @@
       "error.render.pdf.404.template-not-found",
       "error.render.pdf.413.document-too-large",
       "error.render.pdf.413.render-body-too-large",
+      "error.render.pdf.422.unsupported-feature",
       "error.render.pdf.429.overage-cap-exceeded",
       "error.render.pdf.429.quota-exceeded",
       "error.render.pdf.429.rate-limit-exceeded",
@@ -24913,6 +25315,7 @@
       "error.render.pdf.404.template-not-found",
       "error.render.pdf.413.document-too-large",
       "error.render.pdf.413.render-body-too-large",
+      "error.render.pdf.422.unsupported-feature",
       "error.render.pdf.429.overage-cap-exceeded",
       "error.render.pdf.429.quota-exceeded",
       "error.render.pdf.429.rate-limit-exceeded",
@@ -24959,6 +25362,7 @@
       "error.render.pdf.404.template-not-found",
       "error.render.pdf.413.document-too-large",
       "error.render.pdf.413.render-body-too-large",
+      "error.render.pdf.422.unsupported-feature",
       "error.render.pdf.429.overage-cap-exceeded",
       "error.render.pdf.429.quota-exceeded",
       "error.render.pdf.429.rate-limit-exceeded",
@@ -24993,6 +25397,7 @@
       "error.render.pdf.404.template-not-found",
       "error.render.pdf.413.document-too-large",
       "error.render.pdf.413.render-body-too-large",
+      "error.render.pdf.422.unsupported-feature",
       "error.render.pdf.429.overage-cap-exceeded",
       "error.render.pdf.429.quota-exceeded",
       "error.render.pdf.429.rate-limit-exceeded",
@@ -25027,6 +25432,7 @@
       "error.render.pdf-stream.404.template-not-found",
       "error.render.pdf-stream.413.document-too-large",
       "error.render.pdf-stream.413.render-body-too-large",
+      "error.render.pdf-stream.422.unsupported-feature",
       "error.render.pdf-stream.429.overage-cap-exceeded",
       "error.render.pdf-stream.429.quota-exceeded",
       "error.render.pdf-stream.429.rate-limit-exceeded",
@@ -25057,6 +25463,7 @@
       "error.render.pdf-stream.404.template-not-found",
       "error.render.pdf-stream.413.document-too-large",
       "error.render.pdf-stream.413.render-body-too-large",
+      "error.render.pdf-stream.422.unsupported-feature",
       "error.render.pdf-stream.429.overage-cap-exceeded",
       "error.render.pdf-stream.429.quota-exceeded",
       "error.render.pdf-stream.429.rate-limit-exceeded",
@@ -25099,6 +25506,7 @@
       "error.render.pdf-stream.404.template-not-found",
       "error.render.pdf-stream.413.document-too-large",
       "error.render.pdf-stream.413.render-body-too-large",
+      "error.render.pdf-stream.422.unsupported-feature",
       "error.render.pdf-stream.429.overage-cap-exceeded",
       "error.render.pdf-stream.429.quota-exceeded",
       "error.render.pdf-stream.429.rate-limit-exceeded",
@@ -25129,6 +25537,7 @@
       "error.render.pdf-stream.404.template-not-found",
       "error.render.pdf-stream.413.document-too-large",
       "error.render.pdf-stream.413.render-body-too-large",
+      "error.render.pdf-stream.422.unsupported-feature",
       "error.render.pdf-stream.429.overage-cap-exceeded",
       "error.render.pdf-stream.429.quota-exceeded",
       "error.render.pdf-stream.429.rate-limit-exceeded",
@@ -25165,6 +25574,7 @@
       "error.render.preview.410.organization-purged",
       "error.render.preview.413.document-too-large",
       "error.render.preview.413.render-body-too-large",
+      "error.render.preview.422.unsupported-feature",
       "error.render.preview.429.rate-limit-exceeded",
       "error.render.preview.500.internal-error",
       "error.render.preview.500.storage-error",
@@ -25200,6 +25610,7 @@
       "error.render.preview.410.organization-purged",
       "error.render.preview.413.document-too-large",
       "error.render.preview.413.render-body-too-large",
+      "error.render.preview.422.unsupported-feature",
       "error.render.preview.429.rate-limit-exceeded",
       "error.render.preview.500.internal-error",
       "error.render.preview.500.storage-error",
@@ -25247,6 +25658,7 @@
       "error.render.preview.410.organization-purged",
       "error.render.preview.413.document-too-large",
       "error.render.preview.413.render-body-too-large",
+      "error.render.preview.422.unsupported-feature",
       "error.render.preview.429.rate-limit-exceeded",
       "error.render.preview.500.internal-error",
       "error.render.preview.500.storage-error",
@@ -25282,6 +25694,7 @@
       "error.render.preview.410.organization-purged",
       "error.render.preview.413.document-too-large",
       "error.render.preview.413.render-body-too-large",
+      "error.render.preview.422.unsupported-feature",
       "error.render.preview.429.rate-limit-exceeded",
       "error.render.preview.500.internal-error",
       "error.render.preview.500.storage-error",
@@ -25723,6 +26136,12 @@
       "status": 413
     },
     {
+      "code": "UNSUPPORTED_FEATURE",
+      "method": "POST",
+      "route": "/v1/documents/:id/thumbnails",
+      "status": 422
+    },
+    {
       "code": "RATE_LIMIT_EXCEEDED",
       "method": "POST",
       "route": "/v1/documents/:id/thumbnails",
@@ -26003,6 +26422,12 @@
       "method": "POST",
       "route": "/v1/preview",
       "status": 413
+    },
+    {
+      "code": "UNSUPPORTED_FEATURE",
+      "method": "POST",
+      "route": "/v1/preview",
+      "status": 422
     },
     {
       "code": "RATE_LIMIT_EXCEEDED",
@@ -26189,6 +26614,12 @@
       "method": "POST",
       "route": "/v1/render",
       "status": 413
+    },
+    {
+      "code": "UNSUPPORTED_FEATURE",
+      "method": "POST",
+      "route": "/v1/render",
+      "status": 422
     },
     {
       "code": "OVERAGE_CAP_EXCEEDED",
@@ -26350,6 +26781,7 @@
       "TEMPLATE_NOT_FOUND": 404,
       "TEMPLATE_UNSAFE": 400,
       "THUMBNAILS_NOT_AVAILABLE": 403,
+      "UNSUPPORTED_FEATURE": 422,
       "VALIDATION_ERROR": 400
     },
     "cancellationSdks": [
