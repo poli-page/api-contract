@@ -22925,6 +22925,13 @@
           {
             "auth": "bearer",
             "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "name": "SDK Demo"
+              },
+              "project": "getting-started",
+              "template": "welcome"
+            },
             "method": "POST",
             "path": "/v1/render"
           },
@@ -22993,6 +23000,13 @@
           {
             "auth": "bearer",
             "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "name": "SDK Demo"
+              },
+              "project": "getting-started",
+              "template": "welcome"
+            },
             "method": "POST",
             "path": "/v1/render"
           },
@@ -23086,6 +23100,13 @@
           {
             "auth": "bearer",
             "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "name": "SDK Demo"
+              },
+              "project": "getting-started",
+              "template": "welcome"
+            },
             "method": "POST",
             "path": "/v1/render"
           }
@@ -23140,6 +23161,13 @@
           {
             "auth": "bearer",
             "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "name": "SDK Demo"
+              },
+              "project": "getting-started",
+              "template": "welcome"
+            },
             "method": "POST",
             "path": "/v1/preview"
           }
@@ -23268,6 +23296,7 @@
           {
             "auth": "bearer",
             "idempotencyKey": "stable",
+            "json": {},
             "method": "POST",
             "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
           }
@@ -23601,6 +23630,11 @@
           {
             "auth": "bearer",
             "idempotencyKey": "stable",
+            "json": {
+              "data": {},
+              "project": "getting-started",
+              "template": "does-not-exist"
+            },
             "method": "POST",
             "path": "/v1/render"
           }
@@ -23627,6 +23661,27 @@
         }
       ],
       "title": "GET /errors/not-found answers 404 TEMPLATE_NOT_FOUND with its requestId"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "json": {
+          "code": "VALIDATION_ERROR",
+          "message": "width must be an integer",
+          "requestId": null,
+          "status": 400
+        },
+        "requests": [],
+        "status": 400
+      },
+      "id": "impl.documents-thumbnails-invalid-width",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails?width=abc"
+      },
+      "responses": [],
+      "title": "GET /documents/{id}/thumbnails answers 400 to a width that is not an integer"
     },
     {
       "expect": {
@@ -23802,6 +23857,13 @@
           {
             "auth": "bearer",
             "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "name": "SDK Demo"
+              },
+              "project": "getting-started",
+              "template": "welcome"
+            },
             "method": "POST",
             "path": "/v1/render"
           }
@@ -23962,6 +24024,13 @@
           {
             "auth": "bearer",
             "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "name": "SDK Demo"
+              },
+              "project": "getting-started",
+              "template": "welcome"
+            },
             "method": "POST",
             "path": "/v1/preview"
           }
@@ -24002,6 +24071,13 @@
           {
             "auth": "bearer",
             "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "name": "SDK Demo"
+              },
+              "project": "getting-started",
+              "template": "welcome"
+            },
             "method": "POST",
             "path": "/v1/render"
           }
@@ -24042,18 +24118,21 @@
           {
             "auth": "bearer",
             "idempotencyKey": "stable",
+            "json": {},
             "method": "POST",
             "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
           },
           {
             "auth": "bearer",
             "idempotencyKey": "stable",
+            "json": {},
             "method": "POST",
             "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
           },
           {
             "auth": "bearer",
             "idempotencyKey": "stable",
+            "json": {},
             "method": "POST",
             "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
           }
@@ -24233,18 +24312,39 @@
           {
             "auth": "bearer",
             "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "name": "SDK Demo"
+              },
+              "project": "getting-started",
+              "template": "welcome"
+            },
             "method": "POST",
             "path": "/v1/render"
           },
           {
             "auth": "bearer",
             "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "name": "SDK Demo"
+              },
+              "project": "getting-started",
+              "template": "welcome"
+            },
             "method": "POST",
             "path": "/v1/render"
           },
           {
             "auth": "bearer",
             "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "name": "SDK Demo"
+              },
+              "project": "getting-started",
+              "template": "welcome"
+            },
             "method": "POST",
             "path": "/v1/render"
           }
@@ -24307,6 +24407,13 @@
           {
             "auth": "bearer",
             "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "name": "SDK Demo"
+              },
+              "project": "getting-started",
+              "template": "welcome"
+            },
             "method": "POST",
             "path": "/v1/render"
           },
@@ -24380,6 +24487,13 @@
           {
             "auth": "bearer",
             "idempotencyKey": "stable",
+            "json": {
+              "data": {
+                "name": "SDK Demo"
+              },
+              "project": "getting-started",
+              "template": "welcome"
+            },
             "method": "POST",
             "path": "/v1/render"
           },

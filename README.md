@@ -120,9 +120,10 @@ Each case has a unique `id`, a `title` and a `kind`.
       call): compare the events and requests up to that point, not the result.
 - `impl`: for integration libraries. Send `request` to the example app, its SDK pointed at the
   local server answering `responses`, and compare the app's answer with `expect` (`status`,
-  `location`, `contentType`, the body, and the SDK's `requests` when present). The body is at most
-  one of `json` (parsed, then compared field for field), `text` (compared exactly) or `base64`
-  (compared byte for byte); with none of them, it is not compared.
+  `location`, `contentType`, the body, and the SDK's `requests` when present: an empty list means
+  the app sends none). The body is at most one of `json` (parsed, then compared field for field),
+  `text` (compared exactly) or `base64` (compared byte for byte); with none of them, it is not
+  compared.
 
 ### Placeholders
 
