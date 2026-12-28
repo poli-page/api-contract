@@ -26,12 +26,13 @@ One JSON object, keys sorted, with twelve fields.
 
 ### `formatVersion`
 
-`4`, the version of this layout; a harness that does not know a version fails instead of skipping
+`5`, the version of this layout; a harness that does not know a version fails instead of skipping
 what it added. Version 2 added `expect.minCallMs`. Version 3 publishes only the routes the SDKs
 call, moves `sdkMethods` out of `policy`, drops `policy.retryRules`, `policy.errorCaseMethod` and
 the text of the normalizations, and adds `policy.apiCodes`, `implDemo`, `localHelpers`,
 `localParams`, `coverage`, `deprecated`, `reservedCodes` and the `params` of each `sdkMethods`
-entry. Version 4 added `text` and `base64` to the `expect` of an `impl` case.
+entry. Version 4 added `text` and `base64` to the `expect` of an `impl` case. Version 5 added the
+`options` of an object param in `sdkMethods`.
 
 ### `routes`
 
@@ -74,6 +75,7 @@ A test may apply these to a native result, and nothing else:
 
 - `sdkMethods`: each SDK method (`render.pdf`), the route it calls and its `params`, each with its
   `name`, JSON Schema `type` and `required`: the path params, then the top-level names of the body.
+  An object param with named fields (`thumbnails`) lists them as `options`, of the same shape.
 - `implDemo`: for each method, the `method` and `path` of the integration library's demo route;
   `{id}` in a path stands for the document id.
 - `localHelpers` and `localParams`: the helpers and params an SDK implements without the API.
@@ -187,7 +189,8 @@ on any other download error.
 ## `census/`
 
 The check that an SDK's public methods, params and error codes are those of the contract, nothing
-missing and nothing extra (Python 3.9+). The one exception: Java's `documents` types may have
+missing and nothing extra, each param and thumbnail option required or optional as there; types are
+not compared (Python 3.9+). The one exception: Java's `documents` types may have
 `downloadPdf`, its descriptor's helper. Download the whole directory at the pinned commit, next to
 `contract.json`, then run from the SDK's repo root, with `POLI_CONTRACT` naming that
 `contract.json`:
@@ -231,9 +234,24 @@ tell what it takes. `surface.map` is a JSON file of the SDK repo:
   constants in Python, elsewhere a file whose public string constants are all error codes.
 - `members` (optional): each local helper that is not a method of those types, as `file:symbol`; the
   symbol, a public function (a public method in Java and C#), must exist.
-- `params` (optional): an options type that is one param. Any other options type gives its public
-  fields. A param with no type is keyed by its name (Ruby's `**options`).
+- `params` (optional): an options type that is one param, or the list of the params it gives
+  (`{ "RequestOptions": ["timeout"] }`). Any other options type gives its public fields. A param with
+  no type is keyed by its name (Ruby's `**options`).
 - `localParams`: those of the contract's `localParams` the SDK takes.
+
+A type mapped to a param that has `options` must have exactly those fields, but for the contract's
+`localParams`, each required or optional as the option is; an annotated param that gives such a param
+(`thumbnails`) fails unless its type is mapped to it. A type mapped to a list may have no public
+field outside it, and must have every field it lists. Ruby's `**options` names no type: its fields are not compared, and a list for
+it is just taken.
+
+A caller may leave out a param that has a default, a splat or variadic, a TypeScript `?`, a C#
+`params` array, a Java `@Nullable` or a Rust `Option`. A field is optional with a TypeScript `?`; in
+Python when `NotRequired`, given a default or, unless `Required`, in a `total=False` class; in Go
+when tagged `omitempty` or `omitzero` (a struct with no required field is itself optional); in Java
+when `@Nullable`; in C# unless `required` (a record's positional param: with a default); in PHP with
+a default; in Rust when an `Option`. A method of several signatures requires what they all require,
+the inherited overloads of Java and C# included.
 
 A non-empty `deprecated` fails: the census cannot check a deprecation yet.
 

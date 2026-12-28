@@ -14,7 +14,7 @@ public sealed record RenderInput
     internal string? Trace { get; init; }
 }
 
-public sealed record ThumbnailOptions(int? Width)
+public sealed record ThumbnailOptions(int? Width = null)
 {
     public const int MaxWidth = 2000;
 

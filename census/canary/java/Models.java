@@ -6,6 +6,6 @@ public record RenderInput(
 
 public final class ThumbnailOptions {
   public static final int MAX_WIDTH = 2000;
-  public Integer width;
+  @Nullable public Integer width;
   private Integer retries;
 }

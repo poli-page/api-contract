@@ -26796,7 +26796,7 @@
       "status": 504
     }
   ],
-  "formatVersion": 4,
+  "formatVersion": 5,
   "implDemo": {
     "auth.whoami": {
       "method": "GET",
@@ -28031,6 +28031,28 @@
         },
         {
           "name": "thumbnails",
+          "options": [
+            {
+              "name": "width",
+              "required": false,
+              "type": "integer"
+            },
+            {
+              "name": "quality",
+              "required": false,
+              "type": "integer"
+            },
+            {
+              "name": "format",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "pages",
+              "required": false,
+              "type": "array"
+            }
+          ],
           "required": false,
           "type": "object"
         }

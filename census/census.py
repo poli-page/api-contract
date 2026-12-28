@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Compares an SDK's public methods, params and error codes with the contract, both ways.
+"""Compares an SDK's public methods, params and error codes with the contract, both ways, and
+whether each param and thumbnail option is required. Types are not compared.
 
 Run from the SDK repo root, with POLI_CONTRACT naming contract.json:
 
@@ -23,7 +24,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 # The contract format this script reads; it is published beside that contract.json.
-FORMAT_VERSION = 4
+FORMAT_VERSION = 5
 
 try:
     import tree_sitter_c_sharp
@@ -58,6 +59,15 @@ SKIPPED_PARAMS = {
     'comment', 'keyword_separator', 'positional_separator', 'self_parameter', 'block_parameter',
     'attribute_item',
 }
+# Parameter nodes a caller may leave out, default or not: TypeScript's `a?`, splats, variadics and
+# C#'s `params` list.
+OPTIONAL_PARAMS = {
+    'optional_parameter', 'list_splat_pattern', 'dictionary_splat_pattern', 'splat_parameter',
+    'hash_splat_parameter', 'variadic_parameter', 'variadic_parameter_declaration',
+    'spread_parameter', 'parameter_list',
+}
+# Splats that sit inside a parameter node: Python's typed `*a: T`, TypeScript's `...a: T[]`.
+SPLATS = {'list_splat_pattern', 'dictionary_splat_pattern', 'rest_pattern'}
 # Words of an annotation that wrap the type, and name none.
 TYPE_WRAPPERS = {'None', 'Optional', 'null', 'undefined', 'Option', 'mut'}
 # The nodes that hold `public`, `private`, `static`... in one grammar or another.
@@ -83,8 +93,65 @@ def short_name(text):
     return re.split(r'\.|::|\\', re.split(r'[<\[(]', text)[0])[-1].strip(' *')
 
 
-def parameters(node):
-    """(name, annotation) of each parameter but the receiver, in any grammar.
+def nullable(node):
+    """Whether a Java declaration has a `@Nullable`, of any package."""
+    return any(
+        annotation.child_by_field_name('name').text.split(b'.')[-1] == b'Nullable'
+        for child in node.children if child.type == 'modifiers'
+        for annotation in child.named_children if annotation.child_by_field_name('name')
+    )
+
+
+def rust_option(node):
+    """Whether the type of a Rust param or field is an `Option`, borrowed or not."""
+    kind = node.child_by_field_name('type')
+    while kind.type == 'reference_type':
+        kind = kind.child_by_field_name('type')
+    if kind.type != 'generic_type':
+        return False
+    return short_name(kind.child_by_field_name('type').text.decode()) == 'Option'
+
+
+def param_required(sdk, node):
+    """Whether a caller must pass what the parameter `node` declares."""
+    if sdk == 'rust':
+        return not rust_option(node)
+    if node.type in OPTIONAL_PARAMS or any(child.type in SPLATS for child in node.named_children):
+        return False
+    if sdk == 'java':
+        return not nullable(node)
+    default = node.child_by_field_name('value') or node.child_by_field_name('default_value')
+    # C#'s default has no field, only its `=`.
+    return not (default or any(child.type == '=' for child in node.children))
+
+
+def field_required(sdk, name, member):
+    """Whether whoever builds a type must give the field `name` (a node) declares."""
+    node = name.parent
+    if sdk == 'node':
+        return all(child.type != '?' for child in node.children)
+    if sdk == 'python':
+        wrapper = short_name(node.child_by_field_name('type').text.decode())
+        if wrapper in ('Required', 'NotRequired'):
+            return wrapper == 'Required'
+        if node.child_by_field_name('right'):
+            return False
+        # A field of a `TypedDict` that is `total=False` may be left out.
+        bases = node.parent.parent.parent.child_by_field_name('superclasses')
+        return not (bases and b'total=False' in bases.text.replace(b' ', b''))
+    if sdk == 'go':
+        tag = node.child_by_field_name('tag')
+        return not (tag and re.search(rb'json:"[^"]*,omit(empty|zero)\b', tag.text))
+    if sdk == 'csharp' and member:
+        return b'required' in modifiers(member)
+    # Elsewhere a field is left out as a param is: a default, a `@Nullable`, an `Option`.
+    if sdk == 'php':
+        return param_required(sdk, node.parent)
+    return param_required(sdk, member or node)
+
+
+def parameters(node, sdk):
+    """(name, annotation, required) of each parameter but the receiver, in any grammar.
 
     `node` is a parameter list, or the lone `identifier` of an arrow written `x => …`.
     """
@@ -106,7 +173,8 @@ def parameters(node):
         for name in names:
             text = name.text.decode().lstrip('$')
             if text not in ('self', 'cls', 'this'):
-                yield text, annotation.text.decode() if annotation else ''
+                declared = annotation.text.decode() if annotation else ''
+                yield text, declared, param_required(sdk, child)
 
 
 def modifiers(node):
@@ -172,8 +240,8 @@ class Source:
         language = Language(grammar())
         query = language.query((HERE / 'queries' / f'{query_name}.scm').read_text(encoding='utf-8'))
         self.declared = Counter()
-        self.methods = defaultdict(lambda: defaultdict(list))  # type: {method: its parameters}
-        self.fields = defaultdict(set)
+        self.methods = defaultdict(lambda: defaultdict(list))  # type: {method: its signatures}
+        self.fields = defaultdict(dict)  # type: {field: whether it is required}
         self.bases = defaultdict(set)
         self.aliases = defaultdict(set)
         self.codes = defaultdict(set)  # (file, type alias, or '' for a module): the codes
@@ -201,7 +269,8 @@ class Source:
             self.add_method(owner, nodes['method'], nodes.get('params'))
         elif 'field' in text:
             if not words & {b'static', b'const'}:
-                self.fields[owner].add(text['field'])
+                self.fields[owner][text['field']] = field_required(
+                    self.sdk, nodes['field'], nodes.get('member'))
         elif 'base' in text:
             self.bases[owner].add(short_name(text['base']))
         elif 'renamed' in text:
@@ -227,7 +296,8 @@ class Source:
                 return
         hidden = modifiers(member) & HIDING or (self.sdk == 'ruby' and ruby_hidden(member))
         if not (hidden or name.startswith('_') or name == CONSTRUCTORS.get(self.sdk)):
-            self.methods[owner][name] += parameters(params) if params else ()
+            signature = tuple(parameters(params, self.sdk)) if params else ()
+            self.methods[owner][name].append(signature)
 
     def lineage(self, name):
         """A type and its bases, the nearest first."""
@@ -252,27 +322,148 @@ class Source:
     def methods_of(self, name):
         methods = {}
         for each in reversed(self.lineage(name)):
-            methods.update(self.methods.get(each, {}))
+            for method, signatures in self.methods.get(each, {}).items():
+                # Java and C# inherit the overloads a type does not override.
+                inherited = methods.get(method, []) if self.sdk in ('java', 'csharp') else []
+                own = [param_types(signature) for signature in signatures]
+                methods[method] = signatures + [
+                    signature for signature in inherited if param_types(signature) not in own
+                ]
         return methods
 
     def fields_of(self, name):
-        return sorted(set().union(*(self.fields.get(each, ()) for each in self.lineage(name))))
+        fields = {}
+        for each in reversed(self.lineage(name)):
+            fields.update(self.fields.get(each, {}))
+        return fields
+
+    def is_declared(self, name):
+        """Whether a listed file declares the type a `surface.map` entry names."""
+        if not self.declared[name]:
+            self.problems.append(f'{name}: not declared in the surface.map files')
+        return bool(self.declared[name])
 
 
-def taken_params(signature, surface, source):
-    """The contract params a signature takes, by folded name: an options type gives its fields."""
-    taken = {}
-    for name, annotation in signature:
-        # Without its namespaces, and in Rust its lifetimes (`'a`).
-        lifetime = r"'\w+|" if surface['sdk'] == 'rust' else ''
-        bare = re.sub(lifetime + r'\w+(?:\.|::|\\)', '', annotation)
-        types = set(re.findall(r'[A-Za-z_]\w*', bare)) - TYPE_WRAPPERS
-        type_name = types.pop() if len(types) == 1 else ''
+def param_types(signature):
+    """What tells the overloads of a method apart."""
+    return [annotation for _, annotation, _ in signature]
+
+
+def folded(names, sdk):
+    return {fold(name, sdk): name for name in names}
+
+
+def state(required):
+    return 'required' if required else 'optional'
+
+
+def type_named(annotation, sdk):
+    """The one type an annotation names, or ''."""
+    # Without its namespaces, and in Rust its lifetimes (`'a`).
+    lifetime = r"'\w+|" if sdk == 'rust' else ''
+    bare = re.sub(lifetime + r'\w+(?:\.|::|\\)', '', annotation)
+    types = set(re.findall(r'[A-Za-z_]\w*', bare)) - TYPE_WRAPPERS
+    return types.pop() if len(types) == 1 else ''
+
+
+def compared_options(contract, sdk, type_name, options, source):
+    """Compares the fields of a type with the options of the param it is mapped to.
+
+    Returns the local params among its fields: the method takes them too.
+    """
+    if not source.is_declared(type_name):
+        return {}
+    fields = source.fields_of(type_name)
+    names = folded(fields, sdk)
+    local = folded(contract['localParams'], sdk)
+    expected = folded([option['name'] for option in options], sdk)
+    problems = []
+    for option in options:
+        name = names.get(fold(option['name'], sdk))
+        if not name:
+            problems.append(f"missing option {option['name']}")
+        elif fields[name] != option['required']:
+            problems.append(f"option {option['name']} must be {state(option['required'])}")
+    problems += [
+        f'extra option {name}'
+        for key, name in names.items() if key not in expected and key not in local
+    ]
+    source.problems += [f'{type_name}: {problem}' for problem in problems]
+    return {name: fields[name] for key, name in names.items() if key in local}
+
+
+def listed_params(contract, sdk, type_name, listed, method, source):
+    """The params a `surface.map` list gives. Its type has those public fields, and no other."""
+    if not type_name:  # A param with no type, as Ruby's `**options`, declares no field.
+        fields = dict.fromkeys(listed, False)
+    elif source.is_declared(type_name):
+        fields = source.fields_of(type_name)
+    else:
+        return {}
+    names, listed = folded(fields, sdk), folded(listed, sdk)
+    source.problems += [
+        f'{type_name}: field {name} is not in its surface.map list'
+        for key, name in names.items() if key not in listed
+    ]
+    source.problems += [
+        f'{type_name}: {name} in its surface.map list is not a field of it'
+        for key, name in listed.items() if key not in names
+    ]
+    params = folded(
+        [*(param['name'] for param in method['params']), *contract['localParams']], sdk)
+    return {
+        name: fields[names[key]]
+        for key, name in listed.items() if key in params and key in names
+    }
+
+
+def signature_takes(contract, surface, method, signature, source):
+    """What a signature takes, by folded name: (name, required). An options type gives fields."""
+    sdk = surface['sdk']
+    with_options = {
+        fold(param['name'], sdk): param['options']
+        for param in method['params'] if 'options' in param
+    }
+    takes = {}
+    for name, annotation, required in signature:
+        type_name = type_named(annotation, sdk)
         # A param with no annotation is mapped by its own name: Ruby's `**options`.
         mapped = surface.get('params', {}).get(type_name or name)
-        names = [mapped] if mapped else source.fields_of(type_name) or [name]
-        taken.update((fold(each, surface['sdk']), each) for each in names)
-    return taken
+        fields = source.fields_of(type_name)
+        # Go leaves a struct out by its zero value when no field of it must be set.
+        if sdk == 'go' and fields and not any(fields.values()):
+            required = False
+        if isinstance(mapped, list):
+            # Only a param with no annotation has no type to check: an inline type is not declared.
+            checked = type_name or (name if annotation else '')
+            gives = listed_params(contract, sdk, checked, mapped, method, source)
+        elif mapped:
+            gives = {mapped: True}
+            options = with_options.get(fold(mapped, sdk))
+            if options and type_name:
+                gives.update(compared_options(contract, sdk, type_name, options, source))
+        else:
+            gives = fields or {name: True}
+        # Only a type mapped to the param itself has its options compared, not one mapped to a list.
+        if annotation and not (type_name and isinstance(mapped, str)):
+            if any(fold(each, sdk) in with_options for each in gives):
+                source.problems.append(
+                    f'param {name}: map its type in surface.map params, '
+                    'its options are not compared')
+        for each, needed in gives.items():
+            key = fold(each, sdk)
+            takes[key] = (each, takes.get(key, (each, False))[1] or (required and needed))
+    return takes
+
+
+def taken_params(contract, surface, method, signatures, source):
+    """The params a method takes: required ones are those every signature of it requires."""
+    takes = [signature_takes(contract, surface, method, each, source) for each in signatures]
+    names = {key: name for each in takes for key, (name, _) in each.items()}
+    return {
+        key: (name, all(each.get(key, (name, False))[1] for each in takes))
+        for key, name in names.items()
+    }
 
 
 def param_problems(contract, surface, method, taken):
@@ -286,9 +477,13 @@ def param_problems(contract, surface, method, taken):
     # Only a render method takes idempotencyKey: it is required there, extra elsewhere.
     optional = [name for name in surface.get('localParams', []) if name != 'idempotencyKey']
     allowed = {fold(name, sdk) for name in required + optional}
-    return [f'missing param {name}' for name in required if fold(name, sdk) not in taken] + [
-        f'extra param {name}' for key, name in taken.items() if key not in allowed
-    ]
+    problems = [f'missing param {name}' for name in required if fold(name, sdk) not in taken]
+    problems += [f'extra param {name}' for key, (name, _) in taken.items() if key not in allowed]
+    for param in method['params']:
+        key = fold(param['name'], sdk)
+        if key in taken and taken[key][1] != param['required']:
+            problems.append(f"param {param['name']} must be {state(param['required'])}")
+    return problems
 
 
 def method_problems(contract, surface, source):
@@ -343,11 +538,11 @@ def method_problems(contract, surface, source):
                     if f'{namespace}.{name}' not in ALLOWED_METHODS.get(sdk, ()):
                         problems.append(f'{type_name}: extra method {namespace}.{name}')
                 elif expected[key] in routes:
-                    taken = taken_params(methods[name], surface, source)
+                    route = routes[expected[key]]
+                    taken = taken_params(contract, surface, route, methods[name], source)
                     problems += [
                         f'{type_name}: {expected[key]}: {problem}'
-                        for problem in param_problems(
-                            contract, surface, routes[expected[key]], taken)
+                        for problem in param_problems(contract, surface, route, taken)
                     ]
     return problems
 
@@ -409,6 +604,10 @@ def main():
     for problem in problems:
         print(problem)
     sys.exit(1 if problems else 0)
+
+
+def canary_map(canary):
+    return json.loads((HERE / 'canary' / canary / 'surface.map').read_text(encoding='utf-8'))
 
 
 class SelfTest(unittest.TestCase):
@@ -667,8 +866,7 @@ class SelfTest(unittest.TestCase):
 
         def unmapped(canary, owner, field, *more):
             """Without its `params` mapping, an options type gives its public instance fields."""
-            path = HERE / 'canary' / canary / 'surface.map'
-            params = json.loads(path.read_text(encoding='utf-8'))['params']
+            params = canary_map(canary)['params']
             del params['ThumbnailOptions']
             problems = ['missing param thumbnails', *(f'extra param {f}' for f in (field, *more))]
             return (
@@ -831,6 +1029,246 @@ class SelfTest(unittest.TestCase):
         for canary, name, change, problems in cases:
             with self.subTest(f'{canary}: {name}'):
                 self.assert_problems(self.check(canary, **change), *problems)
+
+    def test_required_state_and_options(self):
+        def state(word, *owners, method=('pdf', 'pdfStream'), params=('template',)):
+            return [
+                f'{owner}: render.{each}: param {param} must be {word}'
+                for owner in owners for each in method for param in params
+            ]
+
+        def thumbnails(owner, word='optional'):
+            return f'{owner}: documents.thumbnails: param thumbnails must be {word}'
+
+        def renamed_option(canary, file, old, new, extra='dpi'):
+            return (
+                canary, 'another option in place of width', [(file, old, new)], {},
+                ['ThumbnailOptions: missing option width', f'ThumbnailOptions: extra option {extra}'],
+            )
+
+        def hidden_field(canary, *owners, field='width'):
+            """A list in `params` names every field the type may have."""
+            return (
+                canary, 'a field outside the list of its type', [],
+                {'ThumbnailOptions': ['thumbnails']},
+                [
+                    f'ThumbnailOptions: field {field} is not in its surface.map list',
+                    'ThumbnailOptions: thumbnails in its surface.map list is not a field of it',
+                    *(
+                        f'{owner}: documents.thumbnails: missing param thumbnails'
+                        for owner in owners or ['Documents']
+                    ),
+                ],
+            )
+
+        def passes(canary, name, *edits, **params):
+            return canary, name, list(edits), params, []
+
+        ts, python, go = 'src/types.ts', 'canary/client.py', 'client.go'
+        models, overload = 'canary/models.py', 'default List<Thumbnail> thumbnails(String id) {'
+        by_id = overload + '\n    return List.of();\n  }\n\n  '
+        request_options = (
+            'Models.cs', 'public const int MaxWidth = 2000;',
+            'public const int MaxWidth = 2000;\n}\n\npublic sealed record RequestOptions\n{\n'
+            '    public string? IdempotencyKey { get; init; }\n'
+            '    public object? Headers { get; init; }',
+        )
+        cases = [
+            (
+                'typescript', 'a required param made optional',
+                [(ts, 'template: string;', 'template?: string;')], {},
+                state('required', 'RenderNamespace'),
+            ),
+            (
+                'typescript', 'an optional param made required',
+                [(ts, 'options?: ThumbnailOptions', 'options: ThumbnailOptions')], {},
+                [thumbnails('DocumentsNamespace')],
+            ),
+            passes('typescript', 'a default', (
+                ts, 'options?: ThumbnailOptions', 'options: ThumbnailOptions = {}')),
+            passes('typescript', 'a rest param', (
+                ts, 'options?: ThumbnailOptions', '...options: ThumbnailOptions[]')),
+            passes('typescript', 'a param two params give, one of them optional', (
+                ts, 'pdf(input: RenderInput)', 'pdf(input: RenderInput, more?: RenderInput)')),
+            passes('typescript', 'a field the type declares again over its base', (
+                ts, 'signal?: Signal;', 'signal?: Signal;\n\tproject?: string;')),
+            passes(
+                'typescript', 'a list naming every field',
+                RenderInput=['project', 'template', 'signal', 'idempotencyKey']),
+            renamed_option('typescript', ts, 'width?:', 'dpi?:'),
+            (
+                'typescript', 'a required option', [(ts, 'width?:', 'width:')], {},
+                ['ThumbnailOptions: option width must be optional'],
+            ),
+            (
+                'typescript', 'an options type no listed file declares',
+                [(ts, 'interface ThumbnailOptions', 'interface Sizes')], {},
+                ['ThumbnailOptions: not declared in the surface.map files'],
+            ),
+            hidden_field('typescript', 'DocumentsNamespace'),
+            (
+                'python', 'a required param made optional',
+                [(models, 'template: Required[str]', 'template: NotRequired[str]')], {},
+                state('required', 'RenderSync', 'RenderAsync'),
+            ),
+            (
+                'python', 'an optional param made required',
+                [(python, '*, options: ThumbnailOptions | None = None', '*, options: ThumbnailOptions')],
+                {}, [thumbnails('DocumentsSync')],
+            ),
+            passes('python', 'a default without a type', (
+                python, '*, options: ThumbnailOptions | None = None', '*, thumbnails=None')),
+            passes('python', 'splats', (
+                python, '*, options: ThumbnailOptions | None = None', '*thumbnails'), (
+                python, '/, options: Optional[ThumbnailOptions] = None',
+                '**thumbnails: ThumbnailOptions')),
+            passes('python', 'a field not required of a total class', (
+                models, 'class ThumbnailOptions(TypedDict, total=False):',
+                'class ThumbnailOptions(TypedDict):')),
+            passes('python', 'a field of a class that is not total', (
+                models, 'width: NotRequired[int]', 'width: int')),
+            passes('python', 'a field with a default', (
+                models, 'class ThumbnailOptions(TypedDict, total=False):\n    width: NotRequired[int]',
+                'class ThumbnailOptions:\n    width: int = 0')),
+            renamed_option('python', models, 'width:', 'dpi:'),
+            hidden_field('python', 'DocumentsSync', 'DocumentsAsync'),
+            (
+                'go', 'required fields made optional',
+                [('client.go', 'Project, Template string', 'Project, Template string `json:",omitempty"`')],
+                {}, state('required', 'Render', params=('project', 'template')),
+            ),
+            (
+                'go', 'a required option',
+                [(go, '`json:"width,omitempty"`', '`json:"width"`')], {},
+                ['ThumbnailOptions: option width must be optional', thumbnails('Documents')],
+            ),
+            passes('go', 'an omitzero field', (go, 'width,omitempty', 'width,omitzero')),
+            passes('go', 'a variadic param', (
+                go, 'options ThumbnailOptions, opts ...option.RequestOption',
+                'thumbnails ...ThumbnailOptions')),
+            renamed_option('go', go, 'Width int', 'Dpi int', 'Dpi'),
+            hidden_field('go', field='Width'),
+            (
+                'java', 'a required param made optional',
+                [('Models.java', 'String template,', '@Nullable String template,')], {},
+                state('required', 'Render', 'RenderAsync'),
+            ),
+            (
+                'java', 'an optional param made required',
+                [('Client.java', by_id, ''), ('Client.java', '@Nullable ThumbnailOptions', 'ThumbnailOptions')],
+                {}, [thumbnails('Documents')],
+            ),
+            passes('java', 'an overload without the param', (
+                'Client.java', '@Nullable ThumbnailOptions', 'ThumbnailOptions')),
+            passes('java', 'varargs', ('Client.java', by_id, ''), (
+                'Client.java', '@Nullable ThumbnailOptions options', 'ThumbnailOptions... options')),
+            (
+                'java', 'a required option',
+                [('Models.java', '@Nullable public Integer width;', 'public Integer width;')], {},
+                ['ThumbnailOptions: option width must be optional'],
+            ),
+            (
+                'java', 'local params among the options',
+                [(
+                    'Models.java', 'private Integer retries;',
+                    '@Nullable public String idempotencyKey;\n  @Nullable public Long timeout;',
+                )], {},
+                ['Documents: documents.thumbnails: extra param idempotencyKey'],
+            ),
+            renamed_option('java', 'Models.java', 'Integer width;', 'Integer dpi;'),
+            hidden_field('java'),
+            (
+                'csharp', 'a required param made optional',
+                [('Models.cs', 'required string Template', 'string Template')], {},
+                state('required', 'Render'),
+            ),
+            (
+                'csharp', 'a required option',
+                [('Models.cs', 'int? Width = null', 'int? Width')], {},
+                ['ThumbnailOptions: option width must be optional'],
+            ),
+            passes('csharp', 'a params array', (
+                'Client.cs',
+                'ThumbnailOptions? options = null, CancellationToken cancellationToken = default);',
+                'CancellationToken cancellationToken, params ThumbnailOptions[] options);')),
+            renamed_option('csharp', 'Models.cs', 'int? Width', 'int? Dpi', 'Dpi'),
+            (
+                'csharp', 'an options type that hides fields',
+                [request_options],
+                {'RequestOptions': ['timeout']},
+                [
+                    'RequestOptions: field IdempotencyKey is not in its surface.map list',
+                    'RequestOptions: field Headers is not in its surface.map list',
+                    'RequestOptions: timeout in its surface.map list is not a field of it',
+                ],
+            ),
+            (
+                'csharp', 'a list naming a local param the method does not take',
+                [request_options],
+                {'RequestOptions': ['idempotencyKey', 'headers']},
+                ['Auth: auth.whoami: extra param idempotencyKey'],
+            ),
+            (
+                'csharp', 'a list for a type no listed file declares', [],
+                {'RequestOptions': ['timeout']},
+                ['RequestOptions: not declared in the surface.map files'],
+            ),
+            (
+                'php', 'a required param made optional',
+                [('Models.php', 'public string $template,', "public string $template = '',")], {},
+                state('required', 'Render'),
+            ),
+            (
+                'php', 'an optional param made required',
+                [('Client.php', '$options = null', '$options')], {}, [thumbnails('Documents')],
+            ),
+            passes('php', 'a variadic param', (
+                'Client.php', '?\\Canary\\ThumbnailOptions $options = null',
+                '\\Canary\\ThumbnailOptions ...$options')),
+            (
+                'php', 'a required option',
+                [('Models.php', 'public ?int $width = null;', 'public ?int $width;')], {},
+                ['ThumbnailOptions: option width must be optional'],
+            ),
+            renamed_option('php', 'Models.php', '$width', '$dpi'),
+            hidden_field('php'),
+            (
+                'ruby', 'a required param made optional',
+                [('client.rb', 'def pdf(project:, template:,', 'def pdf(project:, template: nil,')],
+                {}, state('required', 'Render', method=('pdf',)),
+            ),
+            (
+                'ruby', 'an optional param made required',
+                [('client.rb', '*, **options', 'thumbnails:')], {}, [thumbnails('Documents')],
+            ),
+            passes('ruby', 'a splat', ('client.rb', '*, **options', '*options')),
+            passes('ruby', 'a positional default', ('client.rb', '*, **options', 'options = {}')),
+            (
+                'rust', 'a required param made optional',
+                [('src/client.rs', 'pub template: String,', 'pub template: Option<String>,')], {},
+                state('required', 'src/client.rs:Render', 'src/blocking.rs:Render'),
+            ),
+            (
+                'rust', 'an optional param made required',
+                [('src/client.rs', 'Option<ThumbnailOptions>', 'ThumbnailOptions')], {},
+                [thumbnails('src/client.rs:Documents')],
+            ),
+            passes('rust', 'a borrowed option by its path', (
+                'src/client.rs', 'options: Option<ThumbnailOptions>',
+                "options: &'a std::option::Option<ThumbnailOptions>")),
+            (
+                'rust', 'a required option',
+                [('src/client.rs', 'pub width: Option<u32>,', 'pub width: u32,')], {},
+                ['ThumbnailOptions: option width must be optional'],
+            ),
+            renamed_option('rust', 'src/client.rs', 'pub width:', 'pub dpi:'),
+            hidden_field('rust', 'src/client.rs:Documents'),
+        ]
+        for canary, name, edits, params, problems in cases:
+            with self.subTest(f'{canary}: {name}'):
+                mapped = {**canary_map(canary)['params'], **params}
+                self.assert_problems(
+                    self.check(canary, edits=edits, surface={'params': mapped}), *problems)
 
     def test_fold(self):
         for name, sdk in (

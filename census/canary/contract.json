@@ -1,17 +1,30 @@
 {
-	"formatVersion": 4,
+	"formatVersion": 5,
 	"sdkMethods": [
 		{
 			"method": "render.pdf",
-			"params": [{ "name": "project" }, { "name": "template" }]
+			"params": [
+				{ "name": "project", "required": true },
+				{ "name": "template", "required": true }
+			]
 		},
 		{
 			"method": "render.pdfStream",
-			"params": [{ "name": "project" }, { "name": "template" }]
+			"params": [
+				{ "name": "project", "required": true },
+				{ "name": "template", "required": true }
+			]
 		},
 		{
 			"method": "documents.thumbnails",
-			"params": [{ "name": "id" }, { "name": "thumbnails" }]
+			"params": [
+				{ "name": "id", "required": true },
+				{
+					"name": "thumbnails",
+					"required": false,
+					"options": [{ "name": "width", "required": false }]
+				}
+			]
 		},
 		{ "method": "auth.whoami", "params": [] }
 	],
