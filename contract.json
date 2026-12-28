@@ -27614,7 +27614,8 @@
                         "enum": [
                           "clipped",
                           "missing-asset",
-                          "dropped-font"
+                          "dropped-font",
+                          "missing-character"
                         ],
                         "type": "string"
                       },
