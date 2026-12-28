@@ -148,9 +148,9 @@ the latter.
 
 The check each SDK and integration repo runs on itself (Python 3.9+, no dependency): download it at
 the pinned commit, next to `contract.json`, and run it from the repo root with `POLI_CONTRACT`
-naming that `contract.json`. When the script changes here, move the pin to get the new one, even if
-the contract is the same. It exits 0 when all is well, 1 with one problem per line, 2 on a usage
-error.
+naming that `contract.json` (`pins` needs none). When the script changes here, move the pin to get
+the new one, even if the contract is the same. It exits 0 when all is well, 1 with one problem per
+line, 2 on a usage error.
 
 - `python3 check-consumer.py manifest [--no-file-helper] <manifest.json>...`: each demo manifest's
   `calls` (`call`, `method`, `route`) are exactly the demo routes of `implDemo`,
@@ -165,6 +165,15 @@ error.
   In both, a moved `api-contract.pin` needs a `CHANGELOG.md` item above the released versions,
   whatever changed in the mirror.
   It reads the release tags, so check out the full history (`actions/checkout`: `fetch-depth: 0`).
+  It also checks the label of `api-contract.pin` as `pins` does, so it needs the network.
+- `python3 check-consumer.py pins [--sdk <owner/repo>]`: the label in `api-contract.pin`
+  (`<commit> <label>`) is a tag of this repository on that very commit. With `--sdk`, in a repo with
+  a `sdk.pin` (the 40-hex commit of the SDK it installs between releases), the `api-contract.pin` of
+  `<owner/repo>` at that commit names the same contract commit; the labels may differ. A release,
+  which installs a published SDK, has no `sdk.pin` and nothing to compare. It reads both
+  repositories with `git` under `POLI_GITHUB_URL` (default `https://github.com`); one it cannot read
+  after three tries fails the check with git's own error (the failed command if git said nothing),
+  after the problems already found.
 - `python3 check-consumer.py --self-test`: the script's own tests (needs `git`).
 
 A stable tag never moves, so one cut before a check does not have it. A release pinned to a

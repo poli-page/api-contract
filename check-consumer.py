@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Checks an SDK or integration repo against the contract.
 
-Run from the repo root, with POLI_CONTRACT naming contract.json:
+Run from the repo root, with POLI_CONTRACT naming contract.json (`pins` needs none):
 
     check-consumer.py manifest [--no-file-helper] <manifest.json>...
     check-consumer.py docs
+    check-consumer.py pins [--sdk <owner/repo>]
     check-consumer.py --self-test
+
+`docs` and `pins` read the remotes under POLI_GITHUB_URL (https://github.com).
 
 Exits 0 when all is well, 1 with one problem per line, 2 on a usage error.
 """
@@ -13,9 +16,11 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -25,6 +30,9 @@ PAGES = Path('docs/src/content/docs')
 # The demo routes `implDemo` does not list (sdk-specification.md §11.2 and §11.3).
 NEGATIVE = ('render.pdf', 'GET', '/errors/not-found')
 FILE_HELPER = ('renderToFile', 'POST', '/render/file')
+# The repo whose tags `api-contract.pin` names.
+MIRROR = 'poli-page/api-contract'
+NO_PIN = 'api-contract.pin: missing or empty'
 
 
 def fold_name(name):
@@ -146,7 +154,7 @@ def changelog_problems():
                 '(actions/checkout: fetch-depth: 0)']
     pin = read(Path('api-contract.pin')).split()
     if not pin:
-        return ['api-contract.pin: missing or empty']
+        return [NO_PIN]
     # No check: a repo without a commit has no HEAD, and no release.
     tags = git('tag', '--merged', 'HEAD', '--sort=-v:refname', check=False).split()
     releases = [tag for tag in tags if re.fullmatch(r'v\d+\.\d+\.\d+', tag)]
@@ -161,6 +169,71 @@ def changelog_problems():
     return [f'CHANGELOG.md: api-contract.pin {state}: add an "Unreleased" entry']
 
 
+def git_remote(*args):
+    """git reaching a remote, three tries in all; the last failure carries git's own cause."""
+    for delay in (1, 2):
+        try:
+            return git(*args)
+        except subprocess.CalledProcessError:
+            time.sleep(delay)
+    return git(*args)
+
+
+def remote(repo):
+    return f"{os.environ.get('POLI_GITHUB_URL', 'https://github.com')}/{repo}"
+
+
+def label_problems():
+    """The pin's label is a tag of the mirror, on the pinned commit itself."""
+    pin = read(Path('api-contract.pin')).split()
+    if len(pin) < 2:
+        return ['api-contract.pin: expected "<commit> <tag>"' if pin else NO_PIN]
+    commit, label = pin[:2]
+    lines = git_remote('ls-remote', '--tags', remote(MIRROR)).splitlines()
+    tags = {ref: sha for sha, ref in (line.split('\t') for line in lines)}
+    # An annotated tag's commit is its peeled `^{}` ref.
+    tagged = tags.get(f'refs/tags/{label}^{{}}', tags.get(f'refs/tags/{label}'))
+    if tagged == commit:
+        return []
+    if tagged:
+        return [f'api-contract.pin: {label} tags {tagged}, not {commit}']
+    return [f'api-contract.pin: {label} is not a tag of {MIRROR}']
+
+
+def sdk_pin_problems(repo):
+    """The SDK commit in `sdk.pin` tests the same contract as this repo."""
+    # A release installs a published SDK and has no `sdk.pin`.
+    if not Path('sdk.pin').is_file():
+        return []
+    pin = read(Path('sdk.pin')).split()
+    if not pin or not re.fullmatch(r'[0-9a-f]{40}', pin[0]):
+        return [f'sdk.pin: expected a 40-hex commit of {repo}']
+    with tempfile.TemporaryDirectory() as directory:
+        git_dir = f'--git-dir={directory}'
+        git(git_dir, 'init', '-q')
+        git_remote(git_dir, 'fetch', '-q', '--depth=1', remote(repo), pin[0])
+        theirs = git(git_dir, 'show', f'{pin[0]}:api-contract.pin', check=False).split()[:1]
+    if not theirs:
+        return [f'sdk.pin: {repo} has no api-contract.pin at {pin[0]}']
+    ours = read(Path('api-contract.pin')).split()[:1]
+    # Without a pin of our own there is nothing to compare: `label_problems` reports it.
+    if not ours or theirs == ours:
+        return []
+    return [f'sdk.pin: {repo} at {pin[0]} tests contract {theirs[0]}, '
+            f'api-contract.pin names {ours[0]}']
+
+
+def load_contract(parser):
+    path = os.environ.get('POLI_CONTRACT')
+    if not path:
+        parser.error('POLI_CONTRACT must name contract.json')
+    contract = json.loads(Path(path).read_text(encoding='utf-8'))
+    if contract['formatVersion'] != FORMAT_VERSION:
+        sys.exit(f"{path}: unknown formatVersion {contract['formatVersion']}, "
+                 f'this script reads {FORMAT_VERSION}')
+    return contract
+
+
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -172,28 +245,37 @@ def main():
         help='for a runtime without a filesystem, which has no renderToFile',
     )
     manifest.add_argument('files', nargs='+')
-    commands.add_parser('docs', help='check docs coverage and the changelog')
+    commands.add_parser('docs', help='check docs coverage, the changelog and the pin label')
+    pins = commands.add_parser('pins', help='check the pin label and, with --sdk, the SDK pin')
+    pins.add_argument('--sdk', metavar='owner/repo', help='the repo whose commit sdk.pin names')
     args = parser.parse_args()
+    # An unset variable in a workflow must not pass for no `--sdk` at all.
+    if args.command == 'pins' and args.sdk == '':
+        parser.error('--sdk needs an <owner/repo>')
 
-    path = os.environ.get('POLI_CONTRACT')
-    if not path:
-        parser.error('POLI_CONTRACT must name contract.json')
-    contract = json.loads(Path(path).read_text(encoding='utf-8'))
-    if contract['formatVersion'] != FORMAT_VERSION:
-        sys.exit(f"{path}: unknown formatVersion {contract['formatVersion']}, "
-                 f'this script reads {FORMAT_VERSION}')
-
-    if args.command == 'manifest':
-        problems = manifest_problems(contract, args.files, not args.no_file_helper)
-    else:
-        coverage = integration_problems if Path('example-app').is_dir() else sdk_problems
-        try:
-            problems = coverage(contract) + changelog_problems()
-        except subprocess.CalledProcessError as error:
-            sys.exit(error.stderr.strip())
-    for problem in problems:
+    # `pins` compares pin files with their remotes only: it reads no contract.
+    contract = None if args.command == 'pins' else load_contract(parser)
+    # One check at a time, so that a remote that cannot be read keeps what was already found.
+    problems, failure = [], None
+    try:
+        if args.command == 'pins':
+            problems += label_problems()
+            if args.sdk:
+                problems += sdk_pin_problems(args.sdk)
+        elif args.command == 'manifest':
+            problems += manifest_problems(contract, args.files, not args.no_file_helper)
+        else:
+            coverage = integration_problems if Path('example-app').is_dir() else sdk_problems
+            problems += coverage(contract)
+            problems += changelog_problems()
+            problems += label_problems()
+    except subprocess.CalledProcessError as error:
+        # A killed git may say nothing, and `sys.exit('')` would pass: name the command instead.
+        failure = error.stderr.strip() or str(error)
+    # `docs` reports a missing pin once, though two of its checks find it.
+    for problem in dict.fromkeys(problems):
         print(problem)
-    sys.exit(1 if problems else 0)
+    sys.exit(failure or (1 if problems else 0))
 
 
 class SelfTest(unittest.TestCase):
@@ -228,14 +310,12 @@ class SelfTest(unittest.TestCase):
         'examples/render-pdf.ts': '',
         'examples/render_pdf_stream.py': '',
         'examples/auth-whoami/main.go': '',
-        'api-contract.pin': 'a' * 40 + ' v0.1.0\n',
         'CHANGELOG.md': '## [Unreleased]\n\n## [0.1.0]\n\n- First.\n',
     }
     INTEGRATION = {
         'README.md': ROUTES,
         PAGES + 'reference/api.mdx': ROUTES,
         'example-app/app.py': '',
-        'api-contract.pin': SDK['api-contract.pin'],
         'CHANGELOG.md': SDK['CHANGELOG.md'],
     }
     # Run from a git hook, GIT_DIR names the caller's repo; its config may sign or run hooks.
@@ -245,11 +325,45 @@ class SelfTest(unittest.TestCase):
         'GIT_CONFIG_NOSYSTEM': '1',
     }
 
+    @classmethod
+    def setUpClass(cls):
+        """The local stand-in for GitHub, holding the mirror: two tagged commits."""
+        directory = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(directory.cleanup)
+        cls.remotes = Path(directory.name)
+        mirror = cls.remotes / MIRROR
+        cls.first = cls.commit(mirror)
+        # Annotated, as the publish makes them, and one lightweight.
+        cls.git_in(mirror, 'tag', '-a', '-m', 'release', 'v0.1.0')
+        cls.git_in(mirror, 'tag', 'v0.1.0-dev.9')
+        cls.second = cls.commit(mirror)
+        cls.git_in(mirror, 'tag', '-a', '-m', 'dev', 'v0.2.0-dev.1')
+
+    @classmethod
+    def git_in(cls, directory, *args):
+        command = ['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *args]
+        run = subprocess.run(
+            command, cwd=directory, env=cls.ENV, check=True, capture_output=True, text=True,
+        )
+        return run.stdout.strip()
+
+    @classmethod
+    def commit(cls, directory):
+        """A commit of everything in `directory`, made a repo if it is none."""
+        directory.mkdir(parents=True, exist_ok=True)
+        cls.git_in(directory, 'init', '-q')
+        cls.git_in(directory, 'add', '-A')
+        cls.git_in(directory, 'commit', '-q', '--allow-empty', '-m', 'commit')
+        return cls.git_in(directory, 'rev-parse', 'HEAD')
+
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
-        self.write({'contract.json': json.dumps(self.CONTRACT)})
+        self.write({
+            'contract.json': json.dumps(self.CONTRACT),
+            'api-contract.pin': f'{self.first} v0.1.0\n',
+        })
 
     def write(self, files):
         for name, content in files.items():
@@ -258,23 +372,22 @@ class SelfTest(unittest.TestCase):
             path.write_text(content, encoding='utf-8')
 
     def git(self, *args):
-        command = ['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *args]
-        subprocess.run(command, cwd=self.root, env=self.ENV, check=True, capture_output=True)
+        return self.git_in(self.root, *args)
 
     def release(self, files):
         """A repo holding `files`, released as v0.1.0."""
         self.write(files)
-        self.git('init', '-q')
-        self.git('add', '-A')
-        self.git('commit', '-q', '-m', 'release')
+        self.commit(self.root)
         self.git('tag', 'v0.1.0')
 
-    def check(self, *args, contract='contract.json'):
+    def check(self, *args, contract='contract.json', **variables):
         env = {
             **self.ENV,
             'POLI_CONTRACT': str(self.root / contract) if contract else '',
+            'POLI_GITHUB_URL': str(self.remotes),
             # A directory without its own repo must not find one above it.
             'GIT_CEILING_DIRECTORIES': str(self.root.resolve().parent),
+            **variables,
         }
         run = subprocess.run(
             [sys.executable, os.path.abspath(__file__), *args],
@@ -403,7 +516,7 @@ class SelfTest(unittest.TestCase):
 
     def test_moved_pin_needs_a_changelog_entry(self):
         self.release(self.INTEGRATION)
-        moved = 'b' * 40 + ' v0.2.0-dev.1\n'
+        moved = f'{self.second} v0.2.0-dev.1\n'
         # Neither a pre-release nor a release of another branch is the last release.
         self.write({'api-contract.pin': moved})
         self.git('commit', '-q', '-a', '-m', 'moved')
@@ -415,7 +528,7 @@ class SelfTest(unittest.TestCase):
         no_entry = 'CHANGELOG.md: api-contract.pin moved since v0.1.0: add an "Unreleased" entry'
         released = '## [0.1.0]\n\n- First.\n'
         empty = '## [Unreleased]\n\n' + released
-        relabelled = 'a' * 40 + ' v0.1.0-dev.9\n'
+        relabelled = f'{self.first} v0.1.0-dev.9\n'
         cases = {
             'no entry': (moved, empty, [no_entry]),
             'an Unreleased entry': (moved, '## [Unreleased]\n\n- Realigned.\n\n' + released, []),
@@ -431,8 +544,9 @@ class SelfTest(unittest.TestCase):
                 self.assert_problems(self.check('docs'), *problems)
 
     def test_pin_added_since_the_last_release(self):
-        pin = self.INTEGRATION['api-contract.pin']
-        self.release({k: v for k, v in self.INTEGRATION.items() if k != 'api-contract.pin'})
+        pin = (self.root / 'api-contract.pin').read_text(encoding='utf-8')
+        (self.root / 'api-contract.pin').unlink()
+        self.release(self.INTEGRATION)
         self.write({'api-contract.pin': pin, 'CHANGELOG.md': '## [0.1.0]\n\n- First.\n'})
         self.assert_problems(
             self.check('docs'),
@@ -462,6 +576,96 @@ class SelfTest(unittest.TestCase):
         status, output = self.check('docs')
         self.assertEqual(status, 1, output)
         self.assertRegex(output, '^fatal: not a git repository')
+
+    def test_pin_label(self):
+        first, second = self.first, self.second
+        cases = {
+            'an annotated tag of the commit': (f'{first} v0.1.0\n', []),
+            'a lightweight tag of the commit': (f'{first} v0.1.0-dev.9\n', []),
+            'a label that is no tag': (
+                f'{first} v0.99.0\n', [f'api-contract.pin: v0.99.0 is not a tag of {MIRROR}'],
+            ),
+            'a tag of another commit': (
+                f'{first} v0.2.0-dev.1\n',
+                [f'api-contract.pin: v0.2.0-dev.1 tags {second}, not {first}'],
+            ),
+            'no label': (first, ['api-contract.pin: expected "<commit> <tag>"']),
+            'no pin': ('', ['api-contract.pin: missing or empty']),
+        }
+        for name, (pin, problems) in cases.items():
+            with self.subTest(name):
+                self.write({'api-contract.pin': pin})
+                # No contract: `pins` reads none.
+                self.assert_problems(self.check('pins', contract=None), *problems)
+
+    def test_docs_checks_the_label(self):
+        self.release(self.INTEGRATION)
+        self.write({'api-contract.pin': f'{self.first} v0.99.0\n'})
+        self.assert_problems(
+            self.check('docs'), f'api-contract.pin: v0.99.0 is not a tag of {MIRROR}',
+        )
+
+    def test_sdk_pin(self):
+        sdk = self.remotes / 'poli-page/sdk-test'
+        commits = {}
+        for name, contract in (('same', self.first), ('other', self.second), ('none', None)):
+            pin = sdk / 'api-contract.pin'
+            sdk.mkdir(parents=True, exist_ok=True)
+            if contract:
+                pin.write_text(f'{contract} v0.1.0\n', encoding='utf-8')
+            else:
+                pin.unlink()
+            commits[name] = self.commit(sdk)
+        repo = 'poli-page/sdk-test'
+        no_commit = f'sdk.pin: expected a 40-hex commit of {repo}'
+        cases = {
+            'the same contract': (commits['same'], []),
+            'another contract': (commits['other'], [
+                f'sdk.pin: {repo} at {commits["other"]} tests contract {self.second}, '
+                f'api-contract.pin names {self.first}',
+            ]),
+            'an SDK without a pin': (
+                commits['none'], [f'sdk.pin: {repo} has no api-contract.pin at {commits["none"]}'],
+            ),
+            'an empty SDK pin': ('', [no_commit]),
+            'not a commit': ('--upload-pack=false', [no_commit]),
+        }
+        with self.subTest('a release, without sdk.pin'):
+            self.assert_problems(self.check('pins', '--sdk', repo))
+        for name, (commit, problems) in cases.items():
+            with self.subTest(name):
+                self.write({'sdk.pin': commit})
+                self.assert_problems(self.check('pins', '--sdk', repo), *problems)
+        with self.subTest('a false label too'):
+            self.write({'api-contract.pin': f'{self.first} v0.99.0\n', 'sdk.pin': commits['same']})
+            self.assert_problems(
+                self.check('pins', '--sdk', repo),
+                f'api-contract.pin: v0.99.0 is not a tag of {MIRROR}',
+            )
+        with self.subTest('no pin of our own'):
+            self.write({'api-contract.pin': ''})
+            self.assert_problems(
+                self.check('pins', '--sdk', repo), 'api-contract.pin: missing or empty',
+            )
+
+    def test_a_failed_read_is_retried(self):
+        # A `git` whose first call fails, as a dropped connection does.
+        self.write({'bin/git': '#!/bin/sh\n'
+                    f'[ -e "{self.root}/failed" ] && exec "{shutil.which("git")}" "$@"\n'
+                    f': > "{self.root}/failed"\n'
+                    'echo "fatal: the connection dropped" >&2\nexit 128\n'})
+        (self.root / 'bin/git').chmod(0o755)
+        path = f'{self.root / "bin"}{os.pathsep}{os.environ["PATH"]}'
+        self.assert_problems(self.check('pins', PATH=path))
+        self.assertTrue((self.root / 'failed').exists())
+
+    def test_an_unreachable_remote_is_an_error(self):
+        self.release(self.INTEGRATION)
+        self.write({'README.md': 'GET /render/pdf\nGET /render/stream\n'})
+        status, output = self.check('docs', POLI_GITHUB_URL=str(self.root / 'absent'))
+        self.assertEqual(status, 1, output)
+        self.assertIn('README.md: GET /me is not documented', output)
+        self.assertIn('does not appear to be a git repository', output)
 
     def test_contract_is_required(self):
         status, output = self.check('docs', contract=None)
