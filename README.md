@@ -81,9 +81,10 @@ A test may apply these to a native result, and nothing else:
 - `localHelpers` and `localParams`: the helpers and params an SDK implements without the API.
 - `reservedCodes`: codes, with their status, that an SDK must know although no route answers them
   today.
-- `deprecated`: what a later version removes, keyed by a method (`render.pdf`), a `method.param`
-  (`render.pdf.metadata`) or an API code (`NOT_FOUND`), each `{ removeIn, use? }`: the contract
-  version `X.Y` that may remove it and its replacement; `{}` when there is none.
+- `deprecated`: what a later version removes or changes in a breaking way, keyed by a method
+  (`render.pdf`), a `method.param` (`render.pdf.metadata`) or an API code (`NOT_FOUND`), each
+  `{ removeIn, use? }`: the contract version `X.Y` from which that may happen and the replacement,
+  if any; `{}` when nothing is deprecated.
 - `coverage`: for each method, each of its params (`method.param`) and each code of
   `policy.apiCodes`, the ids of the `sdk` cases that call the method, send the param or end in the
   code.
@@ -160,13 +161,16 @@ line, 2 on a usage error.
   `POST /render/file` (`renderToFile`) and `GET /errors/not-found` (`render.pdf`). `call` is
   compared folded, so `render().pdfStream()` and `render.pdf_stream(input)` are the same call.
   `--no-file-helper` is for a runtime without a filesystem, which has no `renderToFile`.
-- `python3 check-consumer.py docs`: in a repo with an `example-app/` (an integration library),
-  `README.md` and the docs site document every `implDemo` route. In an SDK, every method of
+- `python3 check-consumer.py docs [--no-file-helper]`: in a repo with an `example-app/` (an
+  integration library), `README.md` and the docs site document every demo route `manifest` expects,
+  with the same `--no-file-helper`. In an SDK, every method of
   `sdkMethods` has a reference page (`docs/src/content/docs/reference/methods/render-pdf.mdx`), an
-  example in `examples/` named after it and a mention in `README.md`, and every code of
+  example in `examples/` named after it (neither empty) and a mention in `README.md`, which also
+  names each of `localHelpers`, and every code of
   `policy.apiCodes` is on `docs/src/content/docs/reference/errors.mdx`: generate the pages first.
-  In both, a moved `api-contract.pin` needs a `CHANGELOG.md` item above the released versions,
-  whatever changed in the mirror.
+  In both, a moved `api-contract.pin` needs a `CHANGELOG.md` item above the released versions
+  that names the pin label's major.minor (`0.2`, or the label itself, `v0.2.0-dev.1`), whatever
+  changed in the mirror.
   It reads the release tags, so check out the full history (`actions/checkout`: `fetch-depth: 0`).
   It also checks the label of `api-contract.pin` as `pins` does, so it needs the network.
 - `python3 check-consumer.py pins [--sdk <owner/repo>]`: the label in `api-contract.pin`

@@ -4,7 +4,7 @@
 Run from the repo root, with POLI_CONTRACT naming contract.json (`pins` needs none):
 
     check-consumer.py manifest [--no-file-helper] <manifest.json>...
-    check-consumer.py docs
+    check-consumer.py docs [--no-file-helper]
     check-consumer.py pins [--sdk <owner/repo>]
     check-consumer.py --self-test
 
@@ -61,6 +61,16 @@ def read(path):
     return path.read_text(encoding='utf-8') if path.is_file() else ''
 
 
+def has_content(path):
+    return path.is_file() and bool(path.read_bytes().strip())
+
+
+def demo_calls(contract, file_helper):
+    """`(call, method, route)` of every demo route, `renderToFile`'s only with a file helper."""
+    demo = [(name, d['method'], d['path']) for name, d in contract['implDemo'].items()]
+    return demo + [NEGATIVE] + ([FILE_HELPER] if file_helper else [])
+
+
 def manifest_problems(contract, files, file_helper):
     namespaces = namespaces_of(contract)
 
@@ -70,8 +80,7 @@ def manifest_problems(contract, files, file_helper):
             for call, method, route in rows
         }
 
-    demo = [(name, d['method'], d['path']) for name, d in contract['implDemo'].items()]
-    expected = by_key(demo + [NEGATIVE] + ([FILE_HELPER] if file_helper else []))
+    expected = by_key(demo_calls(contract, file_helper))
     problems = []
     for file in files:
         try:
@@ -90,7 +99,7 @@ def manifest_problems(contract, files, file_helper):
     return problems
 
 
-def integration_problems(contract):
+def integration_problems(contract, file_helper):
     """Every demo route is documented, in the README and on the docs site."""
     texts = {
         'README.md': read(Path('README.md')),
@@ -98,8 +107,7 @@ def integration_problems(contract):
     }
     problems = []
     for name, text in texts.items():
-        for demo in contract['implDemo'].values():
-            method, path = demo['method'], demo['path']
+        for _, method, path in demo_calls(contract, file_helper):
             route = re.escape(path).replace(re.escape('{id}'), r'(?:\{id\}|:id)')
             # `GET /path`, or two cells of a table; a longer route is another route.
             if not re.search(rf'\b{method}[\s`|]+{route}(?![\w/{{-])', text):
@@ -108,22 +116,32 @@ def integration_problems(contract):
 
 
 def sdk_problems(contract):
-    """Every method has a reference page and an example and is in the README; codes are listed."""
+    """Every method has a reference page and an example; the README and error page name it all."""
     namespaces = namespaces_of(contract)
     readme = re.sub(r'->|::', '.', read(Path('README.md')).replace('()', ''))
     chains = re.findall(r'[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+', readme)
     named = {fold_call(chain, namespaces) for chain in chains}
-    examples = {fold_name(path.stem) for path in Path('examples').glob('*')}
+    # An example is a file, or a directory with at least one file that has content.
+    examples = {
+        fold_name(path.stem) for path in Path('examples').glob('*')
+        if any(map(has_content, [path, *path.rglob('*')]))
+    }
     problems = []
     for method in (m['method'] for m in contract['sdkMethods']):
         slug = re.sub(r'(?<=[a-z0-9])(?=[A-Z])', '-', method).replace('.', '-').lower()
         page = PAGES / 'reference/methods' / f'{slug}.mdx'
-        if not page.is_file():
-            problems.append(f'{page}: missing ({method})')
+        if not has_content(page):
+            problems.append(f'{page}: missing or empty ({method})')
         if fold_name(method) not in examples:
-            problems.append(f'examples/: no example of {method}')
+            problems.append(f'examples/: no example of {method}, or an empty one')
         if fold_call(method, namespaces) not in named:
             problems.append(f'README.md: {method} is not named')
+    # A local helper may be a free function, so its own name is enough.
+    words = {fold_name(word) for word in re.findall(r'\w+', read(Path('README.md')))}
+    problems += [
+        f'README.md: {helper} is not named'
+        for helper in contract['localHelpers'] if fold_name(helper.split('.')[-1]) not in words
+    ]
     errors = PAGES / 'reference/errors.mdx'
     listed = set(re.findall(r'\w+', read(errors)))
     return problems + [
@@ -136,13 +154,16 @@ def git(*args, check=True):
     return subprocess.run(['git', *args], check=check, capture_output=True, text=True).stdout
 
 
-def has_unreleased_entry(changelog, releases):
-    """An item in a `## ` section above the first released one."""
+def has_unreleased_entry(changelog, releases, minor):
+    """An item naming `minor` in a `## ` section above the first released one."""
+    named = rf'(?<![\d.]){re.escape(minor)}(?!\d)'  # Not inside 10.2, 1.0.2 or 0.20.
     for section in re.split(r'^## ', changelog, flags=re.M)[1:]:
         version = re.search(r'\d+\.\d+\.\d+', section.partition('\n')[0])
         if version and f'v{version[0]}' in releases:
             return False
-        if re.search(r'^\s*[-*] ', section, flags=re.M):
+        # An item runs on through its indented lines, blank lines between them included.
+        items = re.findall(r'^[ \t]*[-*] .*(?:\n+[ \t]+.*)*', section, flags=re.M)
+        if any(re.search(named, item) for item in items):
             return True
     return False
 
@@ -163,10 +184,12 @@ def changelog_problems():
         released = git('show', f'{releases[0]}:api-contract.pin', check=False).split()
         if released[:1] == pin[:1]:
             return []
-    if has_unreleased_entry(read(Path('CHANGELOG.md')), releases):
+    # Without a versioned label there is nothing to name: `label_problems` refuses such a pin.
+    version = re.search(r'\d+\.\d+', ' '.join(pin[1:2]))
+    if not version or has_unreleased_entry(read(Path('CHANGELOG.md')), releases, version[0]):
         return []
     state = f'moved since {releases[0]}' if releases else 'was never released'
-    return [f'CHANGELOG.md: api-contract.pin {state}: add an "Unreleased" entry']
+    return [f'CHANGELOG.md: api-contract.pin {state}: add an "Unreleased" entry naming {version[0]}']
 
 
 def git_remote(*args):
@@ -239,13 +262,18 @@ def main():
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     commands = parser.add_subparsers(dest='command', required=True)
-    manifest = commands.add_parser('manifest', help='check demo manifests against implDemo')
-    manifest.add_argument(
+    file_helper = argparse.ArgumentParser(add_help=False)
+    file_helper.add_argument(
         '--no-file-helper', action='store_true',
         help='for a runtime without a filesystem, which has no renderToFile',
     )
+    manifest = commands.add_parser(
+        'manifest', parents=[file_helper], help='check demo manifests against implDemo',
+    )
     manifest.add_argument('files', nargs='+')
-    commands.add_parser('docs', help='check docs coverage, the changelog and the pin label')
+    commands.add_parser(
+        'docs', parents=[file_helper], help='check docs coverage, the changelog and the pin label',
+    )
     pins = commands.add_parser('pins', help='check the pin label and, with --sdk, the SDK pin')
     pins.add_argument('--sdk', metavar='owner/repo', help='the repo whose commit sdk.pin names')
     args = parser.parse_args()
@@ -265,8 +293,10 @@ def main():
         elif args.command == 'manifest':
             problems += manifest_problems(contract, args.files, not args.no_file_helper)
         else:
-            coverage = integration_problems if Path('example-app').is_dir() else sdk_problems
-            problems += coverage(contract)
+            if Path('example-app').is_dir():
+                problems += integration_problems(contract, not args.no_file_helper)
+            else:
+                problems += sdk_problems(contract)
             problems += changelog_problems()
             problems += label_problems()
     except subprocess.CalledProcessError as error:
@@ -289,6 +319,7 @@ class SelfTest(unittest.TestCase):
             'render.pdfStream': {'method': 'GET', 'path': '/render/stream'},
             'auth.whoami': {'method': 'GET', 'path': '/me'},
         },
+        'localHelpers': ['documents.verifyBytes', 'documents.verifyFile'],
         'policy': {'apiCodes': {'NOT_FOUND': 404, 'PROJECT_NOT_FOUND': 404}},
     }
     CALLS = [
@@ -298,18 +329,22 @@ class SelfTest(unittest.TestCase):
         ('renderToFile(client, input, path)', 'POST', '/render/file'),
         ('render.pdf(input)', 'GET', '/errors/not-found'),
     ]
-    ROUTES = 'GET /render/pdf\n| `GET` | `/render/stream` |\n- `GET /me`\n'
+    ROUTES = (
+        'GET /render/pdf\n| `GET` | `/render/stream` |\n- `GET /me`\n'
+        'GET /errors/not-found\nPOST /render/file\n'
+    )
     PAGES = 'docs/src/content/docs/'
     SDK = {
         'README.md': '`Render::pdf(input)`, `client.render().pdf_stream()`, '
-        '`$client->auth->whoami()`',
+        '`$client->auth->whoami()`, `client.documents.verify_bytes(pdf)`, `VerifyFile(path)`',
         PAGES + 'reference/errors.mdx': '"NOT_FOUND" PROJECT_NOT_FOUND',
-        PAGES + 'reference/methods/render-pdf.mdx': '',
-        PAGES + 'reference/methods/render-pdf-stream.mdx': '',
-        PAGES + 'reference/methods/auth-whoami.mdx': '',
-        'examples/render-pdf.ts': '',
-        'examples/render_pdf_stream.py': '',
-        'examples/auth-whoami/main.go': '',
+        PAGES + 'reference/methods/render-pdf.mdx': '# render.pdf',
+        PAGES + 'reference/methods/render-pdf-stream.mdx': '# render.pdfStream',
+        PAGES + 'reference/methods/auth-whoami.mdx': '# auth.whoami',
+        'examples/render-pdf.ts': 'render.pdf()',
+        'examples/render_pdf_stream.py': 'render.pdf_stream()',
+        'examples/auth-whoami/main.go': 'Whoami()',
+        'examples/auth-whoami/go.sum': '',
         'CHANGELOG.md': '## [Unreleased]\n\n## [0.1.0]\n\n- First.\n',
     }
     INTEGRATION = {
@@ -483,10 +518,21 @@ class SelfTest(unittest.TestCase):
         })
         self.assert_problems(
             self.check('docs'),
-            self.PAGES + 'reference/methods/render-pdf.mdx: missing (render.pdf)',
-            'examples/: no example of render.pdfStream',
+            self.PAGES + 'reference/methods/render-pdf.mdx: missing or empty (render.pdf)',
+            'examples/: no example of render.pdfStream, or an empty one',
             'README.md: render.pdf is not named',
+            'README.md: documents.verifyBytes is not named',
+            'README.md: documents.verifyFile is not named',
             self.PAGES + 'reference/errors.mdx: NOT_FOUND is not listed',
+        )
+
+    def test_empty_pages_and_examples(self):
+        page = self.PAGES + 'reference/methods/render-pdf.mdx'
+        self.release({**self.SDK, page: '\n', 'examples/auth-whoami/main.go': ''})
+        self.assert_problems(
+            self.check('docs'),
+            f'{page}: missing or empty (render.pdf)',
+            'examples/: no example of auth.whoami, or an empty one',
         )
 
     def test_integration_docs(self):
@@ -498,17 +544,28 @@ class SelfTest(unittest.TestCase):
         self.write({'contract.json': json.dumps(contract)})
         for spelling in ('{id}', ':id'):
             with self.subTest(spelling):
-                route = f'GET /documents/{spelling}/preview\n'
+                route = f'GET /documents/{spelling}/preview\n{self.ROUTES}'
                 self.write({'README.md': route, self.PAGES + 'reference/api.mdx': route})
                 self.assert_problems(self.check('docs'))
         self.write({'contract.json': json.dumps(self.CONTRACT)})
+        happy = self.ROUTES.split('GET /errors')[0]
+        self.write({'README.md': happy, self.PAGES + 'reference/api.mdx': happy})
+        documents = ('README.md', 'docs/src/content/docs')
+        negative = [f'{name}: GET /errors/not-found is not documented' for name in documents]
+        self.assert_problems(
+            self.check('docs'),
+            *negative,
+            *(f'{name}: POST /render/file is not documented' for name in documents),
+        )
+        self.assert_problems(self.check('docs', '--no-file-helper'), *negative)
         self.write({
             # A longer route does not document a shorter one, nor another method the route.
             'README.md': 'GET /render/pdf/raw\nGET /render/stream\nPOST /me\n',
             self.PAGES + 'reference/api.mdx': 'GET /render/pdf?name=Ada\nGET /me\n',
         })
         self.assert_problems(
-            self.check('docs'),
+            self.check('docs', '--no-file-helper'),
+            *negative,
             'README.md: GET /render/pdf is not documented',
             'README.md: GET /me is not documented',
             'docs/src/content/docs: GET /render/stream is not documented',
@@ -525,15 +582,32 @@ class SelfTest(unittest.TestCase):
         self.git('commit', '-q', '--allow-empty', '-m', 'other')
         self.git('tag', 'v9.0.0')
         self.git('checkout', '-q', '-')
-        no_entry = 'CHANGELOG.md: api-contract.pin moved since v0.1.0: add an "Unreleased" entry'
-        released = '## [0.1.0]\n\n- First.\n'
+        no_entry = ('CHANGELOG.md: api-contract.pin moved since v0.1.0: '
+                    'add an "Unreleased" entry naming 0.2')
+        released = '## [0.1.0]\n\n- First, ahead of 0.2.\n'
+        unreleased = '## [Unreleased]\n\n{}\n\n' + released
         empty = '## [Unreleased]\n\n' + released
         relabelled = f'{self.first} v0.1.0-dev.9\n'
         cases = {
             'no entry': (moved, empty, [no_entry]),
-            'an Unreleased entry': (moved, '## [Unreleased]\n\n- Realigned.\n\n' + released, []),
+            'an entry naming the label': (
+                moved, unreleased.format('- Realigned on v0.2.0-dev.1.'), [],
+            ),
+            'an entry naming the major.minor, wrapped': (
+                moved, unreleased.format('* Realigned on the contract\n  of 0.2.'), [],
+            ),
+            'an entry naming the major.minor in a second paragraph': (
+                moved, unreleased.format('- Realigned.\n\n  It is now 0.2.'), [],
+            ),
+            'an entry naming no version': (moved, unreleased.format('- Realigned.'), [no_entry]),
+            'an entry naming other versions': (
+                moved, unreleased.format('- Realigned on 0.20, 10.2 and 1.0.2.'), [no_entry],
+            ),
+            'the version outside an item': (
+                moved, unreleased.format('Contract 0.2.\n\n- Realigned.'), [no_entry],
+            ),
             'a version not tagged yet': (
-                moved, '## [Unreleased]\n\n## [0.2.0]\n\n- Realigned.\n\n' + released, [],
+                moved, '## [Unreleased]\n\n## [0.2.0]\n\n- Contract 0.2.\n\n' + released, [],
             ),
             'the released commit under another label': (relabelled, empty, []),
             'no pin': ('', empty, ['api-contract.pin: missing or empty']),
@@ -550,7 +624,8 @@ class SelfTest(unittest.TestCase):
         self.write({'api-contract.pin': pin, 'CHANGELOG.md': '## [0.1.0]\n\n- First.\n'})
         self.assert_problems(
             self.check('docs'),
-            'CHANGELOG.md: api-contract.pin moved since v0.1.0: add an "Unreleased" entry',
+            'CHANGELOG.md: api-contract.pin moved since v0.1.0: add an "Unreleased" entry '
+            'naming 0.1',
         )
 
     def test_pin_never_released(self):
@@ -558,7 +633,8 @@ class SelfTest(unittest.TestCase):
         self.git('init', '-q')
         self.assert_problems(
             self.check('docs'),
-            'CHANGELOG.md: api-contract.pin was never released: add an "Unreleased" entry',
+            'CHANGELOG.md: api-contract.pin was never released: add an "Unreleased" entry '
+            'naming 0.1',
         )
 
     def test_shallow_clone_is_refused(self):
