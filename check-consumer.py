@@ -23,6 +23,7 @@ import sys
 import tempfile
 import time
 import unittest
+from http import HTTPStatus
 from pathlib import Path
 
 # The contract format this script reads; it is published beside that contract.json.
@@ -34,8 +35,10 @@ FILE_HELPER = ('renderToFile', 'POST', '/render/file')
 # The repo whose tags `api-contract.pin` names.
 MIRROR = 'poli-page/api-contract'
 NO_PIN = 'api-contract.pin: missing or empty'
-# A file name is no call: `render.py`, `documents.controller.ts`.
-SOURCE_FILE = r'\.(?:py|rb|php|go|java|cs|rs|ts|tsx|js|mjs)$'
+# A file name is no call: `render.py`, `documents.controller.ts`, `render.md`.
+SOURCE_FILE = r'\.(?:py|rb|php|go|java|kt|cs|rs|ts|tsx|js|jsx|mjs|md|mdx|html)$'
+# A set of ints: before Python 3.12, `120 in HTTPStatus` raises.
+HTTP_STATUSES = frozenset(map(int, HTTPStatus))
 
 
 def fold_name(name):
@@ -179,7 +182,9 @@ def status_problems(page, statuses):
     for line in read(page).splitlines():
         codes = [word for word in re.findall(r'\w+', line) if word in statuses]
         allowed = {str(statuses[code]) for code in codes}
-        stated = re.findall(r'\b[1-5]\d\d\b', line)
+        # Not the head or tail of 1,500 or 2.200, which are one quantity each.
+        numbers = re.findall(r'(?<!\d[.,])\b\d{3}\b(?![.,]\d)', line)
+        stated = [n for n in numbers if int(n) in HTTP_STATUSES]
         if codes and stated and allowed.isdisjoint(stated):
             names = ', '.join(dict.fromkeys(codes))
             problems.append(f'{page}: {", ".join(stated)} is not the status of {names}')
@@ -659,7 +664,10 @@ class SelfTest(unittest.TestCase):
                 '`render_to_file`', '`polipage.RenderToFile(ctx, path)`',
                 '`client.renderToFile` streams `render.pdfStream`',
             ),
-            'GET /me': ('the key\'s identity', 'not the `render_to_file` helper'),
+            'GET /me': (
+                'the key\'s identity', 'not the `render_to_file` helper', '[render](render.md)',
+                '`render.html`', '`render.mdx`', '`render.kt`', '`render.jsx`',
+            ),
             'GET /render/pdf': ('in `app/routes/render.py`', '[source](documents.controller.ts)'),
         }
         wrong = [
@@ -691,6 +699,11 @@ class SelfTest(unittest.TestCase):
         cases = {
             'the status of the code': (row.format('404: a removed route.'), []),
             'no status': (row.format('A removed route, after 1000 ms.'), []),
+            'numbers that are no status': (
+                '| RATE_LIMIT_EXCEEDED | Over 120 requests per 60 s |', [],
+            ),
+            'parts of a longer number': (row.format('1,500 ms, 2.200 s or 200,000 calls.'), []),
+            'statuses in a list': (row.format('404, 410.'), []),
             'a status without a code': ('## 200', []),
             'a wrong status': (row.format('410: gone.'), ['410 is not the status of NOT_FOUND']),
             'two codes of one status': ('| 404 | NOT_FOUND, PROJECT_NOT_FOUND |', []),

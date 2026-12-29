@@ -171,13 +171,15 @@ line, 2 on a usage error.
   integration library), `README.md` and the docs site document every demo route `manifest` expects,
   with the same `--no-file-helper`. A line that documents one of those routes and names an SDK
   method (`Render.PdfAsync`, `render.pdf`) must name the route's own call, in any spelling; a line
-  that names none is valid, a source file name (`render.py`) being no method. In an SDK, every method of
+  that names none is valid, a source or page file name (`render.py`, `render.md`) being no method.
+  In an SDK, every method of
   `sdkMethods` has a reference page (`docs/src/content/docs/reference/methods/render-pdf.mdx`), an
   example in `examples/` named after it (neither empty) and a mention in `README.md`, which also
   names each of `localHelpers`, and every code of
   `policy.apiCodes` is on `docs/src/content/docs/reference/errors.mdx`: generate the pages first.
-  There, a line of a code that states statuses (100 to 599) states the code's own among them
-  (with several codes, one of theirs); a line with no status is valid.
+  There, a line of a code that states registered HTTP statuses states the code's own among them
+  (with several codes, one of theirs); a line with no status is valid. A quantity equal to one
+  (200) is still read as a status, but a part of a longer number (`1,200`, `2.200`) is not.
   In both, a moved `api-contract.pin` needs a `CHANGELOG.md` item above the released versions
   that names the pin label's major.minor (`0.2`, or the label itself, `v0.2.0-dev.1`), whatever
   changed in the mirror.
