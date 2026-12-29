@@ -262,9 +262,10 @@ tell what it takes. `surface.map` is a JSON file of the SDK repo:
 
 A type mapped to a param that has `options` must have exactly those fields, but for the contract's
 `localParams`, each required or optional as the option is; an annotated param that gives such a param
-(`thumbnails`) fails unless its type is mapped to it. A type mapped to a list may have no public
-field outside it, and must have every field it lists. Ruby's `**options` names no type: its fields are not compared, and a list for
-it is just taken.
+(`thumbnails`) fails unless its type is mapped to it, with a message that names that param (and says
+to take it out of a type that holds it as a field). A type mapped to a list may have no public field
+outside it, and must have every field it lists; an inline type fails, asking for a named one. Ruby's
+`**options` names no type: its fields are not compared, and a list for it is just taken.
 
 A caller may leave out a param that has a default, a splat or variadic, a TypeScript `?`, a C#
 `params` array, a Java `@Nullable` or a Rust `Option`. A field is optional with a TypeScript `?`; in

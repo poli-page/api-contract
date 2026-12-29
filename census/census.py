@@ -474,9 +474,12 @@ def signature_takes(contract, surface, method, signature, source):
         if sdk == 'go' and fields and not any(fields.values()):
             required = False
         if isinstance(mapped, list):
-            # Only a param with no annotation has no type to check: an inline type is not declared.
-            checked = type_name or (name if annotation else '')
-            gives = listed_params(contract, sdk, checked, mapped, method, source)
+            if annotation and not type_name:
+                source.problems.append(
+                    f'param {name}: give it a named type, surface.map lists the fields of one')
+                gives = {}
+            else:  # A param with no annotation has no type to check.
+                gives = listed_params(contract, sdk, type_name, mapped, method, source)
         elif mapped:
             gives = {mapped: True}
             options = with_options.get(fold(mapped, sdk))
@@ -486,9 +489,13 @@ def signature_takes(contract, surface, method, signature, source):
             gives = fields or {name: True}
         # Only a type mapped to the param itself has its options compared, not one mapped to a list.
         if annotation and not (type_name and isinstance(mapped, str)):
-            if any(fold(each, sdk) in with_options for each in gives):
+            target = next((each for each in gives if fold(each, sdk) in with_options), None)
+            if target:
+                # A type with fields holds the target as one: mapped to it, it would not match.
+                fix = (f'take {target} out of its type, into a param of its own with a named type, '
+                       'and map that type' if fields else 'map a named type of it')
                 source.problems.append(
-                    f'param {name}: map its type in surface.map params, '
+                    f'param {name}: {fix} to {target} in surface.map params, '
                     'its options are not compared')
         for each, needed in gives.items():
             key = fold(each, sdk)
