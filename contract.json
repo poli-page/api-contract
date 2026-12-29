@@ -23860,6 +23860,106 @@
       "expect": {
         "contentType": "application/json",
         "json": {
+          "code": "VALIDATION_ERROR",
+          "message": "Request validation failed",
+          "requestId": "req_impl_refused_width",
+          "status": 400
+        },
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "thumbnails": {
+                "width": 2001
+              }
+            },
+            "method": "POST",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
+          }
+        ],
+        "status": 400
+      },
+      "id": "impl.documents-thumbnails-refused-width",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails?width=2001"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_impl_refused_width"
+          },
+          "json": {
+            "detail": "Request validation failed",
+            "error": "VALIDATION_ERROR",
+            "issues": {
+              "thumbnails.width": [
+                "Too big: expected number to be <=2000"
+              ]
+            },
+            "requestId": "req_impl_refused_width"
+          },
+          "status": 400
+        }
+      ],
+      "title": "GET /documents/{id}/thumbnails passes on the API refusal of width 2001"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "json": {
+          "code": "VALIDATION_ERROR",
+          "message": "Request validation failed",
+          "requestId": "req_impl_refused_small_width",
+          "status": 400
+        },
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "thumbnails": {
+                "width": 1
+              }
+            },
+            "method": "POST",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
+          }
+        ],
+        "status": 400
+      },
+      "id": "impl.documents-thumbnails-refused-small-width",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails?width=1"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_impl_refused_small_width"
+          },
+          "json": {
+            "detail": "Request validation failed",
+            "error": "VALIDATION_ERROR",
+            "issues": {
+              "thumbnails.width": [
+                "Too small: expected number to be >=50"
+              ]
+            },
+            "requestId": "req_impl_refused_small_width"
+          },
+          "status": 400
+        }
+      ],
+      "title": "GET /documents/{id}/thumbnails passes on the API refusal of width 1"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
+        "json": {
           "code": "network_error",
           "message": "Network request failed",
           "requestId": null,
