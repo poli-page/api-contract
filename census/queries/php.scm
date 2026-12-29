@@ -1,5 +1,6 @@
 ; What census.py reads in a PHP file, by capture name:
-; @declared a type; @owner with its @method and @params, @field (with its @member) or @base;
+; @declared a type; @owner with its @method and @params, @field (with its @member),
+; @attribute or @base;
 ; @symbol a function; @code with its @value (and @member), a string constant.
 
 (class_declaration name: (name) @declared)
@@ -30,3 +31,9 @@
   (string (string_content) @value)
   (encapsed_string (string_content) @value)
 ])) @member
+
+; A client member that is no method and no field of an options type.
+(_ name: (name) @owner body: (declaration_list (property_declaration
+  (property_element name: (variable_name (name) @attribute))) @member))
+(_ name: (name) @owner body: (declaration_list (const_declaration
+  (const_element . (name) @attribute)) @member))

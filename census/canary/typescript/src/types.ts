@@ -55,3 +55,11 @@ export class AuthNamespace extends Identified {
 		return [this.client, this.#key, options];
 	}
 }
+
+export class PoliPage {
+	readonly render: RenderNamespace;
+	readonly documents: DocumentsNamespace;
+	readonly auth: AuthNamespace;
+	readonly fakeNamespace: RenderNamespace;
+	fakeRaw(input: RenderInput): unknown {} // fake
+}

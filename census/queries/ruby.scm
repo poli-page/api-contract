@@ -41,3 +41,22 @@
 ((assignment left: (constant) @code
   right: (call receiver: (string (string_content) @value) method: (identifier) @call))
   (#eq? @call "freeze"))
+
+; A client member that is no method and no field of an options type.
+((_ name: [(constant) (scope_resolution)] @owner
+  body: (body_statement (call
+    method: (identifier) @call arguments: (argument_list) @accessors)))
+  (#match? @call "^attr_(reader|writer|accessor)$"))
+((class name: (_) @owner
+  body: (body_statement (singleton_class body: (body_statement (call
+    method: (identifier) @call arguments: (argument_list) @accessors)))))
+  (#match? @call "^attr_(reader|writer|accessor)$"))
+; `private attr_reader :x`
+((_ name: [(constant) (scope_resolution)] @owner
+  body: (body_statement (call arguments: (argument_list (call
+    method: (identifier) @call arguments: (argument_list) @accessors)))))
+  (#match? @call "^attr_(reader|writer|accessor)$"))
+(class name: (_) @owner body: (body_statement (assignment left: (constant) @attribute)))
+(class name: (_) @owner body: (body_statement (singleton_method name: (_) @attribute)))
+(class name: (_) @owner
+  body: (body_statement (singleton_class body: (body_statement (method name: (_) @attribute)))))

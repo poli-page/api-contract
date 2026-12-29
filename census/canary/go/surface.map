@@ -10,6 +10,7 @@
 		"documents.verifyBytes": "fs.go:VerifyBytes",
 		"documents.verifyFile": "fs.go:VerifyFile"
 	},
+	"client": ["PoliPage"],
 	"codes": ["errors.go"],
 	"params": {
 		"Context": "signal",

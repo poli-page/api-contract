@@ -23,3 +23,13 @@
 
 (module (function_definition name: (identifier) @symbol))
 (module (decorated_definition definition: (function_definition name: (identifier) @symbol)))
+
+; A client member that is no method and no field of an options type.
+(class_definition name: (identifier) @owner
+  body: (block (expression_statement (assignment left: (identifier) @attribute))))
+; `self.x = ...`, at any depth: census.py finds the class.
+((assignment left: [
+  (attribute object: (identifier) @receiver attribute: (identifier) @attribute)
+  (pattern_list (attribute object: (identifier) @receiver attribute: (identifier) @attribute))
+])
+  (#eq? @receiver "self"))

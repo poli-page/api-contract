@@ -1,5 +1,6 @@
 ; What census.py reads in a C# file, by capture name:
-; @declared a type; @owner with its @method and @params, @field (with its @member) or @base;
+; @declared a type; @owner with its @method and @params, @field (with its @member),
+; @attribute or @base;
 ; @symbol a public method; @code with its @value, a public string constant.
 
 (class_declaration name: (identifier) @declared)
@@ -41,3 +42,16 @@
   ])))
   (#eq? @visibility "public")
   (#match? @kind "^(const|readonly)$"))
+
+; A client member that is no method and no field of an options type.
+((_ name: (identifier) @owner body: (declaration_list (event_field_declaration
+  (modifier) @visibility
+  (variable_declaration (variable_declarator name: (identifier) @attribute)))))
+  (#eq? @visibility "public"))
+((_ name: (identifier) @owner body: (declaration_list (event_declaration
+  (modifier) @visibility name: (identifier) @attribute)))
+  (#eq? @visibility "public"))
+(interface_declaration name: (identifier) @owner body: (declaration_list (property_declaration
+  name: (identifier) @attribute) @member))
+(interface_declaration name: (identifier) @owner body: (declaration_list (event_field_declaration
+  (variable_declaration (variable_declarator name: (identifier) @attribute))) @member))

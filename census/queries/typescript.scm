@@ -44,3 +44,12 @@
 (program (export_statement declaration: (function_declaration name: (identifier) @symbol)))
 (program (export_statement
   declaration: (lexical_declaration (variable_declarator name: (identifier) @symbol))))
+
+; A client member that is no method and no field of an options type.
+(_ name: (type_identifier) @owner
+  body: (class_body (public_field_definition name: (property_identifier) @attribute) @member))
+; `constructor(public a)`, `constructor(readonly a)`
+(_ name: (type_identifier) @owner
+  body: (class_body (method_definition
+    parameters: (formal_parameters
+      (_ [(accessibility_modifier) "readonly"] pattern: (identifier) @attribute) @member))))

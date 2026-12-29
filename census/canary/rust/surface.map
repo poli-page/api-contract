@@ -10,6 +10,8 @@
 		"documents.verifyBytes": "src/fs.rs:verify_bytes",
 		"documents.verifyFile": "src/fs.rs:verify_file"
 	},
+	"client": ["PoliPage"],
+	"clientMembers": { "new": "the constructor" },
 	"codes": ["src/error.rs"],
 	"params": { "ThumbnailOptions": "thumbnails" },
 	"localParams": ["idempotencyKey"]

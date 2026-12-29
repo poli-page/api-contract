@@ -1,5 +1,6 @@
 ; What census.py reads in a Java file, by capture name:
-; @declared a type; @owner with its @method and @params, @field (with its @member) or @base;
+; @declared a type; @owner with its @method and @params, @field (with its @member),
+; @attribute or @base;
 ; @symbol a public method; @code with its @value, a public string constant.
 
 (class_declaration name: (identifier) @declared)
@@ -30,3 +31,7 @@
 (interface_body (constant_declaration
   declarator: (variable_declarator
     name: (identifier) @code value: (string_literal (string_fragment) @value))) @member)
+
+; A client member that is no method and no field of an options type.
+(interface_declaration name: (identifier) @owner body: (interface_body (constant_declaration
+  declarator: (variable_declarator name: (identifier) @attribute))))

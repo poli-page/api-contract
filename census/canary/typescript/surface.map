@@ -10,6 +10,7 @@
 		"documents.verifyBytes": "src/node.ts:verifyBytes",
 		"documents.verifyFile": "src/node.ts:verifyFile"
 	},
+	"client": ["PoliPage"],
 	"codes": ["src/error.ts:ErrorCode"],
 	"params": { "ThumbnailOptions": "thumbnails" },
 	"localParams": ["signal", "idempotencyKey"]

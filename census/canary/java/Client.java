@@ -55,3 +55,23 @@ public record Auth() {
     return null;
   }
 }
+
+public final class PoliPage implements AutoCloseable {
+  public Render render() {
+    return null;
+  }
+
+  public Documents documents() {
+    return null;
+  }
+
+  public Auth auth() {
+    return null;
+  }
+
+  public Render fakeNamespace;
+
+  public void fakeRaw() {}
+
+  public void close() {}
+}

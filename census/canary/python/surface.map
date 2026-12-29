@@ -10,6 +10,7 @@
 		"documents.verifyBytes": "canary/fs.py:verify_bytes",
 		"documents.verifyFile": "canary/fs.py:verify_file"
 	},
+	"client": ["PoliPage"],
 	"codes": ["canary/error_codes.py"],
 	"params": { "ThumbnailOptions": "thumbnails" },
 	"localParams": ["timeout", "idempotencyKey"]

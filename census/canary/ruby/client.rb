@@ -62,4 +62,13 @@ module Canary
   class Auth
     include Identified
   end
+
+  class PoliPage
+    attr_reader :render, :documents, :auth
+    attr_reader :fake_namespace
+
+    def initialize; end
+
+    def fake_raw; end
+  end
 end

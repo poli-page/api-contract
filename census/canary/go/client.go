@@ -40,3 +40,12 @@ type identified struct{}
 func (identified) Whoami(ctx context.Context, opts ...option.RequestOption) error { return nil }
 
 type Auth struct{ *identified }
+
+type PoliPage struct {
+	Render        *Render
+	Documents     *Documents
+	Auth          *Auth
+	FakeNamespace *Render
+}
+
+func (p *PoliPage) FakeRaw(ctx context.Context) {}

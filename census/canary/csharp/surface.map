@@ -10,6 +10,8 @@
 		"documents.verifyBytes": "Integrity.cs:VerifyBytesAsync",
 		"documents.verifyFile": "Integrity.cs:VerifyFileAsync"
 	},
+	"client": ["PoliPage"],
+	"clientMembers": { "Dispose": "releases the connections" },
 	"codes": ["PoliPageErrorCode.cs"],
 	"params": {
 		"CancellationToken": "signal",

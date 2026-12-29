@@ -201,9 +201,9 @@ on any other download error.
 The check that an SDK's public methods, params and error codes are those of the contract, nothing
 missing and nothing extra, each param and thumbnail option required or optional as there; types are
 not compared (Python 3.9+). The one exception: Java's `documents` types may have
-`downloadPdf`, its descriptor's helper. Download the whole directory at the pinned commit, next to
-`contract.json`, then run from the SDK's repo root, with `POLI_CONTRACT` naming that
-`contract.json`:
+`downloadPdf`, its descriptor's helper. Every public member of the client types must be accounted
+for. Download the whole directory at the pinned commit, next to `contract.json`, then run from the
+SDK's repo root, with `POLI_CONTRACT` naming that `contract.json`:
 
 - `pip install -r census/requirements.txt`: the tree-sitter grammars, pinned by hash.
 - `python3 census/census.py [surface.map]`: reads the sources the map names. It exits 0 when all is
@@ -216,7 +216,7 @@ A release pinned to a stable tag without `census/` skips it, on the conditions g
 
 It reads the eight SDK languages (`"sdk"`: `node`, `python`, `go`, `java`, `csharp`, `php`, `ruby`
 or `rust`). Only what a language makes public counts: in Rust `pub` alone, in Ruby what `private`,
-`protected` and `private_class_method` do not hide. A Ruby `alias` or `alias_method` in a mapped
+`protected`, `private_class_method` and `private_constant` do not hide. A Ruby `alias` or `alias_method` in a mapped
 type fails, unless it names a `_` method or is given to `private` or `protected`: the census cannot
 tell what it takes. `surface.map` is a JSON file of the SDK repo:
 
@@ -229,6 +229,8 @@ tell what it takes. `surface.map` is a JSON file of the SDK repo:
 		"documents": ["DocumentsNamespace"],
 		"auth": ["AuthNamespace"]
 	},
+	"client": ["PoliPage"],
+	"clientMembers": { "close": "releases the connections" },
 	"codes": ["src/error.ts:ErrorCode"],
 	"members": { "documents.verifyFile": "src/node.ts:verifyFile" },
 	"params": { "ThumbnailOptions": "thumbnails" },
@@ -237,9 +239,18 @@ tell what it takes. `surface.map` is a JSON file of the SDK repo:
 ```
 
 - `files`: the sources declaring the public types, their bases and their options types. A base that
-  none of them declares fails (but `ABC`, `Generic`, `Protocol`, `TypedDict` and `object`).
+  none of them declares fails (but `ABC`, `Generic`, `Protocol`, `TypedDict`, `object`,
+  `AutoCloseable`, `Closeable`, `IDisposable` and `IAsyncDisposable`).
 - `types`: the types of each namespace. Each is compared on its own, so list the sync and the async
   one. `file:Type` reads the type from that file only (Rust's `Render` and `blocking::Render`).
+- `client` (required): the list of the client types (`["PoliPage"]`, with the async one if there is
+  one; `file:Type` as in `types`). Each public member of them, inherited or not (method, field,
+  property, accessor, event or constant), must be a namespace of the contract that takes no param, a
+  local helper that `members` maps to the file declaring it on the client, or listed in
+  `clientMembers`. A client type in which no member is found fails. Free functions and the members of
+  result types are not read.
+- `clientMembers` (optional): the other public members of the client types, each with the reason it
+  is there (`{ "close": "releases the connections" }`). A name no client type has fails.
 - `codes`: where the error codes are: `file:TypeAlias` in TypeScript, a module of upper-case
   constants in Python, elsewhere a file whose public string constants are all error codes.
 - `members` (optional): each local helper that is not a method of those types, as `file:symbol`; the

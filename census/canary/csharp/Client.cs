@@ -40,3 +40,15 @@ public sealed record Auth
     public Task<Identity> WhoAmIAsync(
         CancellationToken cancellationToken = default, params RequestOptions[] options) => null!;
 }
+
+public sealed class PoliPage : IDisposable
+{
+    public Render Render { get; }
+    public Documents Documents { get; }
+    public Auth Auth { get; }
+    public Render FakeNamespace { get; }
+
+    public void FakeRaw() { }
+
+    public void Dispose() { }
+}

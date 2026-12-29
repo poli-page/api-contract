@@ -10,6 +10,7 @@
 		"documents.verifyBytes": "functions.php:verifyBytes",
 		"documents.verifyFile": "functions.php:verifyFile"
 	},
+	"client": ["PoliPage"],
 	"codes": ["PoliPageException.php"],
 	"params": { "ThumbnailOptions": "thumbnails" },
 	"localParams": ["idempotencyKey"]

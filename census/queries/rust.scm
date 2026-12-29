@@ -23,3 +23,8 @@
   (raw_string_literal (string_content) @value)
 ])
   (#eq? @visibility "pub"))
+
+; A client member that is no method and no field of an options type.
+((impl_item !trait type: (_) @owner body: (declaration_list (const_item
+  (visibility_modifier) @visibility name: (identifier) @attribute)))
+  (#eq? @visibility "pub"))

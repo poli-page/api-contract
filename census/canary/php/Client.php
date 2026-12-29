@@ -48,3 +48,13 @@ interface Auth
 {
     public function whoami(): Identity;
 }
+
+final class PoliPage
+{
+    public readonly Render $render;
+    public readonly Documents $documents;
+    public readonly Auth $auth;
+    public readonly Render $fakeNamespace;
+
+    public function fakeRaw(): void {}
+}

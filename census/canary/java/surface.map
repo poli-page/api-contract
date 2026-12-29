@@ -10,6 +10,8 @@
 		"documents.verifyBytes": "Integrity.java:verifyBytes",
 		"documents.verifyFile": "Integrity.java:verifyFile"
 	},
+	"client": ["PoliPage"],
+	"clientMembers": { "close": "releases the connections" },
 	"codes": ["PoliPageErrorCode.java"],
 	"params": { "ThumbnailOptions": "thumbnails", "RequestOption": "timeout" },
 	"localParams": ["timeout", "idempotencyKey"]

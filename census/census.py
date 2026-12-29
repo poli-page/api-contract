@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compares an SDK's public methods, params and error codes with the contract, both ways, and
-whether each param and thumbnail option is required. Types are not compared.
+whether each param and thumbnail option is required. Types are not compared. Every public member
+of the client types must be accounted for too.
 
 Run from the SDK repo root, with POLI_CONTRACT naming contract.json:
 
@@ -79,7 +80,11 @@ RUBY_VISIBILITIES = {b'private', b'protected', b'public'}
 # Where a method's name is a constructor's; elsewhere such a method is an ordinary one.
 CONSTRUCTORS = {'node': 'constructor', 'ruby': 'initialize'}
 # Bases of the standard library: they hold no member of an SDK.
-STANDARD_BASES = {'ABC', 'Generic', 'Protocol', 'TypedDict', 'object'}
+STANDARD_BASES = {
+    'ABC', 'Generic', 'Protocol', 'TypedDict', 'object',
+    # A client closes: the class declares the method itself.
+    'AutoCloseable', 'Closeable', 'IAsyncDisposable', 'IDisposable',
+}
 
 
 def fold(name, sdk):
@@ -200,13 +205,18 @@ def ruby_names(node):
             yield from ruby_names(child)
 
 
-def ruby_hidden(method):
-    """Ruby has no visibility syntax: `private` is a call made while the class body runs."""
-    name = method.child_by_field_name('name').text
-    statement = method.parent.parent if method.parent.type == 'argument_list' else method
-    if method.type == 'singleton_method':  # No section hides `def self.x`.
+def ruby_hidden(node, name=None):
+    """Ruby has no visibility syntax: `private` is a call made while the class body runs.
+
+    `node` is a method, a constant's assignment, or an `attr_*` call that defines `name`.
+    """
+    name = name or (node.child_by_field_name('name') or node.child_by_field_name('left')).text
+    statement = node.parent.parent if node.parent.type == 'argument_list' else node
+    # No section hides `def self.x` or a constant.
+    hider = {'singleton_method': b'private_class_method', 'assignment': b'private_constant'}
+    if keyword := hider.get(node.type):
         return any(
-            call.text == b'private_class_method' and (each == statement or name in ruby_names(each))
+            call.text == keyword and (each == statement or name in ruby_names(each))
             for each in statement.parent.named_children
             if (call := each.child_by_field_name('method'))
         )
@@ -231,6 +241,13 @@ def literals(node):
         yield from literals(child)
 
 
+def enclosing_class(node):
+    """The name of the Python class around `node`, or ''."""
+    while node and node.type != 'class_definition':
+        node = node.parent
+    return node.child_by_field_name('name').text.decode() if node else ''
+
+
 class Source:
     """What the query of the language captures in the SDK's files."""
 
@@ -242,6 +259,7 @@ class Source:
         self.declared = Counter()
         self.methods = defaultdict(lambda: defaultdict(list))  # type: {method: its signatures}
         self.fields = defaultdict(dict)  # type: {field: whether it is required}
+        self.attributes = defaultdict(set)  # type: its public members that are no method
         self.bases = defaultdict(set)
         self.aliases = defaultdict(set)
         self.codes = defaultdict(set)  # (file, type alias, or '' for a module): the codes
@@ -267,10 +285,22 @@ class Source:
             self.declared[short_name(text['declared'])] += 1
         elif 'method' in text:
             self.add_method(owner, nodes['method'], nodes.get('params'))
-        elif 'field' in text:
-            if not words & {b'static', b'const'}:
+        elif 'field' in text or 'attribute' in text:
+            if 'field' in text and not words & {b'static', b'const'}:
                 self.fields[owner][text['field']] = field_required(
                     self.sdk, nodes['field'], nodes.get('member'))
+            node = nodes.get('field') or nodes['attribute']
+            name = node.text.decode()
+            hidden = words & HIDING or (self.sdk == 'ruby' and ruby_hidden(node.parent))
+            if not (hidden or name.startswith('_')):
+                # Python's `self.x = ...` may sit at any depth: the query names no owner.
+                self.attributes[owner or enclosing_class(node)].add(name)
+        elif 'accessors' in text:
+            call = nodes['accessors'].parent
+            self.attributes[owner] |= {
+                name.decode() for name in ruby_names(nodes['accessors'])
+                if not (name.startswith(b'_') or ruby_hidden(call, name))
+            }
         elif 'base' in text:
             self.bases[owner].add(short_name(text['base']))
         elif 'renamed' in text:
@@ -330,6 +360,16 @@ class Source:
                     signature for signature in inherited if param_types(signature) not in own
                 ]
         return methods
+
+    def members_of(self, name):
+        """The public members of a type: {name: whether it is a method that takes params}."""
+        members = {
+            member: False
+            for each in self.lineage(name) for member in self.attributes.get(each, ())
+        }
+        for method, signatures in self.methods_of(name).items():
+            members[method] = any(signatures)
+        return members
 
     def fields_of(self, name):
         fields = {}
@@ -486,6 +526,12 @@ def param_problems(contract, surface, method, taken):
     return problems
 
 
+def scoped(sdk, type_name, source):
+    """`file:Type` is read from that file only: Rust has a `Render` and a `blocking::Render`."""
+    path, _, name = type_name.rpartition(':')
+    return (Source(sdk, [path]) if path else source), name
+
+
 def method_problems(contract, surface, source):
     sdk = surface['sdk']
     routes = {method['method']: method for method in contract['sdkMethods']}
@@ -518,9 +564,7 @@ def method_problems(contract, surface, source):
         listed = of_namespace(members, namespace)
         # Each type on its own: a sync class never makes up for its async one.
         for type_name in type_names:
-            # `file:Type` is read from that file only: Rust has a `Render` and a `blocking::Render`.
-            path, _, name = type_name.rpartition(':')
-            scope = Source(sdk, [path]) if path else source
+            scope, name = scoped(sdk, type_name, source)
             methods = scope.methods_of(name)
             problems += scope.problems
             if not methods:
@@ -547,6 +591,45 @@ def method_problems(contract, surface, source):
     return problems
 
 
+def client_problems(contract, surface, source):
+    """Each public member of a client type is a namespace, a local helper or has a reason."""
+    sdk = surface['sdk']
+    names = [method['method'] for method in contract['sdkMethods']] + contract['localHelpers']
+    namespaces = {name.split('.')[0].lower() for name in names}
+    helpers = [entry.partition(':')[::2] for entry in surface.get('members', {}).values()]
+    reasons = surface.get('clientMembers', {})
+    problems = [
+        f'surface.map: clientMembers: {name} needs a reason'
+        for name, reason in reasons.items() if not (isinstance(reason, str) and reason.strip())
+    ]
+    found = set()
+    for type_name in surface['client']:
+        scope, name = scoped(sdk, type_name, source)
+        if scope.is_declared(name):
+            members = scope.members_of(name)
+            # A client the queries read nothing in would pass whatever it gains.
+            if not members:
+                problems.append(f'{type_name}: no member found in the surface.map files')
+            found |= set(members)
+            # A helper is this member only when the file its entry names declares it on the client.
+            local = {
+                symbol for path, symbol in helpers
+                if symbol in members and symbol in Source(sdk, [path]).members_of(name)
+            }
+            # Not `fold`: a `renderAsync` method is not the `render` namespace.
+            problems += [
+                f'{type_name}: extra client member {member}'
+                for member, takes_params in members.items()
+                if member not in local and member not in reasons
+                and (takes_params or member.replace('_', '').lower() not in namespaces)
+            ]
+        problems += scope.problems
+    return problems + [
+        f'surface.map: clientMembers: {name} is not a public member of the client'
+        for name in reasons if name not in found
+    ]
+
+
 def code_problems(contract, surface, source):
     problems, found = [], set()
     for entry in surface['codes']:
@@ -569,6 +652,7 @@ def census(contract, surface):
     named = [*surface['codes'], *surface.get('members', {}).values()]
     source = Source(surface['sdk'], {*surface['files'], *(e.partition(':')[0] for e in named)})
     problems = method_problems(contract, surface, source)
+    problems += client_problems(contract, surface, source)
     problems += code_problems(contract, surface, source)
     if contract['deprecated']:
         problems.append('contract: deprecated is not empty: the census cannot check it yet')
@@ -599,6 +683,12 @@ def main():
     absent = {'sdk', 'files', 'types', 'codes'} - set(surface)
     if absent or surface['sdk'] not in SDKS:
         parser.error(f'{args.surface}: needs files, types, codes and sdk (one of {", ".join(SDKS)})')
+    if not (isinstance(surface.get('client'), list) and surface['client']):
+        parser.error(f'{args.surface}: add "client", the list of the client types, '
+                     'such as ["PoliPage"]')
+    if not isinstance(surface.get('clientMembers', {}), dict):
+        parser.error(f'{args.surface}: "clientMembers" maps each name to its reason, '
+                     'such as {"close": "releases the connections"}')
 
     problems = census(contract, surface)
     for problem in problems:
@@ -619,6 +709,8 @@ class SelfTest(unittest.TestCase):
             'RenderNamespace: extra method render.fakeMethod',
             'RenderNamespace: render.pdf: extra param fakeField',
             'RenderNamespace: render.pdfStream: extra param fakeField',
+            'PoliPage: extra client member fakeNamespace',
+            'PoliPage: extra client member fakeRaw',
             'codes: extra FAKE_CODE',
         ],
         'python': [
@@ -628,12 +720,16 @@ class SelfTest(unittest.TestCase):
             'RenderAsync: extra method render.fake_method',
             'RenderAsync: render.pdf: extra param fake_field',
             'RenderAsync: render.pdfStream: extra param fake_field',
+            'PoliPage: extra client member fake_namespace',
+            'PoliPage: extra client member fake_raw',
             'codes: extra FAKE_CODE',
         ],
         'go': [
             'Render: extra method render.FakeMethod',
             'Render: render.pdf: extra param FakeField',
             'Render: render.pdfStream: extra param FakeField',
+            'PoliPage: extra client member FakeNamespace',
+            'PoliPage: extra client member FakeRaw',
             'codes: extra FAKE_CODE',
         ],
         'java': [
@@ -642,24 +738,32 @@ class SelfTest(unittest.TestCase):
             'Render: render.pdfStream: extra param fakeField',
             'RenderAsync: render.pdf: extra param fakeField',
             'RenderAsync: render.pdfStream: extra param fakeField',
+            'PoliPage: extra client member fakeNamespace',
+            'PoliPage: extra client member fakeRaw',
             'codes: extra FAKE_CODE',
         ],
         'csharp': [
             'Render: extra method render.FakeMethod',
             'Render: render.pdf: extra param FakeField',
             'Render: render.pdfStream: extra param FakeField',
+            'PoliPage: extra client member FakeNamespace',
+            'PoliPage: extra client member FakeRaw',
             'codes: extra FAKE_CODE',
         ],
         'php': [
             'Render: extra method render.fakeMethod',
             'Render: render.pdf: extra param fakeField',
             'Render: render.pdfStream: extra param fakeField',
+            'PoliPage: extra client member fakeNamespace',
+            'PoliPage: extra client member fakeRaw',
             'codes: extra FAKE_CODE',
         ],
         'ruby': [
             'Render: extra method render.fake_method',
             'Render: render.pdf: extra param fake_field',
             'Render: render.pdfStream: extra param fake_field',
+            'PoliPage: extra client member fake_namespace',
+            'PoliPage: extra client member fake_raw',
             'codes: extra FAKE_CODE',
         ],
         'rust': [
@@ -669,6 +773,8 @@ class SelfTest(unittest.TestCase):
             'src/blocking.rs:Render: extra method render.fake_method',
             'src/blocking.rs:Render: render.pdf: extra param fake_field',
             'src/blocking.rs:Render: render.pdfStream: extra param fake_field',
+            'PoliPage: extra client member fake_namespace',
+            'PoliPage: extra client member fake_raw',
             'codes: extra FAKE_CODE',
         ],
     }
@@ -1270,6 +1376,144 @@ class SelfTest(unittest.TestCase):
                 self.assert_problems(
                     self.check(canary, edits=edits, surface={'params': mapped}), *problems)
 
+    def test_client(self):
+        ts, ruby, python = 'src/types.ts', 'client.rb', 'canary/client.py'
+        client = 'export class PoliPage {'
+        in_ruby = '    attr_reader :render, :documents, :auth\n'
+        in_python = '        self.auth = AuthSync()\n'
+
+        def member(file, after, line, *names, owner='PoliPage', **surface):
+            """`line` added to a client, which then has the extra members `names`."""
+            return (
+                [(file, after, f'{after}{line}')], surface,
+                [f'{owner}: extra client member {name}' for name in names],
+            )
+
+        def in_ts(line, *names, **surface):
+            return 'typescript', *member(ts, client, f'\n\t{line}', *names, **surface)
+
+        def in_rb(lines, *names):
+            return 'ruby', *member(ruby, in_ruby, lines, *names)
+
+        cases = {
+            'a namespace name on a method that takes params': in_ts(
+                'auth2() {} render(input: RenderInput) {}', 'auth2', 'render'),
+            'a namespace getter': in_ts('get render(): RenderNamespace { return null; }'),
+            'a namespace with the Async suffix': (
+                'csharp', *member(
+                    'Client.cs', 'public Auth Auth { get; }\n',
+                    '    public Render RenderAsync { get; }\n', 'RenderAsync'),
+            ),
+            'hidden members': in_ts(
+                "private a = 1; protected b() {} #c = 2; _d = 3; constructor(private e: number) {}"),
+            'constructor properties': in_ts(
+                'constructor(public one: number, readonly two?: number, three?: number) {}',
+                'one', 'two'),
+            'a static field': in_ts("static VERSION = '1';", 'VERSION'),
+            'a listed member': in_ts(
+                'close() {}', clientMembers={'close': 'releases the connections'}),
+            'a member listed without a reason': (
+                'typescript', [(ts, client, f'{client}\n\tclose() {{}}')],
+                {'clientMembers': {'close': ' '}},
+                ['surface.map: clientMembers: close needs a reason'],
+            ),
+            'a listed member that is gone': (
+                'typescript', [], {'clientMembers': {'close': 'releases the connections'}},
+                ['surface.map: clientMembers: close is not a public member of the client'],
+            ),
+            'a client no listed file declares': (
+                'typescript', [], {'client': ['Nothing']},
+                ['Nothing: not declared in the surface.map files'],
+            ),
+            'a client its one file does not declare': (
+                'rust', [], {'client': ['src/client.rs:Nothing'], 'clientMembers': {}},
+                ['Nothing: not declared in the surface.map files'],
+            ),
+            'Java: Closeable': (
+                'java', [('Client.java', 'AutoCloseable', 'Closeable')], {}, []),
+            'C#: IAsyncDisposable': (
+                'csharp', [('Client.cs', ': IDisposable', ': IAsyncDisposable')], {}, []),
+            'a second client, with an inherited member': (
+                'typescript',
+                [(ts, client, f'class Base {{ batch() {{}} }}\nclass Async extends Base {{}}\n{client}')],
+                {'client': ['PoliPage', 'Async']}, ['Async: extra client member batch'],
+            ),
+            'a client read from one file': (
+                'rust', *member(
+                    'src/client.rs', 'impl PoliPage {\n',
+                    '    pub const LIMIT: u32 = 1;\n    const SECRET: u32 = 2;\n',
+                    'LIMIT', owner='src/client.rs:PoliPage', client=['src/client.rs:PoliPage']),
+            ),
+            'a helper that is a client method': (
+                'java',
+                [(
+                    'Client.java', 'public void close() {}',
+                    'public void close() {}\n  public static void verifyFile() {}',
+                )],
+                {'members': {
+                    'documents.verifyBytes': 'Integrity.java:verifyBytes',
+                    'documents.verifyFile': 'Client.java:verifyFile',
+                }},
+                [],
+            ),
+            'a client method named as a helper elsewhere': in_ts(
+                'verifyFile(path: string) {}', 'verifyFile'),
+            'Python: a class attribute': (
+                'python', *member(python, 'class PoliPage:\n', '    retries = 3\n', 'retries'),
+            ),
+            'Python: attributes set in nested statements and at once': (
+                'python', *member(
+                    python, in_python,
+                    '        if client:\n            self.one, self.two = client\n'
+                    '        self.three: int = 3\n        self._four = 4\n'
+                    '        client.five = 5\n',
+                    'one', 'two', 'three'),
+            ),
+            'Ruby: accessors, constants and singleton methods': in_rb(
+                '    attr_accessor "one", :two\n    attr_writer(*%i[three])\n    LIMIT = 1\n'
+                '    def self.build = new\n    class << self\n      def open = new\n    end\n'
+                '    public attr_reader :four\n',
+                'one', 'two', 'three', 'LIMIT', 'build', 'open', 'four'),
+            'Ruby: hidden members': in_rb(
+                '    private attr_reader :one\n    attr_reader :two\n    private :two\n'
+                '    SECRET = 1\n    private_constant :SECRET\n    attr_reader :_three\n'
+                '    private\n    attr_reader :four\n    public\n'),
+            'Java: an interface constant': (
+                'java',
+                [('Client.java', 'class Calls {', 'interface Limits { int LIMIT = 1; }\nclass Calls {')],
+                {'client': ['PoliPage', 'Limits']}, ['Limits: extra client member LIMIT'],
+            ),
+            'C#: events and interface properties': (
+                'csharp',
+                [
+                    ('Client.cs', 'public Auth Auth { get; }\n',
+                     'public Auth Auth { get; }\n    public event Action Sent;\n'
+                     '    public event Action Read { add { } remove { } }\n'
+                     '    private event Action Hidden;\n'
+                     '    private event Action Quiet { add { } remove { } }\n'),
+                    ('Client.cs', 'public interface IThumbnails\n{\n',
+                     'public interface IThumbnails\n{\n    int Limit { get; }\n'),
+                ],
+                {'client': ['PoliPage', 'IThumbnails']},
+                [
+                    'PoliPage: extra client member Sent', 'PoliPage: extra client member Read',
+                    'IThumbnails: extra client member Limit',
+                    'IThumbnails: extra client member ThumbnailsAsync',
+                ],
+            ),
+            'PHP: constants and properties without a visibility': (
+                'php', *member(
+                    'Client.php', 'final class PoliPage\n{\n',
+                    "    const LIMIT = 1;\n    static $one;\n    private $two;\n"
+                    '    private const THREE = 3;\n',
+                    'LIMIT', 'one'),
+            ),
+        }
+        for name, (canary, edits, surface, problems) in cases.items():
+            with self.subTest(name):
+                self.assert_problems(
+                    self.check(canary, edits=edits, surface=surface), *problems)
+
     def test_fold(self):
         for name, sdk in (
             ('pdf_stream', 'python'), ('async_pdf_stream', 'python'),
@@ -1287,6 +1531,9 @@ class SelfTest(unittest.TestCase):
             ('a key left out', {'edits': [('surface.map', '"codes"', '"code"')]}, 2, needs),
             ('a broken map', {'edits': [('surface.map', '{', '')]}, 2, 'surface.map: '),
             ('no contract', {'env': {'POLI_CONTRACT': ''}}, 2, 'POLI_CONTRACT must name'),
+            ('no client', {'edits': [('surface.map', '"client"', '"other"')]}, 2, 'add "client"'),
+            ('a client that is no list', {'surface': {'client': 'PoliPage'}}, 2, 'add "client"'),
+            ('no client type', {'surface': {'client': []}}, 2, 'add "client"'),
             ('another format', {'contract': {'formatVersion': newer}}, 1, f'formatVersion {newer}'),
         ):
             with self.subTest(name):

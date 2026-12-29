@@ -43,3 +43,14 @@ class AuthSync:
 class AuthAsync:
     @classmethod
     async def whoami(cls) -> object: ...
+
+
+class PoliPage:
+    def __init__(self, client: object) -> None:
+        self._client = client
+        self.render = RenderSync(client)
+        self.documents = DocumentsSync()
+        self.auth = AuthSync()
+        self.fake_namespace = RenderSync(client)
+
+    def fake_raw(self) -> None: ...

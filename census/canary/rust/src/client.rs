@@ -54,3 +54,19 @@ impl Auth {
 
     pub(super) fn refresh(&self) {}
 }
+
+pub struct PoliPage {
+    pub render: Render,
+    pub documents: Documents,
+    pub auth: Auth,
+    pub fake_namespace: Render,
+    inner: Arc<Inner>,
+}
+
+impl PoliPage {
+    pub fn new(key: &str) -> Self {
+        todo!()
+    }
+
+    pub fn fake_raw(&self) {}
+}
