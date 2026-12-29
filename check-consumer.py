@@ -8,7 +8,8 @@ Run from the repo root, with POLI_CONTRACT naming contract.json (`pins` needs no
     check-consumer.py pins [--sdk <owner/repo>]
     check-consumer.py --self-test
 
-`docs` and `pins` read the remotes under POLI_GITHUB_URL (https://github.com).
+`docs` and `pins` read the remotes under POLI_GITHUB_URL (https://github.com); `docs` wants
+POLI_CONTRACT byte for byte as the pinned commit publishes it.
 
 Exits 0 when all is well, 1 with one problem per line, 2 on a usage error.
 """
@@ -33,6 +34,8 @@ FILE_HELPER = ('renderToFile', 'POST', '/render/file')
 # The repo whose tags `api-contract.pin` names.
 MIRROR = 'poli-page/api-contract'
 NO_PIN = 'api-contract.pin: missing or empty'
+# A file name is no call: `render.py`, `documents.controller.ts`.
+SOURCE_FILE = r'\.(?:py|rb|php|go|java|cs|rs|ts|tsx|js|mjs)$'
 
 
 def fold_name(name):
@@ -55,6 +58,12 @@ def fold_call(call, namespaces):
 
 def namespaces_of(contract):
     return {fold_name(m['method'].split('.')[0]) for m in contract['sdkMethods']}
+
+
+def names_in(text):
+    """The dotted names and the words of `text`: `$client->render->pdf`, `Render::pdf`."""
+    text = re.sub(r'->|::', '.', text.replace('()', ''))
+    return re.findall(r'[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*', text)
 
 
 def read(path):
@@ -100,27 +109,40 @@ def manifest_problems(contract, files, file_helper):
 
 
 def integration_problems(contract, file_helper):
-    """Every demo route is documented, in the README and on the docs site."""
+    """Every demo route is documented, in the README and on the docs site, with its own call."""
+    namespaces = namespaces_of(contract)
     texts = {
         'README.md': read(Path('README.md')),
         str(PAGES): '\n'.join(read(page) for page in PAGES.rglob('*.md*')),
     }
     problems = []
     for name, text in texts.items():
-        for _, method, path in demo_calls(contract, file_helper):
+        for call, method, path in demo_calls(contract, file_helper):
             route = re.escape(path).replace(re.escape('{id}'), r'(?:\{id\}|:id)')
             # `GET /path`, or two cells of a table; a longer route is another route.
-            if not re.search(rf'\b{method}[\s`|]+{route}(?![\w/{{-])', text):
+            documented = rf'\b{method}[\s`|]+{route}(?![\w/{{-])'
+            if not re.search(documented, text):
                 problems.append(f'{name}: {method} {path} is not documented')
+            wanted = fold_call(call, namespaces)
+            for line in text.splitlines():
+                if not re.search(documented, line):
+                    continue
+                calls = {
+                    fold_call(word, namespaces)
+                    for word in names_in(line) if not re.search(SOURCE_FILE, word)
+                }
+                # A namespaced call is an SDK method; `renderToFile` alone is a free helper.
+                if wanted not in calls and any('.' in found for found in calls):
+                    problems.append(
+                        f'{name}: {method} {path} is documented without {call}: {line.strip()}',
+                    )
     return problems
 
 
 def sdk_problems(contract):
     """Every method has a reference page and an example; the README and error page name it all."""
     namespaces = namespaces_of(contract)
-    readme = re.sub(r'->|::', '.', read(Path('README.md')).replace('()', ''))
-    chains = re.findall(r'[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+', readme)
-    named = {fold_call(chain, namespaces) for chain in chains}
+    named = {fold_call(name, namespaces) for name in names_in(read(Path('README.md')))}
     # An example is a file, or a directory with at least one file that has content.
     examples = {
         fold_name(path.stem) for path in Path('examples').glob('*')
@@ -144,10 +166,24 @@ def sdk_problems(contract):
     ]
     errors = PAGES / 'reference/errors.mdx'
     listed = set(re.findall(r'\w+', read(errors)))
-    return problems + [
+    problems += [
         f'{errors}: {code} is not listed'
         for code in contract['policy']['apiCodes'] if code not in listed
     ]
+    return problems + status_problems(errors, contract['policy']['apiCodes'])
+
+
+def status_problems(page, statuses):
+    """A line that names an API code and states statuses states one of its codes' own."""
+    problems = []
+    for line in read(page).splitlines():
+        codes = [word for word in re.findall(r'\w+', line) if word in statuses]
+        allowed = {str(statuses[code]) for code in codes}
+        stated = re.findall(r'\b[1-5]\d\d\b', line)
+        if codes and stated and allowed.isdisjoint(stated):
+            names = ', '.join(dict.fromkeys(codes))
+            problems.append(f'{page}: {", ".join(stated)} is not the status of {names}')
+    return problems
 
 
 def git(*args, check=True):
@@ -223,19 +259,42 @@ def label_problems():
     return [f'api-contract.pin: {label} is not a tag of {MIRROR}']
 
 
+def pinned_file(repo, commit, path):
+    """The bytes of `path` at `commit` of `repo`, None when the commit has no such file."""
+    with tempfile.TemporaryDirectory() as directory:
+        git_dir = f'--git-dir={directory}'
+        git(git_dir, 'init', '-q')
+        git_remote(git_dir, 'fetch', '-q', '--depth=1', remote(repo), commit)
+        show = subprocess.run(['git', git_dir, 'show', f'{commit}:{path}'], capture_output=True)
+    return show.stdout if show.returncode == 0 else None
+
+
+def is_commit(word):
+    """A full commit id, safe to hand to git."""
+    return re.fullmatch(r'[0-9a-f]{40}', word) is not None
+
+
+def contract_problems(path):
+    """The contract `docs` read is the one the pinned mirror commit publishes, byte for byte."""
+    pin = read(Path('api-contract.pin')).split()
+    if not pin:
+        return [NO_PIN]
+    if not is_commit(pin[0]):
+        return [f'api-contract.pin: {pin[0]} is not a 40-hex commit']
+    if Path(path).read_bytes() == pinned_file(MIRROR, pin[0], 'contract.json'):
+        return []
+    return [f'{path} is not the contract.json of {MIRROR} at {pin[0]}']
+
+
 def sdk_pin_problems(repo):
     """The SDK commit in `sdk.pin` tests the same contract as this repo."""
     # A release installs a published SDK and has no `sdk.pin`.
     if not Path('sdk.pin').is_file():
         return []
     pin = read(Path('sdk.pin')).split()
-    if not pin or not re.fullmatch(r'[0-9a-f]{40}', pin[0]):
+    if not pin or not is_commit(pin[0]):
         return [f'sdk.pin: expected a 40-hex commit of {repo}']
-    with tempfile.TemporaryDirectory() as directory:
-        git_dir = f'--git-dir={directory}'
-        git(git_dir, 'init', '-q')
-        git_remote(git_dir, 'fetch', '-q', '--depth=1', remote(repo), pin[0])
-        theirs = git(git_dir, 'show', f'{pin[0]}:api-contract.pin', check=False).split()[:1]
+    theirs = (pinned_file(repo, pin[0], 'api-contract.pin') or b'').decode().split()[:1]
     if not theirs:
         return [f'sdk.pin: {repo} has no api-contract.pin at {pin[0]}']
     ours = read(Path('api-contract.pin')).split()[:1]
@@ -272,7 +331,7 @@ def main():
     )
     manifest.add_argument('files', nargs='+')
     commands.add_parser(
-        'docs', parents=[file_helper], help='check docs coverage, the changelog and the pin label',
+        'docs', parents=[file_helper], help='check docs, changelog, pin label and contract file',
     )
     pins = commands.add_parser('pins', help='check the pin label and, with --sdk, the SDK pin')
     pins.add_argument('--sdk', metavar='owner/repo', help='the repo whose commit sdk.pin names')
@@ -299,6 +358,7 @@ def main():
                 problems += sdk_problems(contract)
             problems += changelog_problems()
             problems += label_problems()
+            problems += contract_problems(os.environ['POLI_CONTRACT'])
     except subprocess.CalledProcessError as error:
         # A killed git may say nothing, and `sys.exit('')` would pass: name the command instead.
         failure = error.stderr.strip() or str(error)
@@ -320,7 +380,14 @@ class SelfTest(unittest.TestCase):
             'auth.whoami': {'method': 'GET', 'path': '/me'},
         },
         'localHelpers': ['documents.verifyBytes', 'documents.verifyFile'],
-        'policy': {'apiCodes': {'NOT_FOUND': 404, 'PROJECT_NOT_FOUND': 404}},
+        'policy': {'apiCodes': {
+            'NOT_FOUND': 404, 'PROJECT_NOT_FOUND': 404, 'RATE_LIMIT_EXCEEDED': 429,
+        }},
+    }
+    PREVIEW = {
+        **CONTRACT,
+        'sdkMethods': [*CONTRACT['sdkMethods'], {'method': 'documents.preview'}],
+        'implDemo': {'documents.preview': {'method': 'GET', 'path': '/documents/{id}/preview'}},
     }
     CALLS = [
         ('render.pdf(input)', 'GET', '/render/pdf'),
@@ -337,7 +404,7 @@ class SelfTest(unittest.TestCase):
     SDK = {
         'README.md': '`Render::pdf(input)`, `client.render().pdf_stream()`, '
         '`$client->auth->whoami()`, `client.documents.verify_bytes(pdf)`, `VerifyFile(path)`',
-        PAGES + 'reference/errors.mdx': '"NOT_FOUND" PROJECT_NOT_FOUND',
+        PAGES + 'reference/errors.mdx': '"NOT_FOUND" PROJECT_NOT_FOUND RATE_LIMIT_EXCEEDED',
         PAGES + 'reference/methods/render-pdf.mdx': '# render.pdf',
         PAGES + 'reference/methods/render-pdf-stream.mdx': '# render.pdfStream',
         PAGES + 'reference/methods/auth-whoami.mdx': '# auth.whoami',
@@ -367,12 +434,18 @@ class SelfTest(unittest.TestCase):
         cls.addClassCleanup(directory.cleanup)
         cls.remotes = Path(directory.name)
         mirror = cls.remotes / MIRROR
+        mirror.mkdir(parents=True)
+        published = mirror / 'contract.json'
+        published.write_text(json.dumps(cls.CONTRACT), encoding='utf-8')
         cls.first = cls.commit(mirror)
         # Annotated, as the publish makes them, and one lightweight.
         cls.git_in(mirror, 'tag', '-a', '-m', 'release', 'v0.1.0')
         cls.git_in(mirror, 'tag', 'v0.1.0-dev.9')
         cls.second = cls.commit(mirror)
         cls.git_in(mirror, 'tag', '-a', '-m', 'dev', 'v0.2.0-dev.1')
+        published.write_text(json.dumps(cls.PREVIEW), encoding='utf-8')
+        cls.preview = cls.commit(mirror)
+        cls.git_in(mirror, 'tag', 'v0.3.0-dev.1')
 
     @classmethod
     def git_in(cls, directory, *args):
@@ -514,7 +587,7 @@ class SelfTest(unittest.TestCase):
         self.write({
             # render.pdfStream alone does not name render.pdf, nor PROJECT_NOT_FOUND NOT_FOUND.
             'README.md': 'render.pdfStream(input) auth.whoami()',
-            self.PAGES + 'reference/errors.mdx': 'PROJECT_NOT_FOUND',
+            self.PAGES + 'reference/errors.mdx': 'PROJECT_NOT_FOUND RATE_LIMIT_EXCEEDED',
         })
         self.assert_problems(
             self.check('docs'),
@@ -538,16 +611,6 @@ class SelfTest(unittest.TestCase):
     def test_integration_docs(self):
         self.release(self.INTEGRATION)
         self.assert_problems(self.check('docs'))
-        # `:id`, the Express and Rails spelling, is the contract's `{id}`.
-        by_id = {'method': 'GET', 'path': '/documents/{id}/preview'}
-        contract = {**self.CONTRACT, 'implDemo': {'documents.preview': by_id}}
-        self.write({'contract.json': json.dumps(contract)})
-        for spelling in ('{id}', ':id'):
-            with self.subTest(spelling):
-                route = f'GET /documents/{spelling}/preview\n{self.ROUTES}'
-                self.write({'README.md': route, self.PAGES + 'reference/api.mdx': route})
-                self.assert_problems(self.check('docs'))
-        self.write({'contract.json': json.dumps(self.CONTRACT)})
         happy = self.ROUTES.split('GET /errors')[0]
         self.write({'README.md': happy, self.PAGES + 'reference/api.mdx': happy})
         documents = ('README.md', 'docs/src/content/docs')
@@ -570,6 +633,106 @@ class SelfTest(unittest.TestCase):
             'README.md: GET /me is not documented',
             'docs/src/content/docs: GET /render/stream is not documented',
         )
+
+    def test_path_params(self):
+        self.write({
+            'contract.json': json.dumps(self.PREVIEW),
+            'api-contract.pin': f'{self.preview} v0.3.0-dev.1\n',
+        })
+        self.release(self.INTEGRATION)
+        # `:id`, the Express and Rails spelling, is the contract's `{id}`.
+        for spelling in ('{id}', ':id'):
+            with self.subTest(spelling):
+                route = f'GET /documents/{spelling}/preview\n{self.ROUTES}'
+                self.write({'README.md': route, self.PAGES + 'reference/api.mdx': route})
+                self.assert_problems(self.check('docs'))
+
+    def test_integration_calls(self):
+        self.release(self.INTEGRATION)
+        right = {
+            'GET /render/stream': (
+                '`Render.PdfStreamAsync`', '`render().pdfStream()`', '`$client->render->pdfStream`',
+                '`Render::pdf_stream(input)`', '(`client.render.pdf_stream(input)`)',
+                '`render.pdf`, then `render.pdfStream`',
+            ),
+            'POST /render/file': (
+                '`render_to_file`', '`polipage.RenderToFile(ctx, path)`',
+                '`client.renderToFile` streams `render.pdfStream`',
+            ),
+            'GET /me': ('the key\'s identity', 'not the `render_to_file` helper'),
+            'GET /render/pdf': ('in `app/routes/render.py`', '[source](documents.controller.ts)'),
+        }
+        wrong = [
+            ('GET', '/me', 'auth.whoami', '| `GET /me` | `Render.NoSuchMethodAsync` |'),
+            ('GET', '/render/pdf', 'render.pdf', 'GET /render/pdf  Auth.WhoAmIAsync'),
+            ('POST', '/render/file', 'renderToFile', 'POST /render/file `render.pdf`'),
+        ]
+        documents = ('README.md', self.PAGES + 'reference/api.mdx')
+        for route, calls in right.items():
+            for call in calls:
+                with self.subTest(call):
+                    text = f'{self.ROUTES}{route} {call}\n'
+                    self.write(dict.fromkeys(documents, text))
+                    self.assert_problems(self.check('docs'))
+        for method, path, call, line in wrong:
+            for document, name in zip(documents, ('README.md', 'docs/src/content/docs')):
+                with self.subTest(line, document=document):
+                    self.write({**dict.fromkeys(documents, self.ROUTES),
+                                document: f'{self.ROUTES}{line}\n'})
+                    self.assert_problems(
+                        self.check('docs'),
+                        f'{name}: {method} {path} is documented without {call}: {line}',
+                    )
+
+    def test_error_statuses(self):
+        self.release(self.SDK)
+        page = self.PAGES + 'reference/errors.mdx'
+        row = '<tr id="error-not-found"><td><code>NOT_FOUND</code></td><td>{}</td></tr>'
+        cases = {
+            'the status of the code': (row.format('404: a removed route.'), []),
+            'no status': (row.format('A removed route, after 1000 ms.'), []),
+            'a status without a code': ('## 200', []),
+            'a wrong status': (row.format('410: gone.'), ['410 is not the status of NOT_FOUND']),
+            'two codes of one status': ('| 404 | NOT_FOUND, PROJECT_NOT_FOUND |', []),
+            'a server error on a client one': (
+                '| NOT_FOUND | 500 |', ['500 is not the status of NOT_FOUND'],
+            ),
+            'a success on an error': ('| NOT_FOUND | 200 |', ['200 is not the status of NOT_FOUND']),
+            'the right status beside another number': (row.format('404, after 500 ms.'), []),
+            'the second code\'s status': ('| NOT_FOUND, RATE_LIMIT_EXCEEDED | 429 |', []),
+            'a status of neither code': (
+                '| NOT_FOUND, RATE_LIMIT_EXCEEDED | 410 |',
+                ['410 is not the status of NOT_FOUND, RATE_LIMIT_EXCEEDED'],
+            ),
+        }
+        for name, (line, problems) in cases.items():
+            with self.subTest(name):
+                self.write({page: f'NOT_FOUND PROJECT_NOT_FOUND RATE_LIMIT_EXCEEDED\n{line}\n'})
+                self.assert_problems(
+                    self.check('docs'), *(f'{page}: {problem}' for problem in problems),
+                )
+
+    def test_contract_is_the_pinned_one(self):
+        self.release(self.INTEGRATION)
+        text = json.dumps(self.CONTRACT)
+        other = [f'contract.json is not the contract.json of {MIRROR} at {self.first}']
+        cases = {
+            'the pinned bytes': (text, []),
+            'the same JSON, other bytes': (text + '\n', other),
+            'another contract': (json.dumps({**self.CONTRACT, 'localHelpers': []}), other),
+        }
+        for name, (contract, problems) in cases.items():
+            with self.subTest(name):
+                self.write({'other/contract.json': contract})
+                status, output = self.check('docs', contract='other/contract.json')
+                self.assertEqual(status, 1 if problems else 0, output)
+                expected = [f'{self.root / "other"}{os.sep}{problem}' for problem in problems]
+                self.assertEqual(output.splitlines(), expected, output)
+        with self.subTest('a pin that is no commit'):
+            self.write({'api-contract.pin': '--upload-pack=false v0.1.0\n'})
+            status, output = self.check('docs')
+            self.assertEqual(status, 1, output)
+            self.assertIn('api-contract.pin: --upload-pack=false is not a 40-hex commit', output)
 
     def test_moved_pin_needs_a_changelog_entry(self):
         self.release(self.INTEGRATION)
