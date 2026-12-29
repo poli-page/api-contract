@@ -25,7 +25,7 @@ import unittest
 from pathlib import Path
 
 # The contract format this script reads; it is published beside that contract.json.
-FORMAT_VERSION = 5
+FORMAT_VERSION = 6
 PAGES = Path('docs/src/content/docs')
 # The demo routes `implDemo` does not list (sdk-specification.md §11.2 and §11.3).
 NEGATIVE = ('render.pdf', 'GET', '/errors/not-found')

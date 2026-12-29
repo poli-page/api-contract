@@ -24,7 +24,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 # The contract format this script reads; it is published beside that contract.json.
-FORMAT_VERSION = 5
+FORMAT_VERSION = 6
 
 try:
     import tree_sitter_c_sharp

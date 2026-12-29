@@ -17284,6 +17284,18 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "deleteAfter": "2026-10-06T09:45:22.000Z",
+            "diagnostics": [
+              {
+                "elementId": "terms",
+                "kind": "clipped",
+                "message": "An element is taller than its page"
+              },
+              {
+                "kind": "missing-asset",
+                "message": "No asset at this path",
+                "path": "images/logo.png"
+              }
+            ],
             "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
@@ -17322,7 +17334,18 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "deleteAfter": "2026-10-06T09:45:22.000Z",
-            "diagnostics": [],
+            "diagnostics": [
+              {
+                "elementId": "terms",
+                "kind": "clipped",
+                "message": "An element is taller than its page"
+              },
+              {
+                "kind": "missing-asset",
+                "message": "No asset at this path",
+                "path": "images/logo.png"
+              }
+            ],
             "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
@@ -17346,7 +17369,7 @@
           "status": 200
         }
       ],
-      "title": "render.document returns the descriptor without diagnostics or download"
+      "title": "render.document returns the descriptor and its diagnostics, without download"
     },
     {
       "call": {
@@ -17371,6 +17394,11 @@
         "requests": [
           {
             "auth": "bearer",
+            "headers": {
+              "Accept": "^application/json$",
+              "Content-Type": "^application/json(; ?charset=(utf|UTF)-8)?$",
+              "User-Agent": "^poli-page-sdk-(node|python|go|java|csharp|php|ruby|rust)/[0-9]+\\.[0-9]+\\.[0-9]+[0-9A-Za-z.+-]*$"
+            },
             "idempotencyKey": "stable",
             "json": {
               "data": {
@@ -18592,6 +18620,18 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "deleteAfter": "2026-10-06T09:45:22.000Z",
+            "diagnostics": [
+              {
+                "elementId": "terms",
+                "kind": "clipped",
+                "message": "An element is taller than its page"
+              },
+              {
+                "kind": "missing-asset",
+                "message": "No asset at this path",
+                "path": "images/logo.png"
+              }
+            ],
             "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
@@ -18630,7 +18670,18 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "deleteAfter": "2026-10-06T09:45:22.000Z",
-            "diagnostics": [],
+            "diagnostics": [
+              {
+                "elementId": "terms",
+                "kind": "clipped",
+                "message": "An element is taller than its page"
+              },
+              {
+                "kind": "missing-asset",
+                "message": "No asset at this path",
+                "path": "images/logo.png"
+              }
+            ],
             "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
@@ -19562,6 +19613,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "deleteAfter": "2026-10-06T09:45:22.000Z",
+            "diagnostics": [],
             "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
@@ -19705,6 +19757,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "deleteAfter": "2026-10-06T09:45:22.000Z",
+            "diagnostics": [],
             "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
@@ -19844,6 +19897,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "deleteAfter": "2026-10-06T09:45:22.000Z",
+            "diagnostics": [],
             "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
@@ -19984,6 +20038,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "deleteAfter": "2026-10-06T09:45:22.000Z",
+            "diagnostics": [],
             "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
@@ -20124,6 +20179,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "deleteAfter": "2026-10-06T09:45:22.000Z",
+            "diagnostics": [],
             "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
@@ -20267,6 +20323,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "deleteAfter": "2026-10-06T09:45:22.000Z",
+            "diagnostics": [],
             "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
@@ -20410,6 +20467,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "deleteAfter": "2026-10-06T09:45:22.000Z",
+            "diagnostics": [],
             "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
@@ -20784,6 +20842,7 @@
             "apiKeyId": "3b9e1f2a-4c5d-4e6f-8a7b-9c0d1e2f3a4b",
             "createdAt": "2026-09-29T09:45:22.000Z",
             "deleteAfter": "2026-10-06T09:45:22.000Z",
+            "diagnostics": [],
             "documentId": "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
             "environment": "sandbox",
             "expiresAt": "2026-09-29T10:00:22.000Z",
@@ -20988,6 +21047,120 @@
         }
       ],
       "title": "After 1 + maxRetries attempts the last error is thrown, with its own requestId"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+        ],
+        "method": "documents.get"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          },
+          {
+            "attempt": 2,
+            "delayMs": {
+              "max": 751,
+              "min": 250
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 2,
+            "type": "request"
+          },
+          {
+            "attempt": 3,
+            "delayMs": {
+              "max": 1501,
+              "min": 500
+            },
+            "type": "retry"
+          },
+          {
+            "attempt": 3,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "minGapMsBefore": 250,
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+          },
+          {
+            "auth": "bearer",
+            "idempotencyKey": "absent",
+            "method": "GET",
+            "minGapMsBefore": 500,
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53"
+          }
+        ],
+        "result": {
+          "error": {
+            "code": "INTERNAL_ERROR",
+            "isAuthError": false,
+            "isNetworkError": false,
+            "isRateLimitError": false,
+            "isValidationError": false,
+            "message": "Unexpected server error.",
+            "requestId": "req_defaults_3",
+            "retryable": true,
+            "status": 500
+          },
+          "ok": false
+        }
+      },
+      "id": "options.default-retries",
+      "kind": "sdk",
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_defaults_1"
+          },
+          "json": {
+            "detail": "Unexpected server error.",
+            "error": "INTERNAL_ERROR",
+            "requestId": "req_defaults_1"
+          },
+          "status": 500
+        },
+        {
+          "headers": {
+            "x-request-id": "req_defaults_2"
+          },
+          "json": {
+            "detail": "Unexpected server error.",
+            "error": "INTERNAL_ERROR",
+            "requestId": "req_defaults_2"
+          },
+          "status": 500
+        },
+        {
+          "headers": {
+            "x-request-id": "req_defaults_3"
+          },
+          "json": {
+            "detail": "Unexpected server error.",
+            "error": "INTERNAL_ERROR",
+            "requestId": "req_defaults_3"
+          },
+          "status": 500
+        }
+      ],
+      "title": "A client built without options retries twice, after the default backoff"
     },
     {
       "call": {
@@ -24631,6 +24804,7 @@
       "error.auth.whoami.500.internal-error",
       "error.render.preview.500.internal-error",
       "error.render.document.500.internal-error",
+      "options.default-retries",
       "error.non-json-body",
       "error.non-json-body.request-id"
     ],
@@ -24939,6 +25113,7 @@
       "documents.get.without-lifetime",
       "documents.get.all-params",
       "retry.storage-denied.not-retried",
+      "options.default-retries",
       "timeout.hang",
       "network.drop",
       "abort.during-request",
@@ -24972,6 +25147,7 @@
       "documents.get.without-lifetime",
       "documents.get.all-params",
       "retry.storage-denied.not-retried",
+      "options.default-retries",
       "timeout.hang",
       "network.drop",
       "abort.during-request",
@@ -26796,7 +26972,7 @@
       "status": 504
     }
   ],
-  "formatVersion": 5,
+  "formatVersion": 6,
   "implDemo": {
     "auth.whoami": {
       "method": "GET",
@@ -26904,6 +27080,12 @@
       "java",
       "csharp"
     ],
+    "defaults": {
+      "baseUrl": "https://api.poli.page",
+      "maxRetries": 2,
+      "retryDelayMs": 500,
+      "timeoutMs": 60000
+    },
     "implErrorBody": [
       "code",
       "message",

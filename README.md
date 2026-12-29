@@ -26,13 +26,14 @@ One JSON object, keys sorted, with twelve fields.
 
 ### `formatVersion`
 
-`5`, the version of this layout; a harness that does not know a version fails instead of skipping
+`6`, the version of this layout; a harness that does not know a version fails instead of skipping
 what it added. Version 2 added `expect.minCallMs`. Version 3 publishes only the routes the SDKs
 call, moves `sdkMethods` out of `policy`, drops `policy.retryRules`, `policy.errorCaseMethod` and
 the text of the normalizations, and adds `policy.apiCodes`, `implDemo`, `localHelpers`,
 `localParams`, `coverage`, `deprecated`, `reservedCodes` and the `params` of each `sdkMethods`
 entry. Version 4 added `text` and `base64` to the `expect` of an `impl` case. Version 5 added the
-`options` of an object param in `sdkMethods`.
+`options` of an object param in `sdkMethods`. Version 6 added the `headers` of an expected request,
+`policy.defaults`, `sdk` cases without `options` and `diagnostics` in the `N-DESCRIPTOR` value.
 
 ### `routes`
 
@@ -52,24 +53,25 @@ a path or method no route has. The error body is
 The rules an SDK follows: `sdkErrors` (SDK-side codes and their messages), `apiCodes` (each API
 code of `errors` to its status), `nonRetryableCodes` (the API codes never retried; an SDK-side code
 that is never retryable, such as `DOWNLOAD_FAILED`, is not listed), `retryAfterClampMs`,
+`defaults` (`baseUrl`, `maxRetries`, `retryDelayMs`, `timeoutMs` of a client given none),
 `normalizations` (the ids of what an SDK test may normalize before comparing), `cancellationSdks`,
 and for integration libraries `implErrorBody` and `implStatusForSdkCode`.
 
 A test may apply these to a native result, and nothing else:
 
-| Id               | What the test does                                                                                                                             |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `N-STATUS-NULL`  | An absent status becomes `null`.                                                                                                               |
-| `N-REQID-NULL`   | An absent `requestId` becomes `null`.                                                                                                          |
-| `N-BYTES`        | Bytes become `{ sha256, length }`, `sha256` as lowercase hex.                                                                                  |
-| `N-DELETE-NULL`  | The result of `documents.delete` becomes `null`.                                                                                               |
-| `N-THUMBS-ARRAY` | Thumbnails become the unwrapped array.                                                                                                         |
-| `N-PREVIEW`      | A preview becomes `{ html, pageCount }`.                                                                                                       |
-| `N-IDENTITY`     | An identity becomes `{ auth, key, org }` with the documented fields only.                                                                      |
-| `N-DESCRIPTOR`   | A descriptor keeps its documented fields only. A `null` `storage`, which the API never sends, is left out, and a `null` `deleteAfter` with it. |
-| `N-DURATION-MS`  | Durations become integer milliseconds.                                                                                                         |
-| `N-PROOF`        | A proof result becomes `{ proof, jws }` with the documented fields only.                                                                       |
-| `N-VERIFY`       | A verify result becomes `{ matches }`, each match with the documented fields only.                                                             |
+| Id               | What the test does                                                                                                                                                                                                                                                         |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `N-STATUS-NULL`  | An absent status becomes `null`.                                                                                                                                                                                                                                           |
+| `N-REQID-NULL`   | An absent `requestId` becomes `null`.                                                                                                                                                                                                                                      |
+| `N-BYTES`        | Bytes become `{ sha256, length }`, `sha256` as lowercase hex.                                                                                                                                                                                                              |
+| `N-DELETE-NULL`  | The result of `documents.delete` becomes `null`.                                                                                                                                                                                                                           |
+| `N-THUMBS-ARRAY` | Thumbnails become the unwrapped array.                                                                                                                                                                                                                                     |
+| `N-PREVIEW`      | A preview becomes `{ html, pageCount }`.                                                                                                                                                                                                                                   |
+| `N-IDENTITY`     | An identity becomes `{ auth, key, org }` with the documented fields only.                                                                                                                                                                                                  |
+| `N-DESCRIPTOR`   | A descriptor keeps its documented fields only. A `null` `storage`, which the API never sends, is left out, and a `null` `deleteAfter` with it. `diagnostics` is kept when the response has it; an absent one, or an absent `elementId` or `path` of an entry, is left out. |
+| `N-DURATION-MS`  | Durations become integer milliseconds.                                                                                                                                                                                                                                     |
+| `N-PROOF`        | A proof result becomes `{ proof, jws }` with the documented fields only.                                                                                                                                                                                                   |
+| `N-VERIFY`       | A verify result becomes `{ matches }`, each match with the documented fields only.                                                                                                                                                                                         |
 
 ### What an SDK and an integration implement
 
@@ -100,12 +102,16 @@ case on one method of each route only.
 
 Each case has a unique `id`, a `title` and a `kind`.
 
-- `sdk`: build a client with `options` (`maxRetries`, `retryDelayMs`, `timeoutMs`) and `apiKey`
+- `sdk`: build a client with `options` (`maxRetries`, `retryDelayMs`, `timeoutMs`; without
+  `options`, pass none of them, so the client's defaults apply) and `apiKey`
   (absent means a fixed test key) pointed at a local server; the server answers `responses` in
   order (a `status` with `headers` and one of `json`, `text` or `base64`, or a `fault`: `drop` or
   `hang`) and records the requests. Call `call.method` with `call.args`, then compare
-  `expect.requests` (method, path, auth, idempotency key, body), `expect.events` (`request` and
-  `retry` hooks) and `expect.result` (the value, or the normalized error with its predicates).
+  `expect.requests` (method, path, auth, idempotency key, body and `headers`: each name, in any
+  case, must be present with a value matching its regular expression; others are not compared; also
+  check that the `<lang>` in `User-Agent` is the SDK's own, since the expression accepts any),
+  `expect.events` (`request` and `retry` hooks) and `expect.result` (the value, or the normalized
+  error with its predicates).
   Timing bounds are lower bounds in integer milliseconds (round the measured duration; the case
   fails below the bound):
     - `minGapMsBefore` on a request: the time since the server received the previous request, on
