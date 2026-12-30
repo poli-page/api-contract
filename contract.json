@@ -17962,7 +17962,7 @@
           "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
           {
             "format": "png",
-            "width": 200
+            "shortSide": 200
           }
         ],
         "method": "documents.thumbnails"
@@ -17981,7 +17981,7 @@
             "json": {
               "thumbnails": {
                 "format": "png",
-                "width": 200
+                "shortSide": 200
               }
             },
             "method": "POST",
@@ -18028,6 +18028,77 @@
         }
       ],
       "title": "documents.thumbnails sends its options under `thumbnails` and unwraps the array"
+    },
+    {
+      "call": {
+        "args": [
+          "7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53",
+          {
+            "width": 200
+          }
+        ],
+        "method": "documents.thumbnails"
+      },
+      "expect": {
+        "events": [
+          {
+            "attempt": 1,
+            "type": "request"
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {
+              "thumbnails": {
+                "width": 200
+              }
+            },
+            "method": "POST",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "value": [
+            {
+              "contentType": "image/png",
+              "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+              "height": 283,
+              "page": 1,
+              "width": 200
+            }
+          ]
+        }
+      },
+      "id": "documents.thumbnails.deprecated-width",
+      "kind": "sdk",
+      "options": {
+        "maxRetries": 2,
+        "retryDelayMs": 20,
+        "timeoutMs": 1000
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_thumbnails_width"
+          },
+          "json": {
+            "thumbnails": [
+              {
+                "contentType": "image/png",
+                "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+                "height": 283,
+                "page": 1,
+                "width": 200
+              }
+            ]
+          },
+          "status": 200
+        }
+      ],
+      "title": "documents.thumbnails still sends the deprecated `width`"
     },
     {
       "call": {
@@ -19155,7 +19226,7 @@
               1
             ],
             "quality": 80,
-            "width": 200
+            "shortSide": 200
           }
         ],
         "method": "documents.thumbnails"
@@ -19178,7 +19249,7 @@
                   1
                 ],
                 "quality": 80,
-                "width": 200
+                "shortSide": 200
               }
             },
             "method": "POST",
@@ -23840,21 +23911,21 @@
         "contentType": "application/json",
         "json": {
           "code": "VALIDATION_ERROR",
-          "message": "width must be an integer",
+          "message": "shortSide must be an integer",
           "requestId": null,
           "status": 400
         },
         "requests": [],
         "status": 400
       },
-      "id": "impl.documents-thumbnails-invalid-width",
+      "id": "impl.documents-thumbnails-invalid-short-side",
       "kind": "impl",
       "request": {
         "method": "GET",
-        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails?width=abc"
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails?shortSide=abc"
       },
       "responses": [],
-      "title": "GET /documents/{id}/thumbnails answers 400 to a width that is not an integer"
+      "title": "GET /documents/{id}/thumbnails answers 400 to a shortSide that is not an integer"
     },
     {
       "expect": {
@@ -23862,7 +23933,7 @@
         "json": {
           "code": "VALIDATION_ERROR",
           "message": "Request validation failed",
-          "requestId": "req_impl_refused_width",
+          "requestId": "req_impl_refused_short_side",
           "status": 400
         },
         "requests": [
@@ -23871,7 +23942,7 @@
             "idempotencyKey": "stable",
             "json": {
               "thumbnails": {
-                "width": 2001
+                "shortSide": 2001
               }
             },
             "method": "POST",
@@ -23880,31 +23951,31 @@
         ],
         "status": 400
       },
-      "id": "impl.documents-thumbnails-refused-width",
+      "id": "impl.documents-thumbnails-refused-short-side",
       "kind": "impl",
       "request": {
         "method": "GET",
-        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails?width=2001"
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails?shortSide=2001"
       },
       "responses": [
         {
           "headers": {
-            "x-request-id": "req_impl_refused_width"
+            "x-request-id": "req_impl_refused_short_side"
           },
           "json": {
             "detail": "Request validation failed",
             "error": "VALIDATION_ERROR",
             "issues": {
-              "thumbnails.width": [
+              "thumbnails.shortSide": [
                 "Too big: expected number to be <=2000"
               ]
             },
-            "requestId": "req_impl_refused_width"
+            "requestId": "req_impl_refused_short_side"
           },
           "status": 400
         }
       ],
-      "title": "GET /documents/{id}/thumbnails passes on the API refusal of width 2001"
+      "title": "GET /documents/{id}/thumbnails passes on the API refusal of shortSide 2001"
     },
     {
       "expect": {
@@ -23912,7 +23983,7 @@
         "json": {
           "code": "VALIDATION_ERROR",
           "message": "Request validation failed",
-          "requestId": "req_impl_refused_small_width",
+          "requestId": "req_impl_refused_small_short_side",
           "status": 400
         },
         "requests": [
@@ -23921,7 +23992,7 @@
             "idempotencyKey": "stable",
             "json": {
               "thumbnails": {
-                "width": 1
+                "shortSide": 1
               }
             },
             "method": "POST",
@@ -23930,31 +24001,31 @@
         ],
         "status": 400
       },
-      "id": "impl.documents-thumbnails-refused-small-width",
+      "id": "impl.documents-thumbnails-refused-small-short-side",
       "kind": "impl",
       "request": {
         "method": "GET",
-        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails?width=1"
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails?shortSide=1"
       },
       "responses": [
         {
           "headers": {
-            "x-request-id": "req_impl_refused_small_width"
+            "x-request-id": "req_impl_refused_small_short_side"
           },
           "json": {
             "detail": "Request validation failed",
             "error": "VALIDATION_ERROR",
             "issues": {
-              "thumbnails.width": [
+              "thumbnails.shortSide": [
                 "Too small: expected number to be >=50"
               ]
             },
-            "requestId": "req_impl_refused_small_width"
+            "requestId": "req_impl_refused_small_short_side"
           },
           "status": 400
         }
       ],
-      "title": "GET /documents/{id}/thumbnails passes on the API refusal of width 1"
+      "title": "GET /documents/{id}/thumbnails passes on the API refusal of shortSide 1"
     },
     {
       "expect": {
@@ -25355,6 +25426,7 @@
       "error.documents.thumbnails.503.organization-migrating",
       "error.documents.thumbnails.504.render-timeout",
       "documents.thumbnails.ok",
+      "documents.thumbnails.deprecated-width",
       "documents.thumbnails.no-options",
       "documents.thumbnails.all-params"
     ],
@@ -25382,11 +25454,13 @@
       "error.documents.thumbnails.503.organization-migrating",
       "error.documents.thumbnails.504.render-timeout",
       "documents.thumbnails.ok",
+      "documents.thumbnails.deprecated-width",
       "documents.thumbnails.no-options",
       "documents.thumbnails.all-params"
     ],
     "documents.thumbnails.thumbnails": [
       "documents.thumbnails.ok",
+      "documents.thumbnails.deprecated-width",
       "documents.thumbnails.all-params"
     ],
     "documents.verify": [
@@ -26097,7 +26171,12 @@
       "render.preview.all-params"
     ]
   },
-  "deprecated": {},
+  "deprecated": {
+    "documents.thumbnails.width": {
+      "removeIn": "1.0",
+      "use": "documents.thumbnails.shortSide"
+    }
+  },
   "errors": [
     {
       "code": "NOT_FOUND",
@@ -28314,6 +28393,11 @@
         {
           "name": "thumbnails",
           "options": [
+            {
+              "name": "shortSide",
+              "required": false,
+              "type": "integer"
+            },
             {
               "name": "width",
               "required": false,

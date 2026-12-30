@@ -661,8 +661,6 @@ def census(contract, surface):
     problems = method_problems(contract, surface, source)
     problems += client_problems(contract, surface, source)
     problems += code_problems(contract, surface, source)
-    if contract['deprecated']:
-        problems.append('contract: deprecated is not empty: the census cannot check it yet')
     return list(dict.fromkeys(source.problems + problems))
 
 
@@ -832,6 +830,7 @@ class SelfTest(unittest.TestCase):
         types = {'render': ['RenderNamespace'], 'documents': ['DocumentsNamespace']}
         members = {
             f'documents.{name}': f'src/node.ts:{name}' for name in ('verifyBytes', 'verifyFile')}
+        deprecated = {'deprecated': {'documents.thumbnails.width': {'removeIn': '9.0'}}}
         cases = {
             'a missing method': (
                 {'edits': [('src/types.ts', '\tpdfStream(input: RenderInput): unknown;\n', '')]},
@@ -912,9 +911,10 @@ class SelfTest(unittest.TestCase):
                 {'edits': [('src/node.ts', 'export async', ')\nexport async')]},
                 ['src/node.ts: syntax the census cannot parse'],
             ),
-            'a deprecation': (
-                {'contract': {'deprecated': {'render.pdf': {'removeIn': '9.0'}}}},
-                ['contract: deprecated is not empty: the census cannot check it yet'],
+            'a deprecated option the SDK still has': ({'contract': deprecated}, []),
+            'a deprecated option the SDK dropped before the contract': (
+                {'contract': deprecated, 'edits': [('src/types.ts', '\twidth?: number;\n', '')]},
+                ['ThumbnailOptions: missing option width'],
             ),
         }
         for name, (change, problems) in cases.items():

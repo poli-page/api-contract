@@ -84,7 +84,8 @@ A test may apply these to a native result, and nothing else:
 - `reservedCodes`: codes, with their status, that an SDK must know although no route answers them
   today.
 - `deprecated`: what a later version removes or changes in a breaking way, keyed by a method
-  (`render.pdf`), a `method.param` (`render.pdf.metadata`) or an API or SDK code (`NOT_FOUND`), each
+  (`render.pdf`), a `method.param` (`render.pdf.metadata`), an option of `thumbnails`
+  (`documents.thumbnails.width`) or an API or SDK code (`NOT_FOUND`), each
   `{ removeIn, use? }`: the contract version `X.Y` from which that may happen and the replacement,
   if any; `{}` when nothing is deprecated.
 - `coverage`: for each method, each of its params (`method.param`) and each code of
@@ -282,7 +283,8 @@ when `@Nullable`; in C# unless `required` (a record's positional param: with a d
 a default; in Rust when an `Option`. A method of several signatures requires what they all require,
 the inherited overloads of Java and C# included.
 
-A non-empty `deprecated` fails: the census cannot check a deprecation yet.
+What `deprecated` lists is still in the contract, so an SDK keeps it until a contract removes it. The
+census does not check that the SDK's code marks it as deprecated.
 
 ## License
 
