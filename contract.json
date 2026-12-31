@@ -28090,7 +28090,8 @@
                           "clipped",
                           "missing-asset",
                           "dropped-font",
-                          "missing-character"
+                          "missing-character",
+                          "ignored-attribute"
                         ],
                         "type": "string"
                       },
