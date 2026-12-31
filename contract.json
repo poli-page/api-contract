@@ -28091,7 +28091,8 @@
                           "missing-asset",
                           "dropped-font",
                           "missing-character",
-                          "ignored-attribute"
+                          "ignored-attribute",
+                          "ignored-style"
                         ],
                         "type": "string"
                       },
