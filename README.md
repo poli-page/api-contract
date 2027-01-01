@@ -6,7 +6,7 @@ codes and messages, retries) and the test cases each SDK and integration library
 local mock server.
 
 This repository is published from the `develop` branch of the Poli Page monorepo, by CI, each
-time an API change changes the contract, `check-consumer.py` or `census/`. Do not edit it here: changes are
+time a change there changes the contract, `check-consumer.py`, `census/` or `demo-kit/`. Do not edit it here: changes are
 overwritten by the next publish. Each publish is a commit `contract from develop <sha>`.
 
 ## Versions
@@ -78,8 +78,8 @@ A test may apply these to a native result, and nothing else:
 - `sdkMethods`: each SDK method (`render.pdf`), the route it calls and its `params`, each with its
   `name`, JSON Schema `type` and `required`: the path params, then the top-level names of the body.
   An object param with named fields (`thumbnails`) lists them as `options`, of the same shape.
-- `implDemo`: for each method, the `method` and `path` of the integration library's demo route;
-  `{id}` in a path stands for the document id.
+- `implDemo`: for each method, the `method` and `path` of the integration library's demo route, and
+  the `group` and `fields` its demo page shows; `{id}` in a path stands for the document id.
 - `localHelpers` and `localParams`: the helpers and params an SDK implements without the API.
 - `reservedCodes`: codes, with their status, that an SDK must know although no route answers them
   today.
@@ -167,7 +167,10 @@ line, 2 on a usage error.
   `calls` (`call`, `method`, `route`) are exactly the demo routes of `implDemo`,
   `POST /render/file` (`renderToFile`) and `GET /errors/not-found` (`render.pdf`). `call` is
   compared folded, so `render().pdfStream()` and `render.pdf_stream(input)` are the same call.
-  `--no-file-helper` is for a runtime without a filesystem, which has no `renderToFile`.
+  `group` and `fields` are the contract's too. `--no-file-helper` is for a runtime without a
+  filesystem, which has no `renderToFile`. Every `poli-demo/` directory git tracks in the repo,
+  whichever manifest is given, holds the files of `demo-kit/` at the pinned commit (its
+  `STAMP.json` is not compared), read with `git`. `manifest` alone also runs from a subdirectory.
 - `python3 check-consumer.py docs [--no-file-helper]`: in a repo with an `example-app/` (an
   integration library), `README.md` and the docs site document every demo route `manifest` expects,
   with the same `--no-file-helper`. A line that documents one of those routes and names an SDK
@@ -181,6 +184,8 @@ line, 2 on a usage error.
   There, a line of a code that states registered HTTP statuses states the code's own among them
   (with several codes, one of theirs); a line with no status is valid. A quantity equal to one
   (200) is still read as a status, but a part of a longer number (`1,200`, `2.200`) is not.
+  No call in `README.md`, `examples/` or `demo/` passes an option of `deprecated`: the names
+  set between the parentheses of the call are read (`width: 1`, `width=1`, `.width(1)`, `{ width }`).
   In both, a moved `api-contract.pin` needs a `CHANGELOG.md` item above the released versions
   that names the pin label's major.minor (`0.2`, or the label itself, `v0.2.0-dev.1`), whatever
   changed in the mirror.
@@ -203,6 +208,12 @@ out without it, unless `main` ran it on the commit the release starts from, whos
 predate the check too. Skip only when the file is missing and the pinned commit carries a stable tag
 (`vX.Y.0`): fail the job on a file missing at any other pin, as on a `main` following `develop`, and
 on any other download error.
+
+## `demo-kit/`
+
+The demo page the integration libraries' example apps share: copy the directory whole into the app
+as `poli-demo/`, beside `demo-manifest.json`, at the commit in `api-contract.pin`. Never edit a
+copy: `check-consumer.py manifest` refuses it. `STAMP.json` holds the sha256 of each file.
 
 ## `census/`
 

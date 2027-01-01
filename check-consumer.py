@@ -8,12 +8,13 @@ Run from the repo root, with POLI_CONTRACT naming contract.json (`pins` needs no
     check-consumer.py pins [--sdk <owner/repo>]
     check-consumer.py --self-test
 
-`docs` and `pins` read the remotes under POLI_GITHUB_URL (https://github.com); `docs` wants
-POLI_CONTRACT byte for byte as the pinned commit publishes it.
+All three read the remotes under POLI_GITHUB_URL (https://github.com), `manifest` only for the demo
+kits the repo tracks; `docs` wants POLI_CONTRACT byte for byte as the pinned commit publishes it.
 
 Exits 0 when all is well, 1 with one problem per line, 2 on a usage error.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -30,8 +31,13 @@ from pathlib import Path
 FORMAT_VERSION = 6
 PAGES = Path('docs/src/content/docs')
 # The demo routes `implDemo` does not list (sdk-specification.md §11.2 and §11.3).
-NEGATIVE = ('render.pdf', 'GET', '/errors/not-found')
-FILE_HELPER = ('renderToFile', 'POST', '/render/file')
+NEGATIVE = ('render.pdf', {
+    'method': 'GET', 'path': '/errors/not-found', 'group': 'Errors', 'fields': [],
+})
+FILE_HELPER = ('renderToFile', {
+    'method': 'POST', 'path': '/render/file', 'group': 'Render',
+    'fields': ['project', 'template', 'name'],
+})
 # The repo whose tags `api-contract.pin` names.
 MIRROR = 'poli-page/api-contract'
 NO_PIN = 'api-contract.pin: missing or empty'
@@ -78,9 +84,8 @@ def has_content(path):
 
 
 def demo_calls(contract, file_helper):
-    """`(call, method, route)` of every demo route, `renderToFile`'s only with a file helper."""
-    demo = [(name, d['method'], d['path']) for name, d in contract['implDemo'].items()]
-    return demo + [NEGATIVE] + ([FILE_HELPER] if file_helper else [])
+    """`(call, route)` of every demo route, `renderToFile`'s only with a file helper."""
+    return [*contract['implDemo'].items(), NEGATIVE] + ([FILE_HELPER] if file_helper else [])
 
 
 def manifest_problems(contract, files, file_helper):
@@ -88,26 +93,78 @@ def manifest_problems(contract, files, file_helper):
 
     def by_key(rows):
         return {
-            (fold_call(call, namespaces), method, route): f'{call} {method} {route}'
-            for call, method, route in rows
+            (fold_call(call, namespaces), method, route): (f'{call} {method} {route}', page)
+            for call, method, route, page in rows
         }
 
-    expected = by_key(demo_calls(contract, file_helper))
+    expected = by_key(
+        (call, demo['method'], demo['path'], (demo['group'], demo['fields']))
+        for call, demo in demo_calls(contract, file_helper)
+    )
     problems = []
     for file in files:
         try:
             calls = json.loads(Path(file).read_text(encoding='utf-8'))['calls']
-            actual = by_key((c['call'], c['method'], c['route']) for c in calls)
-        except (OSError, ValueError, KeyError, TypeError) as error:
+            actual = by_key(
+                (c['call'], c['method'], c['route'], (c.get('group'), c.get('fields')))
+                for c in calls
+            )
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
             problems.append(f'{file}: cannot read the manifest: {error!r}')
             continue
         problems += [
             f'{file}: not in the contract: {label}'
-            for key, label in actual.items() if key not in expected
+            for key, (label, _) in actual.items() if key not in expected
         ]
         problems += [
-            f'{file}: missing: {label}' for key, label in expected.items() if key not in actual
+            f'{file}: missing: {label}'
+            for key, (label, _) in expected.items() if key not in actual
         ]
+        problems += [
+            f'{file}: {label}: {name} is {json.dumps(ours)}, not {json.dumps(theirs)}'
+            for key, (label, page) in actual.items() if key in expected
+            for name, ours, theirs in zip(('group', 'fields'), page, expected[key][1])
+            if ours != theirs
+        ]
+    return problems
+
+
+def kit_problems():
+    """Every demo kit the repo tracks is the one the pinned mirror commit publishes.
+
+    Found through git, not through the arguments: a test may check a copy of its manifest, or run
+    in a subdirectory, and a build leaves copies of the kit behind.
+    """
+    # A git hook sets GIT_DIR, which would make the current directory the root.
+    env = {name: value for name, value in os.environ.items() if name != 'GIT_DIR'}
+    root = Path(git('rev-parse', '--show-toplevel', env=env).rstrip('\n'))
+    tracked = git('-C', str(root), 'ls-files', '-z', ':(glob)**/poli-demo/**', env=env)
+    kits = sorted({name.rpartition('poli-demo/')[0] + 'poli-demo'
+                   for name in tracked.split('\0') if name})
+    if not kits:
+        return []
+    commit, problems = pinned_commit(root)
+    if problems:
+        return problems
+    stamp = pinned_file(MIRROR, commit, 'demo-kit/STAMP.json')
+    if stamp is None:
+        return [f'{MIRROR} publishes no demo-kit at {commit}']
+    # The stamp of a copy is not compared: its `source` may name a later commit with the same files.
+    published = json.loads(stamp)['files']
+    for kit in kits:
+        copied = {
+            path.relative_to(root / kit).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in (root / kit).rglob('*') if path.is_file()
+        }
+        copied.pop('STAMP.json', None)
+        names = sorted(
+            name for name in {*copied, *published} if copied.get(name) != published.get(name)
+        )
+        if names:
+            problems.append(
+                f'{kit}: {", ".join(names)}: not the demo-kit of {MIRROR} at {commit}: '
+                'copy that directory',
+            )
     return problems
 
 
@@ -120,7 +177,8 @@ def integration_problems(contract, file_helper):
     }
     problems = []
     for name, text in texts.items():
-        for call, method, path in demo_calls(contract, file_helper):
+        for call, demo in demo_calls(contract, file_helper):
+            method, path = demo['method'], demo['path']
             route = re.escape(path).replace(re.escape('{id}'), r'(?:\{id\}|:id)')
             # `GET /path`, or two cells of a table; a longer route is another route.
             documented = rf'\b{method}[\s`|]+{route}(?![\w/{{-])'
@@ -173,7 +231,55 @@ def sdk_problems(contract):
         f'{errors}: {code} is not listed'
         for code in contract['policy']['apiCodes'] if code not in listed
     ]
+    problems += deprecated_problems(contract)
     return problems + status_problems(errors, contract['policy']['apiCodes'])
+
+
+def arguments_of(text, method):
+    """The text between the parentheses of each call of `method` in `text`."""
+    namespace, name = method.split('.')
+    for call in re.finditer(r'(\w+)\s*\(', text):
+        # `client.documents().thumbnails(`, `$client->documents->thumbnails(`.
+        chained = re.search(rf'(?i)\b{namespace}\W+$', text[max(0, call.start() - 80):call.start()])
+        if not chained or fold_name(call[1]) != fold_name(name):
+            continue
+        depth, end = 1, call.end()
+        while depth and end < len(text):
+            depth += {'(': 1, ')': -1}.get(text[end], 0)
+            end += 1
+        yield text[call.end():end]
+
+
+def options_in(arguments):
+    """The names `arguments` sets: `width: 1`, `width=1`, `'width' => 1`, `.width(1)`, `{ width }`.
+
+    Not a name it only reads: `shortSide: Math.min(width, 2000)`.
+    """
+    set_ = r"""(\w+)['"]?\s*(?::(?!:)|=(?!=))|\.\s*(\w+)\s*\(|[{,]\s*(\w+)\s*(?=[,}])"""
+    return {fold_name(name) for found in re.findall(set_, arguments) for name in found if name}
+
+
+def deprecated_problems(contract):
+    """No call in the README, the examples or the demos passes a deprecated option."""
+    files = [Path('README.md')] + [
+        path for root in ('examples', 'demo') for path in sorted(Path(root).rglob('*'))
+        if re.search(SOURCE_FILE, path.name) and not {'node_modules', 'vendor'} & set(path.parts)
+    ]
+    methods = {m['method'] for m in contract['sdkMethods']}
+    problems = []
+    for symbol, entry in contract['deprecated'].items():
+        method, _, option = symbol.rpartition('.')
+        if method not in methods:
+            continue  # A method, a local helper or a code: not an option of a call.
+        use = f": use {entry['use']}" if 'use' in entry else ''
+        problems += [
+            f'{path}: passes the deprecated {symbol}{use}'
+            for path in files if any(
+                fold_name(option) in options_in(arguments)
+                for arguments in arguments_of(read(path), method)
+            )
+        ]
+    return problems
 
 
 def status_problems(page, statuses):
@@ -191,8 +297,9 @@ def status_problems(page, statuses):
     return problems
 
 
-def git(*args, check=True):
-    return subprocess.run(['git', *args], check=check, capture_output=True, text=True).stdout
+def git(*args, check=True, env=None):
+    run = subprocess.run(['git', *args], check=check, capture_output=True, text=True, env=env)
+    return run.stdout
 
 
 def has_unreleased_entry(changelog, releases, minor):
@@ -279,16 +386,22 @@ def is_commit(word):
     return re.fullmatch(r'[0-9a-f]{40}', word) is not None
 
 
+def pinned_commit(root=Path()):
+    """`(commit, problems)` of the `api-contract.pin` in `root`."""
+    pin = read(root / 'api-contract.pin').split()
+    if not pin:
+        return None, [NO_PIN]
+    if not is_commit(pin[0]):
+        return None, [f'api-contract.pin: {pin[0]} is not a 40-hex commit']
+    return pin[0], []
+
+
 def contract_problems(path):
     """The contract `docs` read is the one the pinned mirror commit publishes, byte for byte."""
-    pin = read(Path('api-contract.pin')).split()
-    if not pin:
-        return [NO_PIN]
-    if not is_commit(pin[0]):
-        return [f'api-contract.pin: {pin[0]} is not a 40-hex commit']
-    if Path(path).read_bytes() == pinned_file(MIRROR, pin[0], 'contract.json'):
-        return []
-    return [f'{path} is not the contract.json of {MIRROR} at {pin[0]}']
+    commit, problems = pinned_commit()
+    if problems or Path(path).read_bytes() == pinned_file(MIRROR, commit, 'contract.json'):
+        return problems
+    return [f'{path} is not the contract.json of {MIRROR} at {commit}']
 
 
 def sdk_pin_problems(repo):
@@ -332,7 +445,8 @@ def main():
         help='for a runtime without a filesystem, which has no renderToFile',
     )
     manifest = commands.add_parser(
-        'manifest', parents=[file_helper], help='check demo manifests against implDemo',
+        'manifest', parents=[file_helper],
+        help='check demo manifests against implDemo, and the demo kits of the repo',
     )
     manifest.add_argument('files', nargs='+')
     commands.add_parser(
@@ -356,6 +470,7 @@ def main():
                 problems += sdk_pin_problems(args.sdk)
         elif args.command == 'manifest':
             problems += manifest_problems(contract, args.files, not args.no_file_helper)
+            problems += kit_problems()
         else:
             if Path('example-app').is_dir():
                 problems += integration_problems(contract, not args.no_file_helper)
@@ -376,14 +491,16 @@ def main():
 class SelfTest(unittest.TestCase):
     """`--self-test`: the script run on throwaway repos against a small contract."""
 
+    RENDER = {'group': 'Render', 'fields': ['project', 'template', 'name']}
     CONTRACT = {
         'formatVersion': FORMAT_VERSION,
         'sdkMethods': [{'method': m} for m in ('render.pdf', 'render.pdfStream', 'auth.whoami')],
         'implDemo': {
-            'render.pdf': {'method': 'GET', 'path': '/render/pdf'},
-            'render.pdfStream': {'method': 'GET', 'path': '/render/stream'},
-            'auth.whoami': {'method': 'GET', 'path': '/me'},
+            'render.pdf': {'method': 'GET', 'path': '/render/pdf', **RENDER},
+            'render.pdfStream': {'method': 'GET', 'path': '/render/stream', **RENDER},
+            'auth.whoami': {'method': 'GET', 'path': '/me', 'group': 'Identity', 'fields': []},
         },
+        'deprecated': {},
         'localHelpers': ['documents.verifyBytes', 'documents.verifyFile'],
         'policy': {'apiCodes': {
             'NOT_FOUND': 404, 'PROJECT_NOT_FOUND': 404, 'RATE_LIMIT_EXCEEDED': 429,
@@ -392,7 +509,9 @@ class SelfTest(unittest.TestCase):
     PREVIEW = {
         **CONTRACT,
         'sdkMethods': [*CONTRACT['sdkMethods'], {'method': 'documents.preview'}],
-        'implDemo': {'documents.preview': {'method': 'GET', 'path': '/documents/{id}/preview'}},
+        'implDemo': {'documents.preview': {
+            'method': 'GET', 'path': '/documents/{id}/preview', 'group': 'Documents', 'fields': [],
+        }},
     }
     CALLS = [
         ('render.pdf(input)', 'GET', '/render/pdf'),
@@ -401,10 +520,12 @@ class SelfTest(unittest.TestCase):
         ('renderToFile(client, input, path)', 'POST', '/render/file'),
         ('render.pdf(input)', 'GET', '/errors/not-found'),
     ]
+    PAGE = {'/me': ('Identity', []), '/errors/not-found': ('Errors', [])}
     ROUTES = (
         'GET /render/pdf\n| `GET` | `/render/stream` |\n- `GET /me`\n'
         'GET /errors/not-found\nPOST /render/file\n'
     )
+    KIT = {'demo.js': 'demo();', 'fonts/plex.woff2': 'font'}
     PAGES = 'docs/src/content/docs/'
     SDK = {
         'README.md': '`Render::pdf(input)`, `client.render().pdf_stream()`, '
@@ -442,6 +563,12 @@ class SelfTest(unittest.TestCase):
         mirror.mkdir(parents=True)
         published = mirror / 'contract.json'
         published.write_text(json.dumps(cls.CONTRACT), encoding='utf-8')
+        kit = mirror / 'demo-kit'
+        (kit / 'fonts').mkdir(parents=True)
+        for name, content in cls.KIT.items():
+            (kit / name).write_text(content, encoding='utf-8')
+        hashes = {n: hashlib.sha256(c.encode()).hexdigest() for n, c in cls.KIT.items()}
+        (kit / 'STAMP.json').write_text(json.dumps({'source': 'a', 'files': hashes}))
         cls.first = cls.commit(mirror)
         # Annotated, as the publish makes them, and one lightweight.
         cls.git_in(mirror, 'tag', '-a', '-m', 'release', 'v0.1.0')
@@ -493,7 +620,7 @@ class SelfTest(unittest.TestCase):
         self.commit(self.root)
         self.git('tag', 'v0.1.0')
 
-    def check(self, *args, contract='contract.json', **variables):
+    def check(self, *args, contract='contract.json', directory='.', **variables):
         env = {
             **self.ENV,
             'POLI_CONTRACT': str(self.root / contract) if contract else '',
@@ -504,13 +631,21 @@ class SelfTest(unittest.TestCase):
         }
         run = subprocess.run(
             [sys.executable, os.path.abspath(__file__), *args],
-            cwd=self.root, env=env, capture_output=True, text=True,
+            cwd=self.root / directory, env=env, capture_output=True, text=True,
         )
         return run.returncode, run.stdout + run.stderr
 
     def manifest(self, calls, *options):
-        rows = [dict(zip(('call', 'method', 'route'), call)) for call in calls]
+        rows = [
+            dict(zip(
+                ('call', 'method', 'route', 'group', 'fields'),
+                call if len(call) == 5 else
+                (*call, *self.PAGE.get(call[2], self.RENDER.values())),
+            )) for call in calls
+        ]
         self.write({'manifest.json': json.dumps({'calls': rows})})
+        if not (self.root / '.git').exists():
+            self.git('init', '-q')
         return self.check('manifest', *options, 'manifest.json')
 
     def assert_problems(self, result, *problems):
@@ -535,6 +670,17 @@ class SelfTest(unittest.TestCase):
                 [
                     'manifest.json: not in the contract: render.preview(input) GET /render/stream',
                     'manifest.json: missing: render.pdfStream GET /render/stream',
+                ],
+            ),
+            'another group and other fields': (
+                [
+                    (*self.CALLS[0], 'Render', ['project', 'width']), self.CALLS[1],
+                    (*self.CALLS[2], 'Documents', []), *self.CALLS[3:],
+                ],
+                [
+                    'manifest.json: render.pdf(input) GET /render/pdf: fields is '
+                    '["project", "width"], not ["project", "template", "name"]',
+                    'manifest.json: auth.whoami() GET /me: group is "Documents", not "Identity"',
                 ],
             ),
             'no file helper': (
@@ -583,6 +729,74 @@ class SelfTest(unittest.TestCase):
         for name in (*broken, 'absent.json'):
             self.assertIn(f'{name}: cannot read the manifest', output)
         self.assertIn('manifest.json: missing: render.pdf GET /errors/not-found', output)
+
+    def test_kits_of_the_repo(self):
+        self.manifest(self.CALLS)
+        self.assert_problems(self.check('manifest', 'manifest.json', POLI_GITHUB_URL='/none'))
+        kits = ('app/mvc/poli-demo', 'app/webflux/poli-demo')
+        for kit in kits:
+            self.write({f'{kit}/{name}': content for name, content in self.KIT.items()})
+            # The `source` of a copy's stamp is its own.
+            self.write({f'{kit}/STAMP.json': '{}'})
+        self.commit(self.root)
+        # A build's copy is not the repo's.
+        self.write({'target/poli-demo/demo.js': 'stale();'})
+        manifest = str(self.root / 'manifest.json')
+        self.assert_problems(self.check('manifest', manifest))
+        self.write({'app/mvc/poli-demo/demo.js': 'width();', 'app/mvc/poli-demo/old.js': ''})
+        (self.root / 'app/mvc/poli-demo/fonts/plex.woff2').unlink()
+        changed = (f'app/mvc/poli-demo: demo.js, fonts/plex.woff2, old.js: not the demo-kit of '
+                   f'{MIRROR} at {self.first}: copy that directory')
+        # From the root, from the app, and from a hook, which names the repo in GIT_DIR.
+        for run in ({}, {'directory': 'app/mvc'},
+                    {'directory': 'app', 'GIT_DIR': str(self.root / '.git')}):
+            with self.subTest(run):
+                self.assert_problems(self.check('manifest', manifest, **run), changed)
+        with self.subTest('no pin'):
+            self.write({'api-contract.pin': ''})
+            self.assert_problems(
+                self.check('manifest', manifest), 'api-contract.pin: missing or empty',
+            )
+
+    def test_deprecated_options(self):
+        contract = {
+            **self.CONTRACT,
+            'sdkMethods': [*self.CONTRACT['sdkMethods'], {'method': 'documents.thumbnails'}],
+            'deprecated': {
+                'documents.thumbnails.max_width': {
+                    'removeIn': '1.0', 'use': 'documents.thumbnails.shortSide',
+                },
+                'NOT_FOUND': {'removeIn': '1.0'},
+                'render.pdf': {'removeIn': '1.0', 'use': 'render.document'},
+            },
+        }
+        self.release(self.SDK)
+        self.write({'other/contract.json': json.dumps(contract)})
+        passed = {
+            'README.md': 'client.documents.thumbnails(id, max_width=300)',
+            'examples/demo.ts': 'await client.documents.thumbnails(id(1), { maxWidth: 300 });',
+            'examples/Demo.java': 'client\n  .documents()\n  .thumbnails(id,\n'
+                                  '    Options.builder().maxWidth(300).build());',
+            'demo/demo.cs': 'client.Documents.ThumbnailsAsync(id, new Options { MaxWidth = 3 });',
+            'demo/demo.php': '$client->documents->thumbnails($id, new Options(maxWidth: 300));',
+            'demo/array.php': "$client->documents->thumbnails($id, ['max_width' => 300]);",
+            'demo/short.ts': 'client.documents.thumbnails(id, { format, maxWidth });',
+        }
+        self.write({
+            **passed,
+            # A value, a result's own field, another call's argument, a dependency.
+            'examples/fine.ts': 'client.documents.thumbnails(id, { shortSide: min(maxWidth, 9) });',
+            'examples/fine.go': 'client.Documents.Thumbnails(ctx, id, nil)\nPrint(t.MaxWidth)',
+            'examples/fine.py': 'image.thumbnails(max_width=300)',
+            'demo/node_modules/sdk/x.js': passed['examples/demo.ts'],
+        })
+        status, output = self.check('docs', contract='other/contract.json')
+        self.assertEqual(status, 1, output)
+        found = [line for line in output.splitlines() if 'deprecated' in line]
+        self.assertEqual(sorted(found), sorted(
+            f'{Path(name)}: passes the deprecated documents.thumbnails.max_width: '
+            'use documents.thumbnails.shortSide' for name in passed
+        ))
 
     def test_sdk_docs(self):
         self.release(self.SDK)

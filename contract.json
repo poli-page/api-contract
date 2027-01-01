@@ -23930,6 +23930,56 @@
     {
       "expect": {
         "contentType": "application/json",
+        "json": [
+          {
+            "contentType": "image/png",
+            "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+            "height": 283,
+            "page": 1,
+            "width": 200
+          }
+        ],
+        "requests": [
+          {
+            "auth": "bearer",
+            "idempotencyKey": "stable",
+            "json": {},
+            "method": "POST",
+            "path": "/v1/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails"
+          }
+        ],
+        "status": 200
+      },
+      "id": "impl.documents-thumbnails-ignored-width",
+      "kind": "impl",
+      "request": {
+        "method": "GET",
+        "path": "/documents/7c2e9a41-5b3d-4f8e-a1c6-2d9b0e4f7a53/thumbnails?width=300"
+      },
+      "responses": [
+        {
+          "headers": {
+            "x-request-id": "req_impl_ok"
+          },
+          "json": {
+            "thumbnails": [
+              {
+                "contentType": "image/png",
+                "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+                "height": 283,
+                "page": 1,
+                "width": 200
+              }
+            ]
+          },
+          "status": 200
+        }
+      ],
+      "title": "GET /documents/{id}/thumbnails ignores the deprecated width"
+    },
+    {
+      "expect": {
+        "contentType": "application/json",
         "json": {
           "code": "VALIDATION_ERROR",
           "message": "Request validation failed",
@@ -27154,46 +27204,87 @@
   "formatVersion": 6,
   "implDemo": {
     "auth.whoami": {
+      "fields": [],
+      "group": "Identity",
       "method": "GET",
       "path": "/me"
     },
     "documents.delete": {
+      "fields": [],
+      "group": "Documents",
       "method": "DELETE",
       "path": "/documents/{id}"
     },
     "documents.get": {
+      "fields": [],
+      "group": "Documents",
       "method": "GET",
       "path": "/documents/{id}"
     },
     "documents.preview": {
+      "fields": [],
+      "group": "Documents",
       "method": "GET",
       "path": "/documents/{id}/preview"
     },
     "documents.proof": {
+      "fields": [],
+      "group": "Documents",
       "method": "GET",
       "path": "/documents/{id}/proof"
     },
     "documents.thumbnails": {
+      "fields": [
+        "shortSide",
+        "format"
+      ],
+      "group": "Documents",
       "method": "GET",
       "path": "/documents/{id}/thumbnails"
     },
     "documents.verify": {
+      "fields": [],
+      "group": "Documents",
       "method": "GET",
       "path": "/documents/{id}/verify"
     },
     "render.document": {
+      "fields": [
+        "project",
+        "template",
+        "name"
+      ],
+      "group": "Documents",
       "method": "POST",
       "path": "/documents"
     },
     "render.pdf": {
+      "fields": [
+        "project",
+        "template",
+        "name"
+      ],
+      "group": "Render",
       "method": "GET",
       "path": "/render/pdf"
     },
     "render.pdfStream": {
+      "fields": [
+        "project",
+        "template",
+        "name"
+      ],
+      "group": "Render",
       "method": "GET",
       "path": "/render/stream"
     },
     "render.preview": {
+      "fields": [
+        "project",
+        "template",
+        "name"
+      ],
+      "group": "Render",
       "method": "GET",
       "path": "/render/preview"
     }

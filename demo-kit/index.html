@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Poli Page demo</title>
+		<base href="/poli-demo/" />
+		<link rel="stylesheet" href="demo.css" />
+	</head>
+	<body>
+		<header class="header">
+			<a class="logo" href="https://poli.page" aria-label="Poli Page">
+				<svg
+					class="logo-mark"
+					viewBox="0 0 512 512"
+					width="24"
+					height="24"
+					aria-hidden="true"
+				>
+					<path fill="#808080" d="M0,352h160v160H64c-35.32,0-64-28.68-64-64v-96h0Z" />
+					<path fill="#808080" d="M352,0h96C483.32,0,512,28.68,512,64v96h-160V0h0Z" />
+					<path fill="#4d4d4d" d="M320,0H32C14.33,0,0,14.33,0,32v288h160v-160h160V0Z" />
+					<path
+						fill="#3979ca"
+						d="M352,192v160h-160v160h288c17.67,0,32-14.33,32-32V192h-160Z"
+					/>
+				</svg>
+				<span>Poli Page</span>
+			</a>
+			<h1 class="title" id="title"></h1>
+			<span class="tag" id="package"></span>
+			<span class="tag tag-sandbox">sandbox</span>
+			<a class="docs-link" id="docs" href="https://poli.page/docs">Docs</a>
+			<div class="theme-switch" role="group" aria-label="Theme">
+				<button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+				<button type="button" data-theme-choice="midnight" aria-pressed="false">
+					Midnight
+				</button>
+				<button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+			</div>
+		</header>
+		<main class="columns">
+			<section class="panel panel-calls" aria-labelledby="calls-title">
+				<h2 class="panel-title" id="calls-title">Calls</h2>
+				<div id="calls"></div>
+			</section>
+			<section class="panel panel-code" aria-labelledby="code-title">
+				<h2 class="panel-title" id="code-title">Code</h2>
+				<div id="code"></div>
+			</section>
+			<section class="panel panel-result" aria-labelledby="result-title">
+				<h2 class="panel-title" id="result-title">Result</h2>
+				<div id="result"></div>
+				<div id="log"></div>
+			</section>
+		</main>
+		<script type="module" src="demo.js"></script>
+	</body>
+</html>
